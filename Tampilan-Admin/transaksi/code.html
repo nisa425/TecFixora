@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Transaksi - OmahServis Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: '#0F2347', ink: '#0D1C2E', primary: '#163A8A', brand: '#002468',
+          accent: '#D9541A', accentHover: '#BA4512', canvas: '#F6F8FD', line: '#E3E8F1',
+          muted: '#6B7A90', softblue: '#EAF1FF', success: '#2E9E5B', successbg: '#E6F6EC',
+          warn: '#F5B301', warnbg: '#FFF4E5', danger: '#D64545', dangerbg: '#FDECEC'
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  .icon-fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E6; border-radius: 9999px; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-canvas text-ink antialiased">
+
+<div class="min-h-screen flex">
+  <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-navy/40 z-40 hidden lg:hidden"></div>
+
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-line flex flex-col -translate-x-full transition-transform duration-200 lg:translate-x-0 lg:static lg:z-auto shrink-0">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-line">
+      <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shrink-0">
+        <span class="material-symbols-outlined text-[22px]">home_repair_service</span>
+      </div>
+      <div class="min-w-0">
+        <p class="text-[15px] font-extrabold text-navy leading-tight tracking-tight">OmahServis</p>
+        <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-muted">Admin Panel</p>
+      </div>
+      <button onclick="toggleSidebar()" class="lg:hidden ml-auto w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-3">
+      <p class="px-3 pt-2 pb-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-muted">Menu Utama</p>
+      <div class="space-y-1">
+        <a href="../dashboard/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span> Dashboard
+        </a>
+        <a href="../pesanan/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span> Pesanan
+          <span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-warnbg text-accent">12</span>
+        </a>
+        <a href="../data-pelanggan/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">groups</span> Pelanggan
+        </a>
+        <a href="../data-teknisi/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">handyman</span> Teknisi
+          <span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-softblue text-primary">86</span>
+        </a>
+        <a href="../transaksi/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-softblue text-primary text-[13px] font-bold">
+          <span class="material-symbols-outlined icon-fill text-[20px]">payments</span> Transaksi
+        </a>
+        <a href="../laporan-pengelolaan/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">bar_chart</span> Laporan
+        </a>
+      </div>
+      <p class="px-3 pt-6 pb-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-muted">Sistem</p>
+      <div class="space-y-1">
+        <a href="../laporan-pengelolaan/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">settings</span> Pengaturan
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">help</span> Pusat Bantuan
+        </a>
+      </div>
+    </nav>
+
+    <div class="p-3 border-t border-line">
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-canvas transition">
+        <div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center text-[11px] font-extrabold shrink-0">AS</div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-bold text-navy truncate">Aji Setyo P.</p>
+          <p class="text-[10px] text-muted">Super Admin</p>
+        </div>
+        <a href="../login/code.html" title="Keluar" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-dangerbg hover:text-danger transition">
+          <span class="material-symbols-outlined text-[19px]">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-16 bg-white border-b border-line sticky top-0 z-30 flex items-center gap-3 px-4 sm:px-6">
+      <button onclick="toggleSidebar()" class="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-navy hover:bg-canvas shrink-0">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+      <div class="min-w-0">
+        <h1 class="text-[16px] sm:text-[18px] font-extrabold text-navy tracking-tight truncate">Transaksi</h1>
+        <p class="hidden sm:block text-[11px] text-muted leading-tight">DP, pelunasan, dan dana escrow</p>
+      </div>
+      <div class="ml-auto flex items-center gap-2 sm:gap-3">
+        <div class="hidden xl:flex items-center gap-2 h-10 w-64 rounded-xl border border-line bg-canvas px-3">
+          <span class="material-symbols-outlined text-[19px] text-muted">search</span>
+          <input type="text" placeholder="Cari transaksi..." class="w-full bg-transparent text-[12.5px] text-ink placeholder:text-muted outline-none" />
+        </div>
+        <button class="relative w-10 h-10 rounded-xl border border-line bg-white flex items-center justify-center text-navy hover:bg-canvas transition">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-white"></span>
+        </button>
+        <div class="hidden sm:block w-px h-6 bg-line"></div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center text-[11px] font-extrabold">AS</div>
+          <div class="hidden sm:block leading-tight">
+            <p class="text-[12px] font-bold text-navy">Aji Setyo P.</p>
+            <p class="text-[10px] text-muted">Super Admin</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div>
+          <h2 class="text-[19px] sm:text-[21px] font-extrabold text-navy tracking-tight">Pemantauan Transaksi</h2>
+          <p class="text-[12px] text-muted mt-0.5">Seluruh arus pembayaran OmahServis</p>
+        </div>
+        <div class="flex items-center gap-2 sm:ml-auto">
+          <button class="h-10 px-3.5 rounded-xl border border-line bg-white text-[12px] font-bold text-navy flex items-center gap-1.5 hover:bg-canvas transition">
+            <span class="material-symbols-outlined text-[18px] text-muted">download</span> Ekspor Laporan
+          </button>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="w-9 h-9 rounded-xl bg-softblue text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">south_west</span></div>
+          <p class="mt-3 text-[11px] font-semibold text-muted">DP Masuk (30 hari)</p>
+          <p class="mt-0.5 text-[20px] sm:text-[22px] font-extrabold text-navy leading-none">Rp 12,4 jt</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="w-9 h-9 rounded-xl bg-warnbg text-accent flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">lock_clock</span></div>
+          <p class="mt-3 text-[11px] font-semibold text-muted">Escrow Tertahan</p>
+          <p class="mt-0.5 text-[20px] sm:text-[22px] font-extrabold text-navy leading-none">Rp 28,9 jt</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="w-9 h-9 rounded-xl bg-successbg text-success flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">south_east</span></div>
+          <p class="mt-3 text-[11px] font-semibold text-muted">Diteruskan ke Teknisi</p>
+          <p class="mt-0.5 text-[20px] sm:text-[22px] font-extrabold text-navy leading-none">Rp 41,2 jt</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="w-9 h-9 rounded-xl bg-dangerbg text-danger flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">undo</span></div>
+          <p class="mt-3 text-[11px] font-semibold text-muted">Refund Diproses</p>
+          <p class="mt-0.5 text-[20px] sm:text-[22px] font-extrabold text-navy leading-none">Rp 1,1 jt</p>
+        </div>
+      </div>
+
+      <!-- Escrow banner -->
+      <div class="rounded-2xl border border-success/20 bg-successbg/60 p-4 flex items-start gap-3">
+        <span class="w-9 h-9 rounded-xl bg-white text-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">verified_user</span></span>
+        <div>
+          <p class="text-[12.5px] font-bold text-navy">Perlindungan Escrow Aktif</p>
+          <p class="text-[11px] text-muted mt-0.5 leading-relaxed">Dana pelanggan ditahan di rekening bersama OmahServis dan baru diteruskan ke teknisi setelah servis selesai dikonfirmasi.</p>
+        </div>
+        <span class="ml-auto hidden sm:inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-success shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Sistem Normal
+        </span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-line overflow-hidden">
+        <div class="p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 xl:pb-0">
+            <button onclick="setTab(this)" class="tab-btn shrink-0 h-9 px-3.5 rounded-lg bg-primary text-white text-[11.5px] font-bold">Semua</button>
+            <button onclick="setTab(this)" class="tab-btn shrink-0 h-9 px-3.5 rounded-lg border border-line text-[11.5px] font-semibold text-muted hover:bg-canvas">DP</button>
+            <button onclick="setTab(this)" class="tab-btn shrink-0 h-9 px-3.5 rounded-lg border border-line text-[11.5px] font-semibold text-muted hover:bg-canvas">Pelunasan</button>
+            <button onclick="setTab(this)" class="tab-btn shrink-0 h-9 px-3.5 rounded-lg border border-line text-[11.5px] font-semibold text-muted hover:bg-canvas">Refund</button>
+          </div>
+          <div class="flex items-center gap-2 xl:ml-auto">
+            <div class="relative flex-1 xl:w-56">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[19px] text-muted">search</span>
+              <input type="text" placeholder="Cari ID transaksi..." class="w-full h-9 rounded-lg border border-line bg-canvas pl-10 pr-3 text-[12px] placeholder:text-muted focus:border-primary focus:ring-0" />
+            </div>
+            <select class="h-9 rounded-lg border border-line bg-white pl-3 pr-8 text-[11.5px] font-semibold text-navy focus:border-primary focus:ring-0">
+              <option>30 hari terakhir</option>
+              <option>7 hari terakhir</option>
+              <option>Hari ini</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Desktop -->
+        <div class="hidden md:block overflow-x-auto border-t border-line">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="bg-canvas/60 border-b border-line">
+                <th class="px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">ID Transaksi</th>
+                <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Pesanan</th>
+                <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Pelanggan</th>
+                <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Jenis</th>
+                <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Metode</th>
+                <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Nominal</th>
+                <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Status</th>
+                <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Waktu</th>
+                <th class="px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              <tr class="hover:bg-canvas/50 transition">
+                <td class="px-5 py-3.5 text-[11px] font-bold text-primary whitespace-nowrap">TRX-091</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-semibold text-navy whitespace-nowrap">#SRV-014</td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Dimas Wicaksono</td>
+                <td class="px-3 py-3.5"><span class="rounded-md bg-softblue text-primary px-2 py-0.5 text-[9.5px] font-bold">DP 30%</span></td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">QRIS Instan</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 24.000</td>
+                <td class="px-3 py-3.5"><span class="inline-flex items-center gap-1 rounded-full bg-successbg text-success px-2.5 py-1 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Berhasil</span></td>
+                <td class="px-3 py-3.5 text-[11px] text-muted whitespace-nowrap">08 Des · 09.12</td>
+                <td class="px-5 py-3.5"><button onclick="openModal('modalTrx')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-softblue hover:text-primary transition"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button></td>
+              </tr>
+              <tr class="hover:bg-canvas/50 transition">
+                <td class="px-5 py-3.5 text-[11px] font-bold text-primary whitespace-nowrap">TRX-090</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-semibold text-navy whitespace-nowrap">#SRV-012</td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Fajar Nugroho</td>
+                <td class="px-3 py-3.5"><span class="rounded-md bg-successbg text-success px-2 py-0.5 text-[9.5px] font-bold">Pelunasan</span></td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">VA BCA</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 210.000</td>
+                <td class="px-3 py-3.5"><span class="inline-flex items-center gap-1 rounded-full bg-successbg text-success px-2.5 py-1 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Berhasil</span></td>
+                <td class="px-3 py-3.5 text-[11px] text-muted whitespace-nowrap">08 Des · 08.40</td>
+                <td class="px-5 py-3.5"><button onclick="openModal('modalTrx')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-softblue hover:text-primary transition"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button></td>
+              </tr>
+              <tr class="hover:bg-canvas/50 transition">
+                <td class="px-5 py-3.5 text-[11px] font-bold text-primary whitespace-nowrap">TRX-089</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-semibold text-navy whitespace-nowrap">#SRV-013</td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rina Kartika</td>
+                <td class="px-3 py-3.5"><span class="rounded-md bg-softblue text-primary px-2 py-0.5 text-[9.5px] font-bold">DP 30%</span></td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">QRIS Instan</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 51.000</td>
+                <td class="px-3 py-3.5"><span class="inline-flex items-center gap-1 rounded-full bg-warnbg text-accent px-2.5 py-1 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Menunggu</span></td>
+                <td class="px-3 py-3.5 text-[11px] text-muted whitespace-nowrap">08 Des · 08.05</td>
+                <td class="px-5 py-3.5"><button onclick="openModal('modalTrx')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-softblue hover:text-primary transition"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button></td>
+              </tr>
+              <tr class="hover:bg-canvas/50 transition">
+                <td class="px-5 py-3.5 text-[11px] font-bold text-primary whitespace-nowrap">TRX-088</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-semibold text-navy whitespace-nowrap">#SRV-009</td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Nadia Hanifah</td>
+                <td class="px-3 py-3.5"><span class="rounded-md bg-softblue text-primary px-2 py-0.5 text-[9.5px] font-bold">DP 30%</span></td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">QRIS Instan</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 24.000</td>
+                <td class="px-3 py-3.5"><span class="inline-flex items-center gap-1 rounded-full bg-successbg text-success px-2.5 py-1 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Berhasil</span></td>
+                <td class="px-3 py-3.5 text-[11px] text-muted whitespace-nowrap">07 Des · 16.20</td>
+                <td class="px-5 py-3.5"><button onclick="openModal('modalTrx')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-softblue hover:text-primary transition"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button></td>
+              </tr>
+              <tr class="hover:bg-canvas/50 transition">
+                <td class="px-5 py-3.5 text-[11px] font-bold text-primary whitespace-nowrap">TRX-087</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-semibold text-navy whitespace-nowrap">#SRV-008</td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Hendra Wijaya</td>
+                <td class="px-3 py-3.5"><span class="rounded-md bg-dangerbg text-danger px-2 py-0.5 text-[9.5px] font-bold">Refund</span></td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">VA BRI</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 60.000</td>
+                <td class="px-3 py-3.5"><span class="inline-flex items-center gap-1 rounded-full bg-softblue text-primary px-2.5 py-1 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Diproses</span></td>
+                <td class="px-3 py-3.5 text-[11px] text-muted whitespace-nowrap">07 Des · 15.10</td>
+                <td class="px-5 py-3.5"><button onclick="openModal('modalTrx')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-softblue hover:text-primary transition"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button></td>
+              </tr>
+              <tr class="hover:bg-canvas/50 transition">
+                <td class="px-5 py-3.5 text-[11px] font-bold text-primary whitespace-nowrap">TRX-086</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-semibold text-navy whitespace-nowrap">#SRV-006</td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Siti Aminah</td>
+                <td class="px-3 py-3.5"><span class="rounded-md bg-successbg text-success px-2 py-0.5 text-[9.5px] font-bold">Pelunasan</span></td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">QRIS Instan</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 224.000</td>
+                <td class="px-3 py-3.5"><span class="inline-flex items-center gap-1 rounded-full bg-successbg text-success px-2.5 py-1 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Berhasil</span></td>
+                <td class="px-3 py-3.5 text-[11px] text-muted whitespace-nowrap">06 Des · 14.00</td>
+                <td class="px-5 py-3.5"><button onclick="openModal('modalTrx')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-softblue hover:text-primary transition"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button></td>
+              </tr>
+              <tr class="hover:bg-canvas/50 transition">
+                <td class="px-5 py-3.5 text-[11px] font-bold text-primary whitespace-nowrap">TRX-085</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-semibold text-navy whitespace-nowrap">#SRV-005</td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Bayu Prakoso</td>
+                <td class="px-3 py-3.5"><span class="rounded-md bg-softblue text-primary px-2 py-0.5 text-[9.5px] font-bold">DP 30%</span></td>
+                <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">QRIS Instan</td>
+                <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 45.000</td>
+                <td class="px-3 py-3.5"><span class="inline-flex items-center gap-1 rounded-full bg-dangerbg text-danger px-2.5 py-1 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-danger"></span>Gagal</span></td>
+                <td class="px-3 py-3.5 text-[11px] text-muted whitespace-nowrap">06 Des · 11.30</td>
+                <td class="px-5 py-3.5"><button onclick="openModal('modalTrx')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-softblue hover:text-primary transition"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile -->
+        <div class="md:hidden divide-y divide-line border-t border-line">
+          <button onclick="openModal('modalTrx')" class="w-full text-left p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-primary">TRX-091 · #SRV-014</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-successbg text-success px-2 py-0.5 text-[9.5px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Berhasil</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <div><p class="text-[12.5px] font-bold text-navy">Dimas Wicaksono</p><p class="text-[10.5px] text-muted">DP 30% · QRIS · 09.12</p></div>
+              <p class="text-[13px] font-extrabold text-navy">Rp 24.000</p>
+            </div>
+          </button>
+          <button onclick="openModal('modalTrx')" class="w-full text-left p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-primary">TRX-090 · #SRV-012</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-successbg text-success px-2 py-0.5 text-[9.5px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Berhasil</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <div><p class="text-[12.5px] font-bold text-navy">Fajar Nugroho</p><p class="text-[10.5px] text-muted">Pelunasan · VA BCA · 08.40</p></div>
+              <p class="text-[13px] font-extrabold text-navy">Rp 210.000</p>
+            </div>
+          </button>
+          <button onclick="openModal('modalTrx')" class="w-full text-left p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-primary">TRX-089 · #SRV-013</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-warnbg text-accent px-2 py-0.5 text-[9.5px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Menunggu</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <div><p class="text-[12.5px] font-bold text-navy">Rina Kartika</p><p class="text-[10.5px] text-muted">DP 30% · QRIS · 08.05</p></div>
+              <p class="text-[13px] font-extrabold text-navy">Rp 51.000</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 px-4 sm:px-5 py-3.5 border-t border-line">
+          <p class="text-[11px] text-muted">Menampilkan <span class="font-bold text-navy">1–7</span> dari <span class="font-bold text-navy">326</span> transaksi</p>
+          <div class="flex items-center gap-1 sm:ml-auto">
+            <button class="h-8 px-2.5 rounded-lg border border-line text-[11px] font-semibold text-muted hover:bg-canvas flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">chevron_left</span> Sebelumnya</button>
+            <button class="w-8 h-8 rounded-lg bg-primary text-white text-[11px] font-bold">1</button>
+            <button class="w-8 h-8 rounded-lg border border-line text-[11px] font-semibold text-muted hover:bg-canvas">2</button>
+            <button class="w-8 h-8 rounded-lg border border-line text-[11px] font-semibold text-muted hover:bg-canvas">3</button>
+            <button class="h-8 px-2.5 rounded-lg border border-line text-[11px] font-semibold text-muted hover:bg-canvas flex items-center gap-1">Berikutnya <span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-[10px] text-muted py-2">Prototipe MVP OmahServis · Seluruh transaksi merupakan simulasi</p>
+    </main>
+  </div>
+</div>
+
+<!-- Modal transaksi -->
+<div id="modalTrx" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-navy/50" onclick="closeModal('modalTrx')"></div>
+  <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-6">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-line shadow-xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-line">
+        <div>
+          <h3 class="text-[15px] font-extrabold text-navy">Detail Transaksi</h3>
+          <p class="text-[10.5px] text-muted">TRX-251208-091 · 8 Des 2025, 09.12 WIB</p>
+        </div>
+        <button onclick="closeModal('modalTrx')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-canvas">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="rounded-2xl bg-gradient-to-br from-primary to-brand p-5 text-white">
+          <p class="text-[10.5px] text-white/60 font-semibold">Nominal DP Diterima</p>
+          <p class="mt-1 text-[28px] font-extrabold tracking-tight leading-none">Rp 24.000</p>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold"><span class="material-symbols-outlined text-[13px]">qr_code_2</span> QRIS Instan</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold"><span class="material-symbols-outlined text-[13px]">check_circle</span> Terverifikasi</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-line divide-y divide-line text-[11.5px]">
+          <div class="flex items-center justify-between p-3"><span class="text-muted">Pesanan</span><span class="font-bold text-primary">#SRV-251208-014</span></div>
+          <div class="flex items-center justify-between p-3"><span class="text-muted">Pelanggan</span><span class="font-bold text-navy">Dimas Wicaksono</span></div>
+          <div class="flex items-center justify-between p-3"><span class="text-muted">Teknisi</span><span class="font-bold text-navy">Budi Santoso</span></div>
+          <div class="flex items-center justify-between p-3"><span class="text-muted">Jenis transaksi</span><span class="font-bold text-navy">DP 30%</span></div>
+        </div>
+
+        <div class="rounded-xl bg-canvas p-4 space-y-2 text-[11.5px]">
+          <div class="flex items-center justify-between"><span class="text-muted">Total nilai pesanan</span><span class="font-semibold text-navy">Rp 76.500</span></div>
+          <div class="flex items-center justify-between"><span class="text-muted">DP dibayar</span><span class="font-bold text-success">Rp 24.000</span></div>
+          <div class="flex items-center justify-between"><span class="text-muted">Sisa pelunasan</span><span class="font-bold text-accent">Rp 52.500</span></div>
+          <div class="flex items-center justify-between pt-2 border-t border-line"><span class="font-bold text-navy">Status escrow</span><span class="inline-flex items-center gap-1 text-[10.5px] font-bold text-primary"><span class="material-symbols-outlined text-[15px]">lock</span> Ditahan</span></div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-line flex gap-2">
+        <button class="flex-1 h-10 rounded-xl border border-line text-[12px] font-bold text-navy hover:bg-canvas transition flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[17px]">download</span> Unduh</button>
+        <button onclick="closeModal('modalTrx')" class="flex-1 h-10 rounded-xl bg-primary hover:bg-primary/90 text-white text-[12px] font-bold transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    document.getElementById('overlay').classList.toggle('hidden');
+  }
+  function openModal(id) {
+    document.getElementById(id).classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function setTab(btn) {
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      b.className = 'tab-btn shrink-0 h-9 px-3.5 rounded-lg border border-line text-[11.5px] font-semibold text-muted hover:bg-canvas';
+    });
+    btn.className = 'tab-btn shrink-0 h-9 px-3.5 rounded-lg bg-primary text-white text-[11.5px] font-bold';
+  }
+</script>
+</body>
+</html>

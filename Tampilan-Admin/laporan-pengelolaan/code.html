@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laporan & Pengelolaan - OmahServis Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: '#0F2347', ink: '#0D1C2E', primary: '#163A8A', brand: '#002468',
+          accent: '#D9541A', accentHover: '#BA4512', canvas: '#F6F8FD', line: '#E3E8F1',
+          muted: '#6B7A90', softblue: '#EAF1FF', success: '#2E9E5B', successbg: '#E6F6EC',
+          warn: '#F5B301', warnbg: '#FFF4E5', danger: '#D64545', dangerbg: '#FDECEC'
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  .icon-fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E6; border-radius: 9999px; }
+</style>
+</head>
+<body class="bg-canvas text-ink antialiased">
+
+<div class="min-h-screen flex">
+  <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-navy/40 z-40 hidden lg:hidden"></div>
+
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-line flex flex-col -translate-x-full transition-transform duration-200 lg:translate-x-0 lg:static lg:z-auto shrink-0">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-line">
+      <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shrink-0">
+        <span class="material-symbols-outlined text-[22px]">home_repair_service</span>
+      </div>
+      <div class="min-w-0">
+        <p class="text-[15px] font-extrabold text-navy leading-tight tracking-tight">OmahServis</p>
+        <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-muted">Admin Panel</p>
+      </div>
+      <button onclick="toggleSidebar()" class="lg:hidden ml-auto w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-3">
+      <p class="px-3 pt-2 pb-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-muted">Menu Utama</p>
+      <div class="space-y-1">
+        <a href="../dashboard/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span> Dashboard
+        </a>
+        <a href="../pesanan/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span> Pesanan
+          <span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-warnbg text-accent">12</span>
+        </a>
+        <a href="../data-pelanggan/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">groups</span> Pelanggan
+        </a>
+        <a href="../data-teknisi/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">handyman</span> Teknisi
+          <span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-softblue text-primary">86</span>
+        </a>
+        <a href="../transaksi/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">payments</span> Transaksi
+        </a>
+        <a href="../laporan-pengelolaan/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-softblue text-primary text-[13px] font-bold">
+          <span class="material-symbols-outlined icon-fill text-[20px]">bar_chart</span> Laporan
+        </a>
+      </div>
+      <p class="px-3 pt-6 pb-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-muted">Sistem</p>
+      <div class="space-y-1">
+        <a href="../laporan-pengelolaan/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-canvas text-navy text-[13px] font-bold">
+          <span class="material-symbols-outlined text-[20px]">settings</span> Pengaturan
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-canvas hover:text-navy transition">
+          <span class="material-symbols-outlined text-[20px]">help</span> Pusat Bantuan
+        </a>
+      </div>
+    </nav>
+
+    <div class="p-3 border-t border-line">
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-canvas transition">
+        <div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center text-[11px] font-extrabold shrink-0">AS</div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-bold text-navy truncate">Aji Setyo P.</p>
+          <p class="text-[10px] text-muted">Super Admin</p>
+        </div>
+        <a href="../login/code.html" title="Keluar" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-dangerbg hover:text-danger transition">
+          <span class="material-symbols-outlined text-[19px]">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-16 bg-white border-b border-line sticky top-0 z-30 flex items-center gap-3 px-4 sm:px-6">
+      <button onclick="toggleSidebar()" class="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-navy hover:bg-canvas shrink-0">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+      <div class="min-w-0">
+        <h1 class="text-[16px] sm:text-[18px] font-extrabold text-navy tracking-tight truncate">Laporan & Pengelolaan</h1>
+        <p class="hidden sm:block text-[11px] text-muted leading-tight">Rekap pendapatan dan pengaturan aplikasi</p>
+      </div>
+      <div class="ml-auto flex items-center gap-2 sm:gap-3">
+        <div class="hidden xl:flex items-center gap-2 h-10 w-56 rounded-xl border border-line bg-canvas px-3">
+          <span class="material-symbols-outlined text-[19px] text-muted">search</span>
+          <input type="text" placeholder="Cari laporan..." class="w-full bg-transparent text-[12.5px] text-ink placeholder:text-muted outline-none" />
+        </div>
+        <button class="relative w-10 h-10 rounded-xl border border-line bg-white flex items-center justify-center text-navy hover:bg-canvas transition">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-white"></span>
+        </button>
+        <div class="hidden sm:block w-px h-6 bg-line"></div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center text-[11px] font-extrabold">AS</div>
+          <div class="hidden sm:block leading-tight">
+            <p class="text-[12px] font-bold text-navy">Aji Setyo P.</p>
+            <p class="text-[10px] text-muted">Super Admin</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div>
+          <h2 class="text-[19px] sm:text-[21px] font-extrabold text-navy tracking-tight">Laporan & Pengelolaan</h2>
+          <p class="text-[12px] text-muted mt-0.5">Periode 1–8 Desember 2025</p>
+        </div>
+        <div class="flex items-center gap-2 sm:ml-auto flex-wrap">
+          <button class="h-10 px-3 rounded-xl border border-line bg-white text-[11.5px] font-bold text-navy flex items-center gap-1.5 hover:bg-canvas transition">
+            <span class="material-symbols-outlined text-[17px] text-muted">calendar_today</span> Desember 2025
+            <span class="material-symbols-outlined text-[17px] text-muted">expand_more</span>
+          </button>
+          <button class="h-10 px-3 rounded-xl border border-line bg-white text-[11.5px] font-bold text-navy flex items-center gap-1.5 hover:bg-canvas transition">
+            <span class="material-symbols-outlined text-[17px] text-danger">picture_as_pdf</span> PDF
+          </button>
+          <button class="h-10 px-3 rounded-xl bg-success text-white text-[11.5px] font-bold flex items-center gap-1.5 hover:bg-success/90 transition">
+            <span class="material-symbols-outlined text-[17px]">table_view</span> Excel
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan -->
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="flex items-center gap-2 text-[11px] font-semibold text-muted"><span class="material-symbols-outlined text-[17px] text-primary">account_balance_wallet</span> Total Pendapatan</div>
+          <p class="mt-2 text-[21px] sm:text-[23px] font-extrabold text-navy leading-none">Rp 42,8 jt</p>
+          <p class="mt-2 text-[10px] font-bold text-success flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">trending_up</span> +14,2% vs Nov</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="flex items-center gap-2 text-[11px] font-semibold text-muted"><span class="material-symbols-outlined text-[17px] text-primary">receipt_long</span> Total Pesanan</div>
+          <p class="mt-2 text-[21px] sm:text-[23px] font-extrabold text-navy leading-none">214</p>
+          <p class="mt-2 text-[10px] font-bold text-success flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">trending_up</span> +6,4% vs Nov</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="flex items-center gap-2 text-[11px] font-semibold text-muted"><span class="material-symbols-outlined text-[17px] text-primary">functions</span> Rata-rata Pesanan</div>
+          <p class="mt-2 text-[21px] sm:text-[23px] font-extrabold text-navy leading-none">Rp 200 rb</p>
+          <p class="mt-2 text-[10px] font-bold text-muted">per pesanan selesai</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="flex items-center gap-2 text-[11px] font-semibold text-muted"><span class="material-symbols-outlined text-[17px] text-primary">percent</span> Tingkat Selesai</div>
+          <p class="mt-2 text-[21px] sm:text-[23px] font-extrabold text-navy leading-none">94,3%</p>
+          <p class="mt-2 text-[10px] font-bold text-success flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">trending_up</span> +2,1% vs Nov</p>
+        </div>
+      </div>
+
+      <!-- Chart + komposisi -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5">
+        <div class="xl:col-span-2 bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-[14px] font-extrabold text-navy">Tren Pendapatan 6 Bulan</h3>
+              <p class="text-[11px] text-muted mt-0.5">Pendapatan bersih setelah biaya layanan</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10.5px] font-semibold text-muted">
+              <span class="w-2 h-2 rounded-full bg-primary"></span> Pendapatan
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-end justify-between gap-2 sm:gap-5 h-48">
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-[9.5px] font-bold text-muted opacity-0 group-hover:opacity-100 transition whitespace-nowrap">22,4 jt</span>
+              <div class="w-full max-w-[42px] rounded-t-lg bg-primary/15 group-hover:bg-primary/35 transition" style="height:52%"></div>
+              <span class="text-[10px] font-semibold text-muted">Jul</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-[9.5px] font-bold text-muted opacity-0 group-hover:opacity-100 transition whitespace-nowrap">27,8 jt</span>
+              <div class="w-full max-w-[42px] rounded-t-lg bg-primary/15 group-hover:bg-primary/35 transition" style="height:65%"></div>
+              <span class="text-[10px] font-semibold text-muted">Agu</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-[9.5px] font-bold text-muted opacity-0 group-hover:opacity-100 transition whitespace-nowrap">31,2 jt</span>
+              <div class="w-full max-w-[42px] rounded-t-lg bg-primary/15 group-hover:bg-primary/35 transition" style="height:73%"></div>
+              <span class="text-[10px] font-semibold text-muted">Sep</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-[9.5px] font-bold text-muted opacity-0 group-hover:opacity-100 transition whitespace-nowrap">35,7 jt</span>
+              <div class="w-full max-w-[42px] rounded-t-lg bg-primary/15 group-hover:bg-primary/35 transition" style="height:83%"></div>
+              <span class="text-[10px] font-semibold text-muted">Okt</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-[9.5px] font-bold text-muted opacity-0 group-hover:opacity-100 transition whitespace-nowrap">39,1 jt</span>
+              <div class="w-full max-w-[42px] rounded-t-lg bg-primary/15 group-hover:bg-primary/35 transition" style="height:91%"></div>
+              <span class="text-[10px] font-semibold text-muted">Nov</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-[9.5px] font-bold text-accent opacity-100 whitespace-nowrap">42,8 jt</span>
+              <div class="w-full max-w-[42px] rounded-t-lg bg-accent" style="height:100%"></div>
+              <span class="text-[10px] font-bold text-accent">Des</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <h3 class="text-[14px] font-extrabold text-navy">Komposisi Pendapatan</h3>
+          <p class="text-[11px] text-muted mt-0.5">Berdasarkan kategori layanan</p>
+
+          <div class="flex justify-center py-5">
+            <div class="relative w-[140px] h-[140px] rounded-full" style="background: conic-gradient(#163A8A 0 42%, #D9541A 42% 63%, #2E9E5B 63% 80%, #F5B301 80% 91%, #CBD5E6 91% 100%);">
+              <div class="absolute inset-[17px] bg-white rounded-full flex flex-col items-center justify-center">
+                <p class="text-[11px] text-muted">Total</p>
+                <p class="text-[16px] font-extrabold text-navy leading-none">42,8 jt</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 text-[11.5px]"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span><span class="text-muted">Servis AC</span><span class="ml-auto font-bold text-navy">42%</span></div>
+            <div class="flex items-center gap-2 text-[11.5px]"><span class="w-2.5 h-2.5 rounded-sm bg-accent"></span><span class="text-muted">Kulkas</span><span class="ml-auto font-bold text-navy">21%</span></div>
+            <div class="flex items-center gap-2 text-[11.5px]"><span class="w-2.5 h-2.5 rounded-sm bg-success"></span><span class="text-muted">Mesin Cuci</span><span class="ml-auto font-bold text-navy">17%</span></div>
+            <div class="flex items-center gap-2 text-[11.5px]"><span class="w-2.5 h-2.5 rounded-sm bg-warn"></span><span class="text-muted">TV & Audio</span><span class="ml-auto font-bold text-navy">11%</span></div>
+            <div class="flex items-center gap-2 text-[11.5px]"><span class="w-2.5 h-2.5 rounded-sm bg-line"></span><span class="text-muted">Lainnya</span><span class="ml-auto font-bold text-navy">9%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rekap + kategori -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5">
+        <div class="xl:col-span-2 bg-white rounded-2xl border border-line overflow-hidden">
+          <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-[14px] font-extrabold text-navy">Rekap Bulanan</h3>
+              <p class="text-[11px] text-muted mt-0.5">Ringkasan performa 4 bulan terakhir</p>
+            </div>
+            <button class="h-8 px-2.5 rounded-lg border border-line text-[10.5px] font-bold text-navy hover:bg-canvas flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px] text-muted">download</span> CSV
+            </button>
+          </div>
+          <div class="overflow-x-auto border-t border-line">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="bg-canvas/60 border-b border-line">
+                  <th class="px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Bulan</th>
+                  <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Pesanan</th>
+                  <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Pendapatan</th>
+                  <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">DP</th>
+                  <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Pelunasan</th>
+                  <th class="px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">Pertumbuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                <tr class="hover:bg-canvas/50 transition">
+                  <td class="px-5 py-3.5 text-[12px] font-bold text-navy whitespace-nowrap">September 2025</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted">168</td>
+                  <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 31,2 jt</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rp 9,1 jt</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rp 22,1 jt</td>
+                  <td class="px-5 py-3.5"><span class="text-[11px] font-bold text-success">+9,1%</span></td>
+                </tr>
+                <tr class="hover:bg-canvas/50 transition">
+                  <td class="px-5 py-3.5 text-[12px] font-bold text-navy whitespace-nowrap">Oktober 2025</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted">182</td>
+                  <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 35,7 jt</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rp 10,4 jt</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rp 25,3 jt</td>
+                  <td class="px-5 py-3.5"><span class="text-[11px] font-bold text-success">+12,4%</span></td>
+                </tr>
+                <tr class="hover:bg-canvas/50 transition">
+                  <td class="px-5 py-3.5 text-[12px] font-bold text-navy whitespace-nowrap">November 2025</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted">201</td>
+                  <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 39,1 jt</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rp 11,6 jt</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rp 27,5 jt</td>
+                  <td class="px-5 py-3.5"><span class="text-[11px] font-bold text-success">+9,5%</span></td>
+                </tr>
+                <tr class="bg-warnbg/30">
+                  <td class="px-5 py-3.5">
+                    <p class="text-[12px] font-bold text-navy whitespace-nowrap">Desember 2025</p>
+                    <p class="text-[9.5px] text-accent font-semibold">s.d 8 Des · berjalan</p>
+                  </td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted">214</td>
+                  <td class="px-3 py-3.5 text-[11.5px] font-bold text-navy whitespace-nowrap">Rp 42,8 jt</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rp 12,4 jt</td>
+                  <td class="px-3 py-3.5 text-[11.5px] text-muted whitespace-nowrap">Rp 30,4 jt</td>
+                  <td class="px-5 py-3.5"><span class="text-[11px] font-bold text-success">+14,2%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flex items-center gap-2 px-5 py-3 bg-canvas/50 border-t border-line">
+            <span class="material-symbols-outlined text-[15px] text-muted">info</span>
+            <p class="text-[10px] text-muted">Rekap dihitung dari transaksi terverifikasi · diperbarui otomatis setiap pukul 00.00 WIB.</p>
+          </div>
+        </div>
+
+        <!-- Kategori layanan -->
+        <div class="bg-white rounded-2xl border border-line p-4 sm:p-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-[14px] font-extrabold text-navy">Kategori Layanan</h3>
+              <p class="text-[11px] text-muted mt-0.5">6 kategori aktif</p>
+            </div>
+            <button onclick="openModal('modalKategori')" class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center hover:bg-accentHover transition" title="Tambah kategori">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+
+          <div class="mt-4 space-y-2.5">
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-line">
+              <span class="w-9 h-9 rounded-lg bg-softblue text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">ac_unit</span></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11.5px] font-bold text-navy">Servis AC</p>
+                <p class="text-[9.5px] text-muted">90 pesanan · 42%</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" checked class="sr-only peer" />
+                <div class="w-9 h-5 bg-line peer-checked:bg-primary rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-line">
+              <span class="w-9 h-9 rounded-lg bg-warnbg text-accent flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">kitchen</span></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11.5px] font-bold text-navy">Kulkas & Freezer</p>
+                <p class="text-[9.5px] text-muted">45 pesanan · 21%</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" checked class="sr-only peer" />
+                <div class="w-9 h-5 bg-line peer-checked:bg-primary rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-line">
+              <span class="w-9 h-9 rounded-lg bg-successbg text-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">local_laundry_service</span></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11.5px] font-bold text-navy">Mesin Cuci</p>
+                <p class="text-[9.5px] text-muted">36 pesanan · 17%</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" checked class="sr-only peer" />
+                <div class="w-9 h-5 bg-line peer-checked:bg-primary rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-line">
+              <span class="w-9 h-9 rounded-lg bg-softblue text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">tv</span></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11.5px] font-bold text-navy">TV & Audio</p>
+                <p class="text-[9.5px] text-muted">24 pesanan · 11%</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" checked class="sr-only peer" />
+                <div class="w-9 h-5 bg-line peer-checked:bg-primary rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-line">
+              <span class="w-9 h-9 rounded-lg bg-softblue text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">microwave</span></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11.5px] font-bold text-navy">Alat Dapur</p>
+                <p class="text-[9.5px] text-muted">12 pesanan · 5%</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" checked class="sr-only peer" />
+                <div class="w-9 h-5 bg-line peer-checked:bg-primary rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-line opacity-60">
+              <span class="w-9 h-9 rounded-lg bg-canvas text-muted flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">water_damage</span></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11.5px] font-bold text-navy">Pompa & Listrik</p>
+                <p class="text-[9.5px] text-muted">7 pesanan · 4% · nonaktif</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" class="sr-only peer" />
+                <div class="w-9 h-5 bg-line peer-checked:bg-primary rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengaturan aplikasi -->
+      <div class="bg-white rounded-2xl border border-line overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-line">
+          <h3 class="text-[14px] font-extrabold text-navy">Pengaturan Aplikasi</h3>
+          <p class="text-[11px] text-muted mt-0.5">Konfigurasi operasional platform OmahServis</p>
+        </div>
+
+        <div class="divide-y divide-line">
+          <div class="flex items-center gap-3 p-4 sm:px-5">
+            <span class="w-9 h-9 rounded-xl bg-softblue text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">verified_user</span></span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[12px] font-bold text-navy">Verifikasi teknisi otomatis</p>
+              <p class="text-[10.5px] text-muted">Teknisi dengan dokumen lengkap langsung disetujui sistem</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" class="sr-only peer" />
+              <div class="w-10 h-5 bg-line peer-checked:bg-success rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-3 p-4 sm:px-5">
+            <span class="w-9 h-9 rounded-xl bg-softblue text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">lock</span></span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[12px] font-bold text-navy">Escrow wajib untuk semua pesanan</p>
+              <p class="text-[10.5px] text-muted">Dana pelanggan ditahan sampai servis dikonfirmasi selesai</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer" />
+              <div class="w-10 h-5 bg-line peer-checked:bg-success rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-3 p-4 sm:px-5">
+            <span class="w-9 h-9 rounded-xl bg-softblue text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">percent</span></span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[12px] font-bold text-navy">Batas DP pelanggan</p>
+              <p class="text-[10.5px] text-muted">Persentase DP yang dibayarkan di awal pesanan</p>
+            </div>
+            <select class="h-9 rounded-lg border border-line bg-white pl-3 pr-8 text-[11.5px] font-bold text-navy focus:border-primary focus:ring-0 shrink-0">
+              <option>30%</option>
+              <option>25%</option>
+              <option>50%</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3 p-4 sm:px-5">
+            <span class="w-9 h-9 rounded-xl bg-dangerbg text-danger flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">construction</span></span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[12px] font-bold text-navy">Mode maintenance</p>
+              <p class="text-[10.5px] text-muted">Nonaktifkan sementara pemesanan dari aplikasi pelanggan</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" class="sr-only peer" />
+              <div class="w-10 h-5 bg-line peer-checked:bg-danger rounded-full transition relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 sm:px-5 bg-canvas/60 border-t border-line">
+          <p class="text-[10.5px] text-muted">Perubahan pengaturan akan berlaku setelah disimpan.</p>
+          <div class="flex gap-2 sm:ml-auto">
+            <button class="h-9 px-3 rounded-lg border border-line bg-white text-[11px] font-bold text-navy hover:bg-canvas">Reset</button>
+            <button class="h-9 px-3.5 rounded-lg bg-primary hover:bg-primary/90 text-white text-[11px] font-bold">Simpan Pengaturan</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-[10px] text-muted py-2">Prototipe MVP OmahServis · Data laporan merupakan data contoh</p>
+    </main>
+  </div>
+</div>
+
+<!-- Modal tambah kategori -->
+<div id="modalKategori" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-navy/50" onclick="closeModal('modalKategori')"></div>
+  <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-6">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-line shadow-xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-line">
+        <div>
+          <h3 class="text-[15px] font-extrabold text-navy">Tambah Kategori Layanan</h3>
+          <p class="text-[10.5px] text-muted">Kategori baru langsung tampil di aplikasi</p>
+        </div>
+        <button onclick="closeModal('modalKategori')" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-canvas">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-[11.5px] font-semibold text-navy mb-1.5">Nama Kategori</label>
+          <input type="text" placeholder="Contoh: Servis Kamera CCTV" class="w-full h-11 rounded-xl border border-line bg-white px-3 text-[12.5px] placeholder:text-muted focus:border-primary focus:ring-0" />
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-semibold text-navy mb-1.5">Deskripsi Singkat</label>
+          <textarea rows="2" placeholder="Jelaskan layanan pada kategori ini" class="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[12.5px] placeholder:text-muted focus:border-primary focus:ring-0"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-semibold text-navy mb-1.5">Estimasi Harga Mulai</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-muted">Rp</span>
+            <input type="text" placeholder="50.000" class="w-full h-11 rounded-xl border border-line bg-white pl-10 pr-3 text-[12.5px] placeholder:text-muted focus:border-primary focus:ring-0" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2.5 rounded-xl bg-canvas p-3 cursor-pointer">
+          <input type="checkbox" checked class="w-4 h-4 rounded border-line text-primary focus:ring-primary" />
+          <span class="text-[11.5px] text-navy font-semibold">Aktifkan kategori setelah disimpan</span>
+        </label>
+      </div>
+      <div class="flex items-center gap-2 px-5 py-4 border-t border-line">
+        <button onclick="closeModal('modalKategori')" class="flex-1 h-10 rounded-xl border border-line text-[12px] font-bold text-navy hover:bg-canvas">Batal</button>
+        <button onclick="closeModal('modalKategori')" class="flex-1 h-10 rounded-xl bg-accent hover:bg-accentHover text-white text-[12px] font-bold">Simpan Kategori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    document.getElementById('overlay').classList.toggle('hidden');
+  }
+  function openModal(id) {
+    document.getElementById(id).classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+</script>
+</body>
+</html>
