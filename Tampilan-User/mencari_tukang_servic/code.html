@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>OmahServis - Pilih Kategori Servis &amp; Atur Lokasi</title>
+<!-- Tailwind CSS v3 with Forms & Container Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Font: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#12326E',
+              blue: '#163A8A',
+              lightBlue: '#EFF4FF',
+              sky: '#3B82F6',
+              orange: '#D9541A',
+              orangeHover: '#BF4612',
+              bgLight: '#F8F9FE',
+              surface: '#FFFFFF',
+              borderLight: '#E2E8F0',
+              muted: '#64748B',
+              dark: '#0F172A',
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(18, 50, 110, 0.06)',
+            'card': '0 2px 10px 0 rgba(0, 0, 0, 0.03)',
+            'sticky': '0 -4px 24px 0 rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Micro Styles -->
+<style data-purpose="base-layout">
+    body {
+      background-color: #ECEFF5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="map-decorations">
+    /* Subtle geometric grid to simulate clean vector mobile map */
+    .map-grid-pattern {
+      background-color: #EBF3F9;
+      background-image: 
+        radial-gradient(#D5E4F0 1.2px, transparent 1.2px), 
+        linear-gradient(to right, #DFEAF2 1px, transparent 1px),
+        linear-gradient(to bottom, #DFEAF2 1px, transparent 1px);
+      background-size: 20px 20px, 48px 48px, 48px 48px;
+    }
+    .map-road-1 {
+      position: absolute;
+      top: 36%;
+      left: -20px;
+      right: -20px;
+      height: 18px;
+      background: #FFFFFF;
+      transform: rotate(-10deg);
+      border-top: 1.5px solid #D5E1EC;
+      border-bottom: 1.5px solid #D5E1EC;
+    }
+    .map-road-2 {
+      position: absolute;
+      top: -20px;
+      bottom: -20px;
+      left: 54%;
+      width: 20px;
+      background: #FFFFFF;
+      transform: rotate(26deg);
+      border-left: 1.5px solid #D5E1EC;
+      border-right: 1.5px solid #D5E1EC;
+    }
+    .map-river {
+      position: absolute;
+      bottom: -15px;
+      left: -10px;
+      width: 140px;
+      height: 80px;
+      border-radius: 999px;
+      background: #D7ECFB;
+      opacity: 0.8;
+    }
+  </style>
+<!-- END: Custom Micro Styles -->
+</head>
+<body class="flex justify-center items-start min-h-screen p-0 sm:py-6">
+<!-- BEGIN: Mobile Device Frame (390px width for iPhone standard) -->
+<main class="w-full max-w-[390px] min-h-screen bg-brand-bgLight text-brand-dark flex flex-col relative shadow-2xl sm:rounded-[36px] overflow-hidden border border-slate-200/80">
+<!-- BEGIN: Mobile Status Bar -->
+<header class="w-full pt-3 px-6 pb-2 flex justify-between items-center bg-white/95 backdrop-blur-md sticky top-0 z-40" data-purpose="status-bar">
+<!-- Time -->
+<span class="text-sm font-semibold tracking-tight text-slate-800">9:41</span>
+<!-- Right Status Icons -->
+<div class="flex items-center space-x-1.5 text-slate-800">
+<!-- Cellular Signal -->
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 17h3v4H2v-4zm6-5h3v9H8v-9zm6-5h3v14h-3V7zm6-4h3v18h-3V3z"></path>
+</svg>
+<!-- Wi-Fi -->
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4zm0 3.25c3.55 0 6.84 1.34 9.35 3.56L12 19.98 2.65 10.81C5.16 8.59 8.45 7.25 12 7.25z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="w-5 h-2.5 border border-slate-700 rounded-sm p-0.5 flex items-center">
+<div class="h-full w-3.5 bg-slate-800 rounded-2xs"></div>
+</div>
+</div>
+</header>
+<!-- END: Mobile Status Bar -->
+<!-- BEGIN: Top Navigation Bar -->
+<section class="px-5 py-3 bg-white border-b border-brand-borderLight flex items-center justify-between sticky top-[38px] z-30" data-purpose="nav-header">
+<!-- Back Button -->
+<button aria-label="Kembali" class="w-10 h-10 rounded-full bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-700 active:scale-95 transition-all shadow-sm" type="button">
+<svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Page Title -->
+<div class="text-center">
+<h1 class="text-base font-bold text-slate-900 leading-tight">Pilih Layanan &amp; Lokasi</h1>
+<p class="text-[11px] text-slate-500 font-medium">OmahServis Magelang</p>
+</div>
+<!-- Info / Help Button -->
+<button aria-label="Bantuan Layanan" class="w-10 h-10 rounded-full bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-600 hover:text-slate-800 active:scale-95 transition-all shadow-sm" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</section>
+<!-- END: Top Navigation Bar -->
+<!-- BEGIN: Stepper Progress Header -->
+<nav aria-label="Alur Pemesanan" class="bg-white px-5 pt-3 pb-4 border-b border-brand-borderLight shadow-sm" data-purpose="step-indicator">
+<div class="flex items-center justify-between">
+<!-- Step 1 (Active) -->
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-brand-blue text-white text-xs font-bold flex items-center justify-center ring-4 ring-blue-50">
+            1
+          </div>
+<span class="text-xs font-bold text-brand-blue tracking-tight">Pilih Layanan</span>
+</div>
+<div class="h-0.5 w-7 bg-slate-200 rounded"></div>
+<!-- Step 2 -->
+<div class="flex items-center space-x-2 opacity-65">
+<div class="w-6 h-6 rounded-full bg-slate-100 border border-slate-300 text-slate-500 text-xs font-semibold flex items-center justify-center">
+            2
+          </div>
+<span class="text-xs font-medium text-slate-600">Teknisi</span>
+</div>
+<div class="h-0.5 w-7 bg-slate-200 rounded"></div>
+<!-- Step 3 -->
+<div class="flex items-center space-x-1.5 opacity-65">
+<div class="w-6 h-6 rounded-full bg-slate-100 border border-slate-300 text-slate-500 text-xs font-semibold flex items-center justify-center">
+            3
+          </div>
+<span class="text-xs font-medium text-slate-600">Estimasi</span>
+</div>
+</div>
+</nav>
+<!-- END: Stepper Progress Header -->
+<!-- Scrollable Content Body -->
+<div class="flex-1 overflow-y-auto px-4 py-4 space-y-5 pb-36 custom-scroll">
+<!-- BEGIN: Section 1 - Lokasi Pemesan -->
+<section class="space-y-2.5" data-purpose="location-section">
+<!-- Section Header with Pin -->
+<div class="flex items-center justify-between px-0.5">
+<div class="flex items-center space-x-2">
+<span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+<h2 class="text-sm font-bold text-slate-900 tracking-tight">Alamat Kunjungan Teknisi</h2>
+</div>
+<button class="text-xs font-semibold text-brand-sky hover:text-blue-700" type="button">Ubah Lokasi</button>
+</div>
+<!-- Address Card & Interactive Map Preview -->
+<div class="bg-white rounded-2xl border border-brand-borderLight shadow-soft p-3.5 space-y-3">
+<!-- Main Address Detail -->
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center space-x-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+<p class="text-xs font-bold text-slate-900 leading-snug">Jl. Pahlawan No. 42, Magelang Tengah</p>
+</div>
+<p class="text-[11px] text-slate-500 pl-3.5 leading-relaxed">
+                Rumah cat putih pagar hitam • Kota Magelang, Jawa Tengah
+              </p>
+</div>
+<!-- Quick GPS Relocate button -->
+<button class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 hover:text-blue-600 hover:border-blue-200 transition-colors" title="Gunakan GPS Saat Ini" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0013 3.06V1h-2v2.06A8.994 8.994 0 003.06 11H1v2h2.06A8.994 8.994 0 0011 20.94V23h2v-2.06A8.994 8.994 0 0020.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Mini Map Preview Snippet -->
+<div class="relative w-full h-28 rounded-xl overflow-hidden border border-slate-200 map-grid-pattern flex items-center justify-center">
+<!-- Simulated Map Roads and River -->
+<div class="map-road-1"></div>
+<div class="map-road-2"></div>
+<div class="map-river"></div>
+<!-- Technician marker nearby (preview indicator) -->
+<div class="absolute top-4 right-10 flex flex-col items-center opacity-85">
+<span class="w-6 h-6 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-md">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+<!-- Center User Location Pin with radar ring -->
+<div class="relative flex items-center justify-center z-10">
+<div class="absolute w-12 h-12 bg-blue-500/20 rounded-full animate-ping"></div>
+<div class="w-9 h-9 bg-brand-blue/15 rounded-full flex items-center justify-center p-1.5 shadow-sm">
+<div class="w-5 h-5 bg-brand-blue rounded-full border-2 border-white flex items-center justify-center shadow-md">
+<span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+</div>
+</div>
+</div>
+<!-- Floating Pill Button: Atur Pin Point -->
+<button class="absolute bottom-2.5 right-2.5 z-20 px-3 py-1.5 bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-800 text-[11px] font-semibold rounded-lg shadow-sm flex items-center space-x-1.5 hover:bg-white active:scale-95 transition-transform" type="button">
+<svg class="w-3.5 h-3.5 text-brand-orange" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" fill-rule="evenodd"></path>
+</svg>
+<span>Atur Pin Point</span>
+</button>
+</div>
+</div>
+</section>
+<!-- END: Section 1 - Lokasi Pemesan -->
+<!-- BEGIN: Section 2 - Kategori Perangkat -->
+<section class="space-y-3" data-purpose="service-category-selection">
+<!-- Title and Search Box -->
+<div class="space-y-2">
+<div class="flex items-center justify-between px-0.5">
+<h2 class="text-sm font-bold text-slate-900 tracking-tight">Kategori Elektronik / Perangkat</h2>
+<span class="text-[11px] font-medium text-slate-500">Pilih salah satu</span>
+</div>
+<!-- Search Input -->
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="w-full pl-9 pr-4 py-2.5 bg-white border border-brand-borderLight text-xs rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue shadow-sm transition-all" placeholder="Cari jenis perangkat (misal: AC, Mesin Cuci...)" type="text"/>
+</div>
+</div>
+<!-- Grid of Categories (2 columns) -->
+<div aria-label="Daftar Kategori Perangkat" class="grid grid-cols-2 gap-2.5" role="radiogroup">
+<!-- Card 1: Servis AC (ACTIVE SELECTED) -->
+<div aria-checked="true" class="relative p-3 rounded-2xl bg-brand-lightBlue border-2 border-brand-blue shadow-sm cursor-pointer flex flex-col justify-between transition-all" role="radio" tabindex="0">
+<!-- Active Checkmark Badge -->
+<div class="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-brand-blue text-white flex items-center justify-center shadow">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Icon Container -->
+<div class="w-11 h-11 rounded-xl bg-white border border-blue-200/60 flex items-center justify-center text-brand-blue mb-2.5 shadow-xs">
+<!-- Split AC Vector Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="9" rx="2" stroke-linecap="round" width="20" x="2" y="5"></rect>
+<path d="M6 10h12" stroke-linecap="round"></path>
+<path d="M5 18c1-1.5 2-1.5 3 0s2 1.5 3 0" stroke-linecap="round"></path>
+<path d="M13 18c1-1.5 2-1.5 3 0s2 1.5 3 0" stroke-linecap="round"></path>
+</svg>
+</div>
+<!-- Labels -->
+<div>
+<p class="text-xs font-bold text-brand-navy">Servis AC</p>
+<p class="text-[10px] text-brand-sky font-semibold mt-0.5">Split, Inverter, Cassette</p>
+</div>
+</div>
+<!-- Card 2: Mesin Cuci -->
+<div aria-checked="false" class="relative p-3 rounded-2xl bg-white border border-brand-borderLight hover:border-slate-300 shadow-card cursor-pointer flex flex-col justify-between transition-all active:scale-[0.98]" role="radio" tabindex="0">
+<div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-700 mb-2.5">
+<!-- Washing Machine Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="20" rx="3" width="16" x="4" y="2"></rect>
+<circle cx="12" cy="13" r="4.5"></circle>
+<circle cx="8" cy="6" fill="currentColor" r="1"></circle>
+<path d="M13 6h3" stroke-linecap="round"></path>
+</svg>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800">Mesin Cuci</p>
+<p class="text-[10px] text-slate-500 mt-0.5">1 Tabung, 2 Tabung, Front Load</p>
+</div>
+</div>
+<!-- Card 3: Kulkas / Freezer -->
+<div aria-checked="false" class="relative p-3 rounded-2xl bg-white border border-brand-borderLight hover:border-slate-300 shadow-card cursor-pointer flex flex-col justify-between transition-all active:scale-[0.98]" role="radio" tabindex="0">
+<div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-700 mb-2.5">
+<!-- Refrigerator Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="20" rx="2.5" width="14" x="5" y="2"></rect>
+<line x1="5" x2="19" y1="9" y2="9"></line>
+<line stroke-linecap="round" x1="8" x2="8" y1="5.5" y2="7.5"></line>
+<line stroke-linecap="round" x1="8" x2="8" y1="12" y2="15"></line>
+</svg>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800">Kulkas / Freezer</p>
+<p class="text-[10px] text-slate-500 mt-0.5">Tidak dingin, freon, bocor</p>
+</div>
+</div>
+<!-- Card 4: Televisi & Audio -->
+<div aria-checked="false" class="relative p-3 rounded-2xl bg-white border border-brand-borderLight hover:border-slate-300 shadow-card cursor-pointer flex flex-col justify-between transition-all active:scale-[0.98]" role="radio" tabindex="0">
+<div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-700 mb-2.5">
+<!-- TV Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="13" rx="2" width="18" x="3" y="4"></rect>
+<path d="M8 20h8M12 17v3" stroke-linecap="round"></path>
+</svg>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800">Televisi &amp; Audio</p>
+<p class="text-[10px] text-slate-500 mt-0.5">Smart TV, LED, Soundbar</p>
+</div>
+</div>
+<!-- Card 5: Peralatan Dapur -->
+<div aria-checked="false" class="relative p-3 rounded-2xl bg-white border border-brand-borderLight hover:border-slate-300 shadow-card cursor-pointer flex flex-col justify-between transition-all active:scale-[0.98]" role="radio" tabindex="0">
+<div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-700 mb-2.5">
+<!-- Kitchen Blender/Microwave Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="18" x="3" y="5"></rect>
+<rect height="8" rx="1" width="8" x="6" y="8"></rect>
+<circle cx="17.5" cy="9.5" fill="currentColor" r="1"></circle>
+<circle cx="17.5" cy="14.5" fill="currentColor" r="1"></circle>
+</svg>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800">Peralatan Dapur</p>
+<p class="text-[10px] text-slate-500 mt-0.5">Microwave, Blender, Oven</p>
+</div>
+</div>
+<!-- Card 6: Pompa & Kelistrikan -->
+<div aria-checked="false" class="relative p-3 rounded-2xl bg-white border border-brand-borderLight hover:border-slate-300 shadow-card cursor-pointer flex flex-col justify-between transition-all active:scale-[0.98]" role="radio" tabindex="0">
+<div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-700 mb-2.5">
+<!-- Lightning / Pump Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800">Pompa Air &amp; Listrik</p>
+<p class="text-[10px] text-slate-500 mt-0.5">Instalasi, Konslet, Pompa</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Section 2 - Kategori Perangkat -->
+<!-- BEGIN: Section 3 - Detail Kerusakan Singkat -->
+<section class="bg-white rounded-2xl p-4 border border-brand-borderLight shadow-soft space-y-3" data-purpose="issue-detail-section">
+<div class="flex items-center justify-between">
+<h2 class="text-xs font-bold text-slate-900 tracking-tight flex items-center space-x-1.5">
+<span>Detail Keluhan (AC)</span>
+<span class="text-[10px] font-normal text-slate-400">• Opsional</span>
+</h2>
+<span class="text-[10px] text-brand-navy font-semibold bg-brand-lightBlue px-2 py-0.5 rounded-full">Bisa pilih &gt; 1</span>
+</div>
+<!-- Issue Tags -->
+<div class="flex flex-wrap gap-2 pt-0.5">
+<!-- Tag Selected -->
+<button class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-brand-blue text-white border border-brand-blue shadow-xs flex items-center space-x-1" type="button">
+<span>AC Tidak Dingin</span>
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Tag Unselected -->
+<button class="px-3 py-1.5 rounded-xl text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200/90 hover:bg-slate-100 transition-colors" type="button">
+            Bocor Air / Menetes
+          </button>
+<button class="px-3 py-1.5 rounded-xl text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200/90 hover:bg-slate-100 transition-colors" type="button">
+            Cuci Rutin / Berdebu
+          </button>
+<button class="px-3 py-1.5 rounded-xl text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200/90 hover:bg-slate-100 transition-colors" type="button">
+            Bunyi Bising
+          </button>
+<button class="px-3 py-1.5 rounded-xl text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200/90 hover:bg-slate-100 transition-colors" type="button">
+            Mati Total
+          </button>
+</div>
+<!-- Notes Input Field -->
+<div class="pt-1">
+<textarea class="w-full p-2.5 bg-slate-50 border border-slate-200 text-xs rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue focus:bg-white transition-all resize-none" placeholder="Tulis catatan kendala untuk teknisi (misal: unit indoor di lantai 2)..." rows="2"></textarea>
+</div>
+</section>
+<!-- END: Section 3 - Detail Kerusakan Singkat -->
+<!-- Trust Badge Banner -->
+<aside class="flex items-center space-x-3 p-3 bg-white/70 border border-slate-200/80 rounded-2xl" data-purpose="safety-guarantee">
+<div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zm3.707 6.764a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<p class="text-[11px] text-slate-600 leading-snug font-medium">
+          Semua teknisi mitra <strong class="text-slate-900 font-bold">OmahServis</strong> telah diverifikasi kartu identitas dan tersertifikasi resmi.
+        </p>
+</aside>
+</div>
+<!-- END: Scrollable Content Body -->
+<!-- BEGIN: Sticky Bottom Bar -->
+<footer class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 pt-3 pb-6 shadow-sticky z-40" data-purpose="sticky-bottom-action">
+<!-- Order Summary Snippet -->
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-xs text-slate-500 font-medium">Layanan dipilih:</span>
+<span class="text-xs font-bold text-slate-900">Servis AC</span>
+</div>
+<span class="text-[11px] font-semibold text-brand-sky">3 Teknisi Standby</span>
+</div>
+<!-- Main Action Button -->
+<button class="w-full py-3.5 px-4 bg-brand-orange hover:bg-brand-orangeHover active:scale-[0.99] text-white font-bold text-sm rounded-2xl shadow-lg shadow-orange-500/25 flex items-center justify-center space-x-2 transition-all cursor-pointer" type="button">
+<span>Lanjut Cari Teknisi Terdekat</span>
+<svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Home Indicator bar (iOS) -->
+<div class="w-32 h-1 bg-slate-300 rounded-full mx-auto mt-4"></div>
+</footer>
+<!-- END: Sticky Bottom Bar -->
+</main>
+<!-- END: Mobile Device Frame -->
+</body></html>

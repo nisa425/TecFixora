@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "outline-variant": "#c4c6d3", "on-surface-variant": "#444651", "surface-container-lowest": "#ffffff", "surface-tint": "#3c5aab", "secondary": "#a93800", "surface-container-low": "#eff4ff", "on-tertiary-fixed": "#00210d", "inverse-primary": "#b3c5ff", "on-primary-fixed-variant": "#204292", "tertiary-fixed": "#8df9ac", "surface-container-highest": "#d4e4fd", "primary-container": "#163a8a", "primary-fixed": "#dbe1ff", "on-tertiary-container": "#54bf78", "on-secondary-fixed": "#380d00", "secondary-fixed-dim": "#ffb59b", "surface-container": "#e5eeff", "background": "#f8f9ff", "on-secondary-fixed-variant": "#812900", "on-secondary": "#ffffff", "surface-bright": "#f8f9ff", "on-error": "#ffffff", "error": "#ba1a1a", "inverse-surface": "#223144", "secondary-container": "#ff6f34", "primary-fixed-dim": "#b3c5ff", "surface": "#f8f9ff", "inverse-on-surface": "#eaf1ff", "outline": "#747683", "primary": "#002468", "on-secondary-container": "#5f1c00", "on-background": "#0d1c2e", "on-primary-container": "#8ba8ff", "on-tertiary": "#ffffff", "on-primary-fixed": "#00174a", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#005229", "tertiary-fixed-dim": "#71dc92", "secondary-fixed": "#ffdbcf", "tertiary-container": "#004a24", "tertiary": "#003116", "on-surface": "#0d1c2e", "on-error-container": "#93000a", "surface-container-high": "#dce9ff", "surface-dim": "#ccdbf4", "error-container": "#ffdad6", "surface-variant": "#d4e4fd" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "16px", "space-md": "12px", "space-xs": "4px", "space-xl": "24px", "margin": "16px", "gutter": "12px", "gutter-sm": "8px", "space-sm": "8px" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, "fontSize": { "headline-md": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700"}], "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600"}], "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}], "title-md": ["16px", {"lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-white pt-safe"><div class="h-16 px-margin flex items-center justify-between"><button aria-label="Kembali" class="w-10 h-10 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center text-on-surface hover:bg-slate-100 transition-colors shrink-0" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><div class="flex flex-col items-center text-center min-w-0 px-2"><h1 class="font-title-md text-title-md text-on-surface truncate">Detail Pemesanan Servis</h1><span class="font-label-sm text-label-sm text-on-surface-variant truncate">OmahServis Magelang</span></div><button aria-label="Bantuan Servis" class="w-10 h-10 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center text-on-surface-variant hover:bg-slate-100 transition-colors shrink-0" type="button"><span class="material-symbols-outlined text-[22px]">help</span></button></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-32">
+<!-- Stepper Indicator -->
+<section class="-mx-margin px-margin bg-white border-b border-slate-100 py-3 mb-4"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5 shrink-0"><div class="w-6 h-6 rounded-full bg-[#16a34a] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-white text-[14px] font-bold">check</span></div><span class="font-label-sm text-label-sm text-on-surface font-medium whitespace-nowrap">Pilih Layanan</span></div><div class="h-0.5 flex-1 bg-[#16a34a] mx-2"></div><div class="flex items-center gap-1.5 shrink-0"><div class="w-6 h-6 rounded-full bg-[#16a34a] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-white text-[14px] font-bold">check</span></div><span class="font-label-sm text-label-sm text-on-surface font-medium whitespace-nowrap">Teknisi</span></div><div class="h-0.5 flex-1 bg-[#163a8a] mx-2"></div><div class="flex items-center gap-1.5 shrink-0"><div class="w-6 h-6 rounded-full bg-[#163a8a] flex items-center justify-center shrink-0"><span class="font-label-sm text-label-sm text-white font-bold">3</span></div><span class="font-label-sm text-label-sm text-[#163a8a] font-bold whitespace-nowrap">Estimasi</span></div></div></section>
+<!-- Selected Technician Card -->
+<section class="w-full mb-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">engineering</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Teknisi Terpilih</span>
+</div>
+<button class="text-primary-container font-label-md text-label-md hover:underline flex items-center gap-0.5" type="button">
+          Ganti Teknisi
+          <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<div class="flex items-start gap-3 pt-1">
+<div class="relative shrink-0">
+<img class="w-14 h-14 rounded-full object-cover" data-alt="Portrait photo of an Indonesian certified male air conditioner technician wearing clean dark blue work polo uniform, friendly confident smile, natural daylight, soft studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe7_-wLMQpaaWzyjsYLm-vwkKXe-LBeHRp9He0E7B0HP1JqN3Fwc-bsfsUIf2NF4dgVqY_gM-4iKcu_xX8UgVW_8EZSvxQeFpJXahP-VGBhZYX8kLOjxvtnLTS1CS05oHZFw_wUHuFHD0uaVA6ZBgBkWcqrn9Tqdp51pFo_4lgp36a8w50jP9pzxyGCiY56qNO-E7bsSeXpPKK4huFkfbYBbHy_HFCZ8SnEcMORno">
+<div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-title-md text-title-md text-on-surface truncate">Budi Santoso</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Budi Elektronik Service</p>
+<div class="flex items-center flex-wrap gap-2 mt-1.5">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-secondary-container text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">4.8</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">(1.2k)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">near_me</span>
+<span>0.9 km</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-3 flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg">
+<span class="font-label-sm text-label-sm text-primary-container font-medium truncate">Spesialis AC Split &amp; Inverter</span>
+<div class="flex items-center gap-1 bg-tertiary-container/10 px-2 py-0.5 rounded-full shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container font-semibold">Tiba ±10 mnt</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Service & AC Unit Details -->
+<section class="w-full mb-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-4">
+<!-- Service Header -->
+<div class="flex items-start justify-between pb-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Layanan Dipesan</span>
+<h3 class="font-title-md text-title-md text-on-surface mt-0.5">Servis &amp; Cuci AC Standar</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Model AC Wall Split (0.5 PK - 2 PK)</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[22px]">mode_fan</span>
+</div>
+</div>
+<!-- Unit Stepper Counter -->
+<div class="bg-surface-container-low p-3.5 rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Jumlah Unit AC</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Maksimal 5 unit per pesanan</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-lowest px-2 py-1.5 rounded-lg shadow-xs">
+<button aria-label="Kurangi unit" class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform" id="btn-minus" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="font-title-md text-title-md text-on-surface w-6 text-center font-bold" id="unit-count">1</span>
+<button aria-label="Tambah unit" class="w-7 h-7 rounded-md bg-primary-container text-surface-container-lowest flex items-center justify-center active:scale-95 transition-transform" id="btn-plus" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Service Checklist Options -->
+<div class="flex flex-col gap-2.5">
+<label class="font-label-md text-label-md text-on-surface">Pilih Kebutuhan / Gejala Tambahan</label>
+<!-- Option 1 -->
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-highest/60 cursor-pointer">
+<div class="flex items-center gap-3">
+<input checked="" class="w-5 h-5 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Cuci AC Rutin &amp; Pembersihan Filter</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pembersihan indoor &amp; outdoor bertekanan</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container font-semibold shrink-0">Wajib</span>
+</label>
+<!-- Option 2 -->
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded text-primary-container accent-primary-container cursor-pointer" id="check-freon" type="checkbox">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Tambah / Isi Freon (R32 / R410)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Disarankan jika AC sudah kurang dingin</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium shrink-0">+Rp 50rb</span>
+</label>
+<!-- Option 3 -->
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Pengecekan Kebocoran Pipa &amp; Selang</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Diagnosa jika unit indoor sering menetes</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium shrink-0">Cek Gratis</span>
+</label>
+</div>
+<!-- Notes to Technician -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="technician-notes">Catatan Tambahan untuk Teknisi</label>
+<div class="relative">
+<textarea class="w-full bg-surface-container-low text-on-surface p-3 rounded-xl font-body-md text-body-md focus:outline-none focus:bg-surface-container-highest transition-colors resize-none" id="technician-notes" placeholder="Contoh: Unit di lantai 2, bawa tangga 3 meter..." rows="2">Unit indoor di ruang tamu lantai 1, air menetes sedikit saat dinyalakan malam hari.</textarea>
+<span class="absolute bottom-2 right-2 text-on-surface-variant font-label-sm text-label-sm">68/150</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Schedule & Location Section -->
+<section class="w-full mb-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">calendar_clock</span>
+<h3 class="font-title-md text-title-md text-on-surface">Waktu Kunjungan Teknisi</h3>
+</div>
+<!-- Time slot selectors -->
+<div class="grid grid-cols-1 gap-2.5">
+<!-- Now Option (Selected) -->
+<div class="p-3.5 rounded-xl bg-surface-container-highest/70 flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="w-2 h-2 rounded-full bg-surface-container-lowest"></span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Sekarang / Secepatnya</span>
+<span class="bg-secondary-container text-on-secondary font-label-sm text-label-sm px-2 py-0.2 rounded-full">Paling Cepat</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Estimasi teknisi tiba dalam ±10 - 20 menit</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary-container text-[20px]">bolt</span>
+</div>
+<!-- Scheduled Option -->
+<div class="p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shrink-0"></div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface">Jadwalkan Waktu Lain</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Selasa, 25 Nov 2025 • 09:00 - 11:00 WIB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">event</span>
+</div>
+</div>
+<!-- Address Box -->
+<div class="mt-1 pt-3 bg-surface-container-low p-3.5 rounded-xl flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">location_on</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Alamat Kunjungan</p>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold mt-0.5">Jl. Pahlawan No. 42, Magelang Tengah</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rumah cat putih pagar hitam, samping Toko Berkah</p>
+</div>
+</div>
+<button class="text-primary-container font-label-md text-label-md hover:underline shrink-0" type="button">
+          Ubah
+        </button>
+</div>
+</div>
+</section>
+<!-- Transparent Cost Estimation -->
+<section class="w-full mb-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">receipt_long</span>
+<h3 class="font-title-md text-title-md text-on-surface">Estimasi Biaya Transparan</h3>
+</div>
+<span class="bg-surface-container text-primary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full">Standar Standarisasi</span>
+</div>
+<div class="flex flex-col gap-2 pt-1 font-body-sm text-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Biaya Kunjungan &amp; Pengecekan</span>
+<span class="font-label-md text-label-md text-on-surface">Rp 10.000</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span>Estimasi Jasa Cuci AC (<span id="summary-unit">1</span> unit)</span>
+<span class="material-symbols-outlined text-[14px]">info</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface" id="cost-range">Rp 60.000 – Rp 180.000</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Biaya Layanan Aplikasi</span>
+<span class="font-label-md text-label-md text-on-tertiary-container font-bold">GRATIS</span>
+</div>
+<div class="my-1.5 h-px bg-surface-container"></div>
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-bold">DP Wajib (30%)</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Kunci jadwal &amp; reservasi teknisi</p>
+</div>
+<div class="text-right">
+<span class="font-title-md text-title-md text-secondary font-bold" id="dp-range">Rp 21.000 – Rp 57.000</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sisa dibayar setelah servis selesai</p>
+</div>
+</div>
+</div>
+<!-- Escrow Guarantee Badge -->
+<div class="bg-tertiary-container/10 p-3 rounded-xl flex items-start gap-2.5 mt-1">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;">shield</span>
+<div>
+<p class="font-label-md text-label-md text-on-tertiary-container font-bold">Garansi Escrow OmahServis</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+            Dana DP aman di rekening bersama. Dilindungi garansi servis dingin 30 hari teknisi datang ulang tanpa biaya jika bermasalah.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest shadow-[0_-4px_20px_rgba(15,35,71,0.08)] px-margin py-3 pb-safe">
+<div class="flex flex-col gap-2 max-w-[480px] mx-auto">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Estimasi Total Biaya</span>
+<p class="font-label-lg text-label-lg text-on-surface font-bold" id="bar-estimate">Rp 70.000 – Rp 190.000</p>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bayar DP Sekarang</span>
+<p class="font-title-md text-title-md text-secondary font-bold" id="bar-dp">Mulai Rp 21.000</p>
+</div>
+</div>
+<button class="w-full h-[52px] bg-secondary-container hover:bg-secondary active:scale-[0.99] text-on-secondary rounded-[14px] font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-md transition-all" type="button">
+<span>Konfirmasi &amp; Lanjut Bayar DP</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    let units = 1;
+    const btnMinus = document.getElementById('btn-minus');
+    const btnPlus = document.getElementById('btn-plus');
+    const unitDisplay = document.getElementById('unit-count');
+    const summaryUnit = document.getElementById('summary-unit');
+    const costRange = document.getElementById('cost-range');
+    const dpRange = document.getElementById('dp-range');
+    const barEstimate = document.getElementById('bar-estimate');
+    const barDp = document.getElementById('bar-dp');
+
+    function updateCalculations() {
+      unitDisplay.textContent = units;
+      summaryUnit.textContent = units;
+      
+      const minService = 60000 * units;
+      const maxService = 180000 * units;
+      const visitFee = 10000;
+
+      const totalMin = minService + visitFee;
+      const totalMax = maxService + visitFee;
+
+      const dpMin = Math.round(totalMin * 0.3);
+      const dpMax = Math.round(totalMax * 0.3);
+
+      costRange.textContent = 'Rp ' + minService.toLocaleString('id-ID') + ' – Rp ' + maxService.toLocaleString('id-ID');
+      dpRange.textContent = 'Rp ' + dpMin.toLocaleString('id-ID') + ' – Rp ' + dpMax.toLocaleString('id-ID');
+      barEstimate.textContent = 'Rp ' + totalMin.toLocaleString('id-ID') + ' – Rp ' + totalMax.toLocaleString('id-ID');
+      barDp.textContent = 'Mulai Rp ' + dpMin.toLocaleString('id-ID');
+    }
+
+    btnMinus.addEventListener('click', function() {
+      if (units > 1) {
+        units--;
+        updateCalculations();
+      }
+    });
+
+    btnPlus.addEventListener('click', function() {
+      if (units < 5) {
+        units++;
+        updateCalculations();
+      }
+    });
+  })();
+</script></main>
+
+</body></html>

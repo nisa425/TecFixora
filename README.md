@@ -1,131 +1,300 @@
 # TecFixora
 
-**Platform marketplace servis elektronik panggilan berbasis lokasi: pemilik perangkat mencari teknisi terdekat, chat, menyetujui penawaran, membayar DP, lalu memantau pesanan sampai servis selesai.**
+**Platform marketplace servis elektronik panggilan berbasis lokasi yang menghubungkan pemilik perangkat dengan teknisi terdekat. Pelanggan dapat mencari teknisi, melakukan pemesanan, menyetujui penawaran harga, membayar DP, dan memantau proses servis.**
 
-Tugas Pertemuan 12 (Implementasi MVP), mata kuliah Technopreneurship, Universitas Muhammadiyah Magelang. Dosen pengampu: Agus Setiawan, M.Eng.
+Tugas Pertemuan 12 (Implementasi MVP)  
+Mata Kuliah: Technopreneurship  
+Universitas Muhammadiyah Magelang  
+Dosen Pengampu: Agus Setiawan, M.Eng.
+
+## Tautan Proyek
 
 | Tautan | Alamat |
-| --- | --- |
+|---|---|
 | Repositori GitHub | https://github.com/nisa425/TecFixora |
-| Papan kerja (Trello) | https://trello.com/b/ofTGTQzA/tecfixora-%F0%9F%94%A7 |
+| Papan Kerja Trello | https://trello.com/b/ofTGTQzA/tecfixora-%F0%9F%94%A7 |
 
 ---
 
 ## 1. Tentang Produk
 
-TecFixora mempertemukan pemilik perangkat elektronik (AC, mesin cuci, kulkas, TV dan audio, alat dapur, pompa air dan listrik) dengan teknisi terdekat. TecFixora hanya perantara: platform tidak mengerjakan servis sendiri, dan pendapatan berasal dari komisi dan biaya layanan.
+TecFixora merupakan platform marketplace yang mempertemukan pemilik perangkat elektronik dengan teknisi servis terdekat. Jenis perangkat yang dapat dilayani meliputi AC, mesin cuci, kulkas, TV dan audio, alat dapur, pompa air, serta perangkat listrik.
 
-**Masalah yang dijawab**
+TecFixora berperan sebagai perantara antara pelanggan dan teknisi. Platform tidak mengerjakan servis secara langsung, tetapi membantu proses pencarian teknisi, pemesanan, pembayaran, dan pemantauan pesanan.
 
-- Pemilik perangkat sulit menemukan teknisi yang dekat dan terpercaya, harganya sering tidak jelas, dan tidak ada garansi.
-- Teknisi hanya mendapat pelanggan dari kenalan atau mulut ke mulut, dan catatan kerjanya tidak tersimpan.
+### Masalah yang Ingin Diselesaikan
 
-**Cara kerja pembayaran (DP lalu pelunasan)**
+**Dari sisi pelanggan:**
+- Sulit menemukan teknisi yang dekat dan terpercaya.
+- Harga servis sering kali tidak jelas sejak awal.
+- Kesulitan memantau proses pengerjaan servis.
+- Tidak memiliki informasi yang jelas mengenai layanan dan teknisi.
 
-1. Teknisi mengirim penawaran resmi di chat: ongkos kunjungan, jasa servis, dan biaya layanan aplikasi.
-2. Pelanggan menyetujui penawaran dan membayar **DP 30%** dari nilai jasa, ditambah biaya layanan aplikasi.
-3. Dana ditahan lewat rekening bersama (escrow) dan baru diteruskan ke teknisi setelah servis selesai. Sisa pembayaran dilunasi setelah servis selesai.
+**Dari sisi teknisi:**
+- Mendapatkan pelanggan masih bergantung pada kenalan atau rekomendasi.
+- Kesulitan mengelola pesanan servis.
+- Catatan pekerjaan dan riwayat pelanggan belum tersimpan dengan baik.
 
-Contoh dari desain: ongkos kunjungan Rp10.000 + jasa Rp65.000 + biaya layanan Rp1.500 = total Rp76.500. DP Rp24.000 (30% dari Rp75.000 = Rp22.500, ditambah biaya layanan Rp1.500), sisa pelunasan Rp52.500.
+### Cara Kerja Pembayaran
 
-## 2. Tim dan Kartu Sprint
+TecFixora menggunakan konsep pembayaran DP dan pelunasan.
 
-| Anggota | Peran | Kartu Sprint (Trello) | Cabang | Pull Request |
-| --- | --- | --- | --- | --- |
-| Aji Setyo Pranoto | Ketua | Alur Pencarian Teknisi: Beranda, Pemilihan kategori dan lokasi, Daftar teknisi terdekat, Profil teknisi | `fitur-pencarian-teknisi` | [Lihat PR](https://github.com/nisa425/TecFixora/pulls?q=is%3Apr+head%3Afitur-pencarian-teknisi) |
-| Nabilah Nisa Hanifah | Anggota | Alur Chat, Penawaran, dan Pembayaran DP: Estimasi biaya, Chat dan penawaran, Pemilihan metode pembayaran DP, Konfirmasi pembayaran berhasil | `fitur-chat-penawaran-dp` | [Lihat PR](https://github.com/nisa425/TecFixora/pulls?q=is%3Apr+head%3Afitur-chat-penawaran-dp) |
-| Seftian Dita Fahresa | Anggota | Alur Pelacakan, Pelunasan, dan Riwayat Pesanan: Pelacakan teknisi, Pelunasan dan ulasan, Daftar pesanan, Profil akun | `fitur-pelacakan-pelunasan-riwayat` | [Lihat PR](https://github.com/nisa425/TecFixora/pulls?q=is%3Apr+head%3Afitur-pelacakan-pelunasan-riwayat) |
+1. Teknisi mengirimkan penawaran resmi melalui chat.
+2. Penawaran berisi ongkos kunjungan, biaya jasa servis, dan biaya layanan aplikasi.
+3. Pelanggan menyetujui penawaran dan membayar DP sebesar 30% dari nilai jasa, ditambah biaya layanan aplikasi.
+4. Setelah servis selesai, pelanggan melakukan pelunasan.
+5. Dana diteruskan kepada teknisi sesuai mekanisme pembayaran platform.
 
-Satu anggota mengerjakan satu kartu supaya tidak bentrok. Tangkapan layar kartu ada di bagian 10.
+**Contoh perhitungan:**
+
+- Ongkos kunjungan: Rp10.000
+- Biaya jasa servis: Rp65.000
+- Biaya layanan aplikasi: Rp1.500
+- Total biaya: Rp76.500
+- DP: Rp24.000
+- Sisa pelunasan: Rp52.500
+
+*Catatan: Mekanisme pembayaran dan escrow pada MVP masih berupa simulasi menggunakan data contoh, bukan transaksi sungguhan.*
+
+## 2. Tim dan Pembagian Tugas Sprint
+
+Setiap anggota memiliki tanggung jawab pada bagian tampilan yang berbeda agar pengerjaan tidak saling bertabrakan.
+
+| Anggota | Peran | Tanggung Jawab |
+|---|---|---|
+| Aji Setyo Pranoto | Ketua | Pengembangan Tampilan Admin |
+| Nabilah Nisa Hanifah | Anggota | Pengembangan Tampilan Tukang Servis |
+| Seftian Dita Fahresa | Anggota | Pengembangan Tampilan User (Pelanggan) |
+
+### A. Aji Setyo Pranoto – Tampilan Admin
+
+Tugas pengembangan:
+- Membuat halaman dashboard admin.
+- Membuat halaman pengelolaan data pelanggan.
+- Membuat halaman pengelolaan teknisi.
+- Membuat halaman pengelolaan pesanan.
+- Membuat halaman pemantauan transaksi.
+- Membuat halaman laporan dan pengelolaan aplikasi.
+
+Cabang Git: `fitur-pencarian-teknisi`
+
+Pull Request: [Lihat Pull Request Aji](https://github.com/nisa425/TecFixora/pulls?q=is%3Apr+head%3Afitur-pencarian-teknisi)
+
+### B. Nabilah Nisa Hanifah – Tampilan Tukang Servis
+
+Tugas pengembangan:
+- Membuat halaman dashboard tukang servis.
+- Membuat halaman profil teknisi.
+- Membuat halaman pesanan masuk.
+- Membuat fitur menerima atau menolak pesanan.
+- Membuat fitur penawaran harga.
+- Membuat halaman detail pesanan.
+- Membuat fitur pembaruan status servis.
+
+Cabang Git: `fitur-chat-penawaran-dp`
+
+Pull Request: [Lihat Pull Request Nabilah](https://github.com/nisa425/TecFixora/pulls?q=is%3Apr+head%3Afitur-chat-penawaran-dp)
+
+### C. Seftian Dita Fahresa – Tampilan User
+
+Tugas pengembangan:
+- Membuat halaman utama pelanggan.
+- Membuat halaman pencarian teknisi.
+- Membuat halaman detail teknisi.
+- Membuat halaman pemesanan servis.
+- Membuat tampilan chat dengan teknisi.
+- Membuat halaman status pesanan.
+- Membuat halaman riwayat pesanan.
+- Membuat halaman profil akun.
+
+Cabang Git: `fitur-pelacakan-pelunasan-riwayat`
+
+Pull Request: [Lihat Pull Request Seftian](https://github.com/nisa425/TecFixora/pulls?q=is%3Apr+head%3Afitur-pelacakan-pelunasan-riwayat)
 
 ## 3. Bentuk MVP dan Alasannya
 
-**Asumsi paling berisiko:** pemilik perangkat elektronik mau mencari teknisi, memesan, dan membayar DP lewat aplikasi, bukan menghubungi teknisi langsung di luar aplikasi.
+### Asumsi Paling Berisiko
 
-**Bentuk MVP yang dipilih:** prototipe klik yang diuji, dengan alur layar dari mencari teknisi sampai pembayaran DP.
+Pemilik perangkat elektronik bersedia menggunakan aplikasi TecFixora untuk mencari teknisi, melakukan pemesanan, menyetujui penawaran harga, dan melanjutkan proses pembayaran DP dibandingkan menghubungi teknisi secara langsung di luar aplikasi.
 
-**Alasan:** yang belum diketahui adalah apakah pengguna bisa memahami alur layar sendiri dan mau melanjutkan sampai membayar DP. Hal itu bisa diukur dari persen pengguna yang menyelesaikan tugas, tanpa membangun sistem teknisi, pembayaran, dan data nyata yang mahal. Karena itu tim membuat layar yang bisa dicoba dengan data contoh, lalu mengujinya ke pengguna sungguhan.
+### Bentuk MVP yang Dipilih
 
-**Sprint Goal:** pelanggan dapat mencari teknisi terdekat, memilih layanan dan lokasi, menyetujui penawaran dengan DP, sampai memantau pesanannya.
+MVP dibuat dalam bentuk **prototipe interaktif yang dapat diklik** dan diuji oleh pengguna.
+
+Prototipe menampilkan alur utama pelanggan mulai dari mencari teknisi, memilih layanan dan lokasi, melihat penawaran harga, hingga melakukan simulasi pembayaran DP.
+
+### Alasan Pemilihan MVP
+
+Tim memilih prototipe interaktif karena dapat digunakan untuk menguji apakah pengguna memahami alur aplikasi dan mampu menyelesaikan proses pemesanan secara mandiri.
+
+Dengan menggunakan data contoh, tim dapat menguji pengalaman pengguna tanpa harus membangun seluruh sistem teknisi, pembayaran, dan pengelolaan data secara nyata.
+
+### Sprint Goal
+
+Pelanggan dapat mencari teknisi terdekat, memilih layanan dan lokasi, menyetujui penawaran harga dengan DP, serta memahami proses pemantauan pesanan melalui prototipe TecFixora.
 
 ## 4. Cara Menjalankan atau Membuka MVP
 
-**Lewat komputer sendiri:**
+### Melalui GitHub
+
+Clone repository dengan perintah berikut:
 
 ```bash
 git clone https://github.com/nisa425/TecFixora.git
 cd TecFixora
-# [ISI: cara membuka berkas prototipe atau menjalankan kode, sesuai isi repositori]
 ```
 
-- Alat yang dipakai: Google Stitch (desain layar), GitHub (versi dan kerja bersama), Trello (papan kerja)
-- Data pada layar adalah data contoh (nama teknisi, harga, dan alamat fiktif).
-- Kunci API dan kata sandi tidak disimpan di repositori. Gunakan berkas lokal yang tidak ikut ke GitHub (contoh: `.env`).
+**Cara membuka atau menjalankan prototipe:**
 
-## 5. Alur Kerja Tim di Git
+[ISI DENGAN CARA MEMBUKA PROTOTIPE ATAU MENJALANKAN KODE SESUAI ISI REPOSITORY]
 
-1. Ambil versi terbaru: `git switch main`, lalu `git pull`.
-2. Buat cabang untuk kartu sendiri: `git switch -c <nama-cabang>`.
-3. Simpan tiap bagian kecil dengan `git add .` dan `git commit -m "..."`. Pesan commit menyebut apa yang berubah dan kartunya.
-4. Kirim ke GitHub: `git push -u origin <nama-cabang>`.
-5. Buka Pull Request dari cabang ke `main`, lalu minta review teman satu tim.
-6. Gabungkan (Merge) setelah Definition of Done terpenuhi, lalu `git switch main` dan `git pull`.
+### Tools yang Digunakan
 
-Akun GitHub `sugacode` sudah diundang sebagai collaborator (Settings, Collaborators, Add people).
+- Google Stitch: membantu pembuatan desain dan tampilan prototipe.
+- GitHub: menyimpan kode dan mengelola versi pengerjaan.
+- Trello: mengelola pembagian tugas dan progres pekerjaan.
+
+**Catatan:**
+- Data teknisi, nama pelanggan, harga, dan alamat pada prototipe merupakan data contoh.
+- Kunci API dan kata sandi tidak boleh disimpan di repository.
+- Jika menggunakan file `.env`, pastikan file tersebut tidak ikut diunggah ke GitHub.
+
+## 5. Alur Kerja Tim Menggunakan Git
+
+Setiap anggota mengerjakan tugas melalui branch masing-masing agar perubahan kode tidak saling bertabrakan.
+
+Langkah kerja:
+
+1. Mengambil versi terbaru dari branch utama:
+
+```bash
+git switch main
+git pull
+```
+
+2. Membuat branch sesuai tugas masing-masing:
+
+```bash
+git switch -c nama-branch
+```
+
+3. Menyimpan perubahan kode:
+
+```bash
+git add .
+git commit -m "Menambahkan fitur sesuai tugas"
+```
+
+4. Mengirim branch ke GitHub:
+
+```bash
+git push -u origin nama-branch
+```
+
+5. Membuat Pull Request dari branch masing-masing menuju `main`.
+6. Meminta anggota lain melakukan review.
+7. Melakukan perbaikan jika terdapat masukan.
+8. Melakukan merge setelah memenuhi Definition of Done.
+
+Akun GitHub `sugacode` diundang sebagai collaborator pada repository sesuai ketentuan tugas.
 
 ## 6. Definition of Done
 
-Sebuah kartu boleh dipindah ke Done bila:
+Sebuah tugas dapat dipindahkan ke kolom Done apabila memenuhi ketentuan berikut:
 
-- [ ] Semua layar pada checklist kartu sudah selesai.
-- [ ] Hasilnya sudah digabung ke `main` lewat Pull Request yang direview teman.
-- [ ] Sudah dicoba di peramban dan di ponsel.
-- [ ] Tampilan dan alurnya sesuai PRD dan desain.
-- [ ] Sudah dilihat Product Owner.
-- [ ] Tidak ada kunci API atau kata sandi di repositori.
+- [ ] Semua halaman atau fitur pada checklist tugas sudah selesai.
+- [ ] Kode sudah dikirim ke GitHub.
+- [ ] Pull Request sudah dibuat dan direview anggota lain.
+- [ ] Perubahan sudah digabungkan ke branch `main`.
+- [ ] Tampilan sudah dicoba melalui browser.
+- [ ] Tampilan sudah diperiksa melalui perangkat ponsel.
+- [ ] Hasil pengerjaan sesuai dengan desain dan kebutuhan proyek.
+- [ ] Tidak terdapat kunci API atau kata sandi di repository.
+- [ ] Hasil pengerjaan sudah diperiksa oleh Product Owner.
 
-## 7. Catatan Uji Pengguna
+## 7. Catatan Pengujian
 
-**Pemeriksaan sendiri sebelum diuji pengguna**
+### A. Pemeriksaan Mandiri
+
+Sebelum melakukan pengujian kepada pengguna, tim melakukan pemeriksaan terhadap alur utama MVP.
 
 | Pemeriksaan | Hasil |
-| --- | --- |
-| Alur utama: cari teknisi sampai pembayaran DP berhasil, tanpa kesalahan | Belum diperiksa |
-| Input salah: kolom kosong atau tidak masuk akal tidak merusak tampilan | Belum diperiksa |
-| Perangkat lain: dibuka di ponsel atau peramban lain | Belum diperiksa |
+|---|---|
+| Alur utama dari pencarian teknisi sampai simulasi pembayaran DP | Belum diperiksa |
+| Input kosong atau tidak sesuai | Belum diperiksa |
+| Tampilan melalui perangkat atau browser lain | Belum diperiksa |
 
-**Uji dengan pengguna.** Status: belum dilakukan pada saat README ini ditulis. Rencananya minimal tiga orang di luar tim. Tugas yang akan diberikan: *"Cari teknisi untuk servis AC, setujui penawarannya, lalu bayar DP."* Penguji tidak dibantu, hanya diperhatikan, dan hasilnya dicatat di tabel berikut.
+*Perbarui hasil pemeriksaan setelah pengujian benar-benar dilakukan.*
 
-| Pengguna | Tugas | Berhasil? | Hambatan yang terlihat | Perbaikan yang direncanakan |
-| --- | --- | --- | --- | --- |
-| P1 | Cari teknisi servis AC, setujui penawaran, bayar DP | Belum diuji | - | - |
-| P2 | Cari teknisi servis AC, setujui penawaran, bayar DP | Belum diuji | - | - |
-| P3 | Cari teknisi servis AC, setujui penawaran, bayar DP | Belum diuji | - | - |
+### B. Pengujian kepada Pengguna
 
-## 8. Yang Sengaja Belum Dibuat
+Pengujian direncanakan kepada minimal tiga orang di luar anggota kelompok.
 
-| Hal | Alasan |
-| --- | --- |
-| Pelacakan teknisi dan Daftar pesanan (kartu Seftian Dita Fahresa) | Kartu belum selesai (checklist 2 dari 4 layar); dilanjutkan pada Sprint berikutnya |
-| Aplikasi teknisi (verifikasi, terima atau tolak order, kirim penawaran, biaya tambahan) | MVP fokus menguji sisi pelanggan lebih dulu, karena asumsi paling berisiko ada di sana |
-| Dashboard admin (komisi, sengketa, analitik) | Tidak dibutuhkan untuk menguji alur pelanggan |
-| Pembayaran DP sungguhan lewat penyedia pembayaran dan escrow nyata | Perlu akun dan izin penyedia; di MVP alur DP ditampilkan dengan data contoh |
-| Pelacakan teknisi real-time lewat GPS | Biaya dan waktu pembuatan besar; MVP memakai tampilan status bertahap |
-| Uji dengan pengguna (minimal tiga orang) | Belum dilakukan; menunggu seluruh layar selesai |
-| Layanan darurat, langganan servis berkala, diagnosis awal berbasis AI | Fitur pembeda untuk tahap setelah MVP terbukti dipakai |
+Tugas yang diberikan kepada penguji:
+
+**"Cari teknisi untuk servis AC, pilih teknisi, setujui penawaran harga, lalu lakukan simulasi pembayaran DP."**
+
+Penguji diminta mencoba prototipe tanpa dibantu oleh anggota tim. Tim mengamati proses penggunaan, mencatat kesulitan, dan mengumpulkan masukan.
+
+| Pengguna | Tugas | Berhasil? | Hambatan yang Terlihat | Perbaikan yang Direncanakan |
+|---|---|---|---|---|
+| P1 | Mencari teknisi, menyetujui penawaran, dan simulasi DP | Belum diuji | - | - |
+| P2 | Mencari teknisi, menyetujui penawaran, dan simulasi DP | Belum diuji | - | - |
+| P3 | Mencari teknisi, menyetujui penawaran, dan simulasi DP | Belum diuji | - | - |
+
+## 8. Fitur yang Sengaja Belum Dibuat
+
+Beberapa fitur belum dikembangkan secara penuh karena MVP difokuskan untuk menguji alur utama pelanggan terlebih dahulu.
+
+| Fitur | Alasan |
+|---|---|
+| Sistem pembayaran DP sungguhan | MVP masih menggunakan simulasi pembayaran dengan data contoh. |
+| Sistem escrow atau rekening bersama sungguhan | Membutuhkan integrasi penyedia layanan pembayaran dan mekanisme keamanan tambahan. |
+| Pelacakan teknisi secara real-time menggunakan GPS | Membutuhkan integrasi lokasi dan pengembangan sistem tambahan. |
+| Verifikasi identitas teknisi secara penuh | Belum menjadi fokus utama pengujian prototipe. |
+| Dashboard admin dengan analitik lengkap | Belum dibutuhkan untuk menguji alur utama pelanggan. |
+| Sistem sengketa dan komplain lengkap | Dapat dikembangkan pada tahap berikutnya. |
+| Layanan servis darurat | Merupakan fitur pengembangan lanjutan. |
+| Langganan servis berkala | Belum menjadi prioritas MVP. |
+| Diagnosis awal menggunakan AI | Merupakan fitur tambahan setelah MVP dievaluasi. |
+| Pengujian kepada minimal tiga pengguna | Belum dilakukan dan perlu diselesaikan sebelum validasi dinyatakan selesai. |
 
 ## 9. Dokumentasi Alur Utama
 
-Tiga layar alur utama pelanggan:
+Dokumentasi berikut digunakan untuk menunjukkan tampilan utama prototipe TecFixora.
 
-| 1. Beranda dan teknisi standby | 2. Pilih layanan dan lokasi | 3. Chat dan penawaran DP |
-| --- | --- | --- |
+| 1. Beranda dan Teknisi | 2. Pilih Layanan dan Lokasi | 3. Chat dan Penawaran DP |
+|---|---|---|
 | ![Beranda](docs/screenshots/01-beranda.png) | ![Pilih layanan dan lokasi](docs/screenshots/02-pilih-layanan-lokasi.png) | ![Chat dan penawaran DP](docs/screenshots/03-chat-penawaran-dp.png) |
 
-## 10. Papan Kerja
+*Pastikan file gambar sudah tersedia di folder `docs/screenshots/` pada repository GitHub.*
 
-Kartu Sprint dikelola di Trello dengan kolom To Do, Doing, dan Done: https://trello.com/b/ofTGTQzA/tecfixora-%F0%9F%94%A7
+## 10. Papan Kerja Tim
 
-| Aji Setyo Pranoto | Nabilah Nisa Hanifah | Seftian Dita Fahresa |
-| --- | --- | --- |
+Papan kerja tim menggunakan Trello untuk mengelola pembagian tugas dan memantau perkembangan pengerjaan proyek TecFixora.
+
+Tautan Trello:
+
+https://trello.com/b/ofTGTQzA/tecfixora-%F0%9F%94%A7
+
+Papan kerja menggunakan tiga kolom utama:
+
+- **To Do:** tugas yang belum dikerjakan.
+- **Doing:** tugas yang sedang dikerjakan.
+- **Done:** tugas yang sudah selesai dan memenuhi Definition of Done.
+
+### Dokumentasi Kartu Sprint
+
+| Aji Setyo Pranoto – Admin | Nabilah Nisa Hanifah – Tukang Servis | Seftian Dita Fahresa – User |
+|---|---|---|
 | ![Kartu Aji](docs/trello/kartu-aji-pencarian-teknisi.png) | ![Kartu Nabilah](docs/trello/kartu-nabilah-chat-penawaran-dp.png) | ![Kartu Seftian](docs/trello/kartu-seftian-pelacakan-pelunasan-riwayat.png) |
+
+*Pastikan nama file screenshot sesuai dengan file yang benar-benar diunggah ke repository.*
+
+---
+
+**TecFixora – Memudahkan Pemilik Perangkat Menemukan Teknisi Terdekat.**
+
+Universitas Muhammadiyah Magelang  
+Program Studi Teknik Informatika  
+Mata Kuliah Technopreneurship
