@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Chat &amp; Penawaran Resmi - OmahServis</title>
+<!-- Tailwind CSS CDN with forms & container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Font: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#163A8A',
+              navyDark: '#0B1E48',
+              orange: '#D9541A',
+              orangeHover: '#BF4512',
+              blueLight: '#EAF1FF',
+              blueSubtle: '#F0F5FF',
+              green: '#16A34A',
+              bg: '#F8F9FF',
+              card: '#FFFFFF',
+              muted: '#64748B',
+              border: '#E2E8F0',
+              borderLight: '#EDF2F7',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'subtle': '0 2px 10px rgba(22, 58, 138, 0.04)',
+            'bubble': '0 2px 8px rgba(15, 23, 42, 0.04)',
+            'card-elevated': '0 8px 24px -4px rgba(22, 58, 138, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.03)',
+            'input-bar': '0 -4px 20px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="layout-styles">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8F9FF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FF] text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+<!-- BEGIN: Mobile Fullscreen Layout Wrapper (Direct Mobile Interface, No Bezel Frame) -->
+<div class="w-full max-w-md mx-auto min-h-screen bg-[#F8F9FF] flex flex-col relative shadow-sm" data-purpose="mobile-screen-root">
+<!-- BEGIN: iOS Native Status Bar -->
+<div class="w-full pt-3 px-6 pb-1 flex justify-between items-center text-xs font-semibold z-30 select-none text-slate-900 bg-white" data-purpose="ios-status-bar">
+<span class="text-[14px] font-bold tracking-tight">9:41</span>
+<div class="flex items-center gap-2">
+<!-- Signal Strength -->
+<svg class="w-4 h-3.5 fill-current" viewBox="0 0 16 12">
+<rect height="3.5" rx="0.5" width="2.5" x="0" y="8.5"></rect>
+<rect height="6" rx="0.5" width="2.5" x="4" y="6"></rect>
+<rect height="9" rx="0.5" width="2.5" x="8" y="3"></rect>
+<rect height="12" rx="0.5" width="2.5" x="12" y="0"></rect>
+</svg>
+<!-- WiFi -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wifi" class="lucide lucide-wifi w-4 h-4"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.859a10 10 0 0 1 14 0"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path></svg>
+<!-- Battery -->
+<div class="w-5.5 h-3 border border-slate-900 rounded-[3px] p-0.5 flex items-center">
+<div class="w-full h-full bg-slate-900 rounded-[1px]"></div>
+</div>
+</div>
+</div>
+<!-- END: iOS Native Status Bar -->
+<!-- BEGIN: Chat Header -->
+<header class="w-full bg-white px-4 py-2.5 flex items-center justify-between border-b border-slate-200 sticky top-0 z-30 shadow-xs" data-purpose="chat-header">
+<div class="flex items-center gap-2.5">
+<!-- Back Button -->
+<button aria-label="Kembali" class="w-8 h-8 -ml-1 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100 active:scale-95 transition-all" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-5 h-5 stroke-[2.2]"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+</button>
+<!-- Technician Avatar with Verification & Online State -->
+<div class="relative w-11 h-11 shrink-0">
+<div class="w-11 h-11 rounded-full bg-[#EAF1FF] border border-blue-200 flex items-center justify-center overflow-hidden shadow-xs"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDyE_DVhCdtZMCl34I-K7inZkD4Ui5oicbDRq4NQcpiJAeEUWWaCfr8Q1u3EsTqD9s62-fPBXAzQL_PvGsfQalQkQpl6T61GllemEIjOTiAUpErXm4otqs4Iek4ppHyAV0AnZm0CfFP7Py_ZPF-jEtRuSCKKVkmzPr8-TEjHDyZaxM4qdPMJQNzeMBfy2nyGHPZjwev3yken8VzIlluTjctOgwgnSFRKcF1wIdW3GfT" alt="Pak Budi Santoso" class="w-10 h-10 rounded-full object-cover"></div>
+<!-- Online Indicator -->
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+</div>
+<!-- Technician Info & Visit Fee Sub-label -->
+<div class="flex flex-col"><div class="flex items-center gap-1.5"><h1 class="text-[14px] font-bold text-slate-900 leading-tight">Pak Budi Santoso</h1><svg class="w-4 h-4 text-[#163A8A] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" fill-rule="evenodd"></path></svg></div><div class="flex items-center gap-1.5 text-[11px] leading-none mt-0.5"><span class="text-emerald-600 font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Online</span><span class="text-slate-300">•</span><span class="text-slate-500 font-medium">Budi Elektronik • Senior Mitra</span></div><div class="text-[10px] text-blue-700 font-semibold bg-blue-50 px-1.5 py-0.5 rounded-sm inline-block mt-0.5 w-max">Biaya Kunjungan Rp 10.000</div></div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-1">
+<button aria-label="Telepon Teknisi" class="w-9 h-9 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-700 hover:bg-slate-100 active:scale-95 transition-all" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="lucide lucide-phone w-4 h-4 stroke-[2]"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+</button>
+<button aria-label="Menu Lainnya" class="w-9 h-9 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-700 hover:bg-slate-100 active:scale-95 transition-all" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="more-vertical" class="lucide lucide-more-vertical w-4 h-4 stroke-[2]"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+</button>
+</div>
+</header>
+<!-- END: Chat Header -->
+<!-- BEGIN: Chat Timeline -->
+<main class="flex-1 overflow-y-auto px-4 py-4 space-y-4 no-scrollbar" data-purpose="chat-messages-container">
+<!-- Date Divider -->
+<div class="flex justify-center my-1">
+<span class="bg-white/80 border border-slate-200 text-slate-500 text-[11px] font-medium px-3.5 py-1 rounded-full shadow-2xs">
+          Hari ini, 09.15 WIB
+        </span>
+</div>
+<!-- Message 1: Incoming from Technician -->
+<div class="flex items-end gap-2 max-w-[86%]" data-purpose="incoming-message-1">
+<div class="w-7 h-7 rounded-full bg-[#EAF1FF] shrink-0 border border-blue-100 overflow-hidden mb-5"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDyE_DVhCdtZMCl34I-K7inZkD4Ui5oicbDRq4NQcpiJAeEUWWaCfr8Q1u3EsTqD9s62-fPBXAzQL_PvGsfQalQkQpl6T61GllemEIjOTiAUpErXm4otqs4Iek4ppHyAV0AnZm0CfFP7Py_ZPF-jEtRuSCKKVkmzPr8-TEjHDyZaxM4qdPMJQNzeMBfy2nyGHPZjwev3yken8VzIlluTjctOgwgnSFRKcF1wIdW3GfT" alt="Pak Budi" class="w-8 h-8 rounded-full object-cover"></div>
+<div class="space-y-1">
+<div class="bg-white text-slate-800 text-[13px] leading-relaxed px-3.5 py-2.5 rounded-2xl rounded-bl-xs shadow-bubble border border-slate-200">Halo Kak Dimas! Selamat pagi. Saya Budi dari Budi Elektronik. Ada kendala perangkat elektronik atau AC yang bisa saya bantu hari ini? Silakan ceritakan keluhannya ya.</div>
+<span class="text-[10px] text-slate-400 pl-1 block">09.15</span>
+</div>
+</div>
+<!-- Message 2: Outgoing from User (Issue Explanation) -->
+<div class="flex flex-col items-end max-w-[88%] ml-auto" data-purpose="outgoing-message-1">
+<div class="bg-[#163A8A] text-white text-[13px] leading-relaxed px-4 py-3 rounded-2xl rounded-br-xs shadow-xs">
+          Pagi Pak Budi. AC 1 PK di kamar tidur saya akhir-akhir ini menetes air terus dan hembusan anginnya terasa kurang dingin. Sudah sekitar 6 bulan belum pernah diservis/dicuci. Kira-kira solusinya bagaimana dan berapa perkiraan biayanya?
+        </div>
+<div class="flex items-center gap-1 mt-1 pr-1">
+<span class="text-[10px] text-slate-400">09.17</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-check" class="lucide lucide-check-check w-3.5 h-3.5 text-blue-600 stroke-[2.5]"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></svg>
+</div>
+</div>
+<!-- Message 3: Incoming Technician Diagnosis Response -->
+<div class="flex items-end gap-2 max-w-[86%]" data-purpose="incoming-message-2">
+<div class="w-7 h-7 rounded-full bg-[#EAF1FF] shrink-0 border border-blue-100 overflow-hidden mb-5"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDyE_DVhCdtZMCl34I-K7inZkD4Ui5oicbDRq4NQcpiJAeEUWWaCfr8Q1u3EsTqD9s62-fPBXAzQL_PvGsfQalQkQpl6T61GllemEIjOTiAUpErXm4otqs4Iek4ppHyAV0AnZm0CfFP7Py_ZPF-jEtRuSCKKVkmzPr8-TEjHDyZaxM4qdPMJQNzeMBfy2nyGHPZjwev3yken8VzIlluTjctOgwgnSFRKcF1wIdW3GfT" alt="Pak Budi" class="w-8 h-8 rounded-full object-cover"></div>
+<div class="space-y-1">
+<div class="bg-white text-slate-800 text-[13px] leading-relaxed px-3.5 py-2.5 rounded-2xl rounded-bl-xs shadow-bubble border border-slate-200">
+            Kemungkinan besar talang pembuangan tersumbat lendir/debu dan evaporator kotor Kak karena sudah 6 bulan. Saya rekomendasikan <strong>Paket Servis Cuci Komplit</strong> sekaligus pengecekan tekanan freon &amp; kelistrikan unit indoor-outdoor.
+            <br><br>
+            Berikut rincian penawaran resmi dari saya:
+          </div>
+<span class="text-[10px] text-slate-400 pl-1 block">09.19</span>
+</div>
+</div>
+<!-- BEGIN: Official Quotation / Penawaran Resmi Card -->
+<div class="w-full bg-white rounded-2xl border border-blue-200/90 shadow-card-elevated overflow-hidden my-2" data-purpose="official-service-offer-card">
+<!-- Top Status Banner -->
+<div class="bg-gradient-to-r from-[#163A8A] to-[#204CA3] px-3.5 py-2.5 flex items-center justify-between text-white">
+<div class="flex items-center gap-1.5">
+<span class="p-1 rounded-full bg-white/15">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="lucide lucide-shield-check w-3.5 h-3.5 text-sky-300 stroke-[2.5]"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+</span>
+<span class="text-[11px] font-bold tracking-wide">Penawaran Resmi Teknisi</span>
+</div>
+<span class="text-[10px] font-medium text-blue-100 bg-white/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-3 h-3"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg> Berlaku s.d 23:59 WIB
+          </span>
+</div>
+<div class="p-4 space-y-3.5">
+<!-- Package Title & Unit Badge -->
+<div class="flex items-start gap-3">
+<div class="w-11 h-11 rounded-xl bg-[#EAF1FF] border border-blue-100 flex items-center justify-center shrink-0 text-[#163A8A]">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="air-vent" class="lucide lucide-air-vent w-6 h-6 stroke-[1.8]"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"></path><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 8h12"></path><path d="M6.6 15.572A2 2 0 1 0 10 17v-5"></path></svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-[13px] font-bold text-slate-900 leading-snug">
+                Paket Cuci AC Standar + Pengecekan Freon R32
+              </h3>
+<p class="text-[11px] text-slate-500 mt-0.5 font-medium">1 Unit Split (0.5 – 1 PK) • Garansi Servis 30 Hari</p>
+</div>
+</div>
+<!-- Itemized Breakdown Table -->
+<div class="bg-[#F8F9FF] rounded-xl p-3 border border-slate-200/80 space-y-2 text-xs"><div class="flex justify-between items-center text-slate-600"><span>Ongkos Kunjungan &amp; Transport</span><span class="font-semibold text-slate-800">Rp 10.000</span></div><div class="flex justify-between items-center text-slate-600"><span>Jasa Cuci AC &amp; Filter Bersih</span><span class="font-semibold text-slate-800">Rp 65.000</span></div><div class="flex justify-between items-center text-slate-600"><span class="flex items-center gap-1">Cek Tekanan Freon &amp; Arus Listrik <span class="text-[9px] bg-emerald-100 text-emerald-700 px-1.5 py-0.2 rounded font-bold">GRATIS</span></span><span class="font-semibold text-emerald-600">Termasuk</span></div><div class="flex justify-between items-center text-slate-600"><span>Biaya Layanan Aplikasi</span><span class="font-semibold text-slate-800">Rp 1.500</span></div><div class="border-t border-dashed border-slate-300 my-1.5"></div><div class="flex justify-between items-center pt-0.5"><span class="text-xs font-bold text-slate-800">Total Nilai Penawaran</span><span class="text-[15px] font-extrabold text-[#163A8A]">Rp 76.500</span></div></div>
+<!-- Escrow & DP Split Box -->
+<div class="bg-blue-50/70 border border-blue-200/90 rounded-xl p-3 space-y-1.5"><div class="flex items-center justify-between text-xs font-semibold"><span class="text-slate-700">Nominal DP Wajib (30%):</span><span class="text-[#D9541A] font-extrabold text-sm">Rp 24.000</span></div><div class="text-[10.5px] text-slate-500 pl-1 -mt-0.5">(Jasa DP Rp 22.500 + Platform Rp 1.500)</div><div class="text-[11px] text-slate-500 flex justify-between items-center pt-0.5"><span>Sisa Pelunasan (70%):</span><span class="font-bold text-slate-800">Rp 52.500</span></div><div class="text-[10px] text-slate-400 pl-1">dibayar setelah tuntas &amp; dingin optimal</div><div class="border-t border-blue-200/50 pt-1.5 flex items-start gap-1.5 text-[10.5px] text-slate-600 leading-tight mt-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" class="lucide lucide-shield w-3.5 h-3.5 text-blue-700 shrink-0 mt-0.5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg><span>Garansi 30 Hari &amp; Dana DP tersimpan aman di <strong>Escrow OmahServis</strong> hingga Anda puas.</span></div></div>
+<!-- Action Buttons for Customer -->
+<div class="space-y-2 pt-1">
+<!-- Primary Action: Accept & Pay DP -->
+<button class="w-full h-11 bg-[#D9541A] hover:bg-[#BF4512] active:scale-[0.99] text-white text-[13px] font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5" type="button"><span>Terima &amp; Bayar DP (Rp 24.000)</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4 stroke-[2.5]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+<!-- Secondary Action: Negotiation -->
+<button class="w-full h-9.5 border border-slate-300 hover:bg-slate-50 active:scale-[0.99] text-slate-700 text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" class="lucide lucide-message-square w-3.5 h-3.5 text-slate-500"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span>Tawar / Negosiasi</span>
+</button>
+</div>
+</div>
+</div>
+<!-- END: Official Quotation Card -->
+<!-- Status Callout / Follow up hint -->
+<div class="flex justify-center my-2">
+<div class="bg-amber-50 border border-amber-200/80 rounded-full px-3 py-1 flex items-center gap-1.5 text-[11px] text-amber-800 font-medium">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" class="lucide lucide-info w-3.5 h-3.5 text-amber-600"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+<span>Menunggu respon Anda untuk konfirmasi jadwal kunjungan</span>
+</div>
+</div>
+</main>
+<!-- END: Chat Timeline -->
+<!-- BEGIN: Sticky Bottom Chat Input Bar -->
+<footer class="w-full bg-white px-3 pt-2.5 pb-5 border-t border-slate-200 shadow-input-bar sticky bottom-0 z-30" data-purpose="chat-input-bar">
+<form action="#" class="flex items-center gap-2" method="POST" onsubmit="event.preventDefault();">
+<!-- Attachment / Camera Button -->
+<button aria-label="Lampirkan foto kendala" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:text-[#163A8A] hover:bg-slate-100 active:scale-95 transition shrink-0" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="paperclip" class="lucide lucide-paperclip w-5 h-5 -rotate-45"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"></path></svg>
+</button>
+<!-- Text Input -->
+<div class="flex-1 relative flex items-center">
+<input class="w-full h-10 bg-[#F4F7FB] border border-slate-200 rounded-full pl-4 pr-10 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1.5 focus:ring-[#163A8A] focus:border-[#163A8A] transition" data-purpose="message-input" placeholder="Ketik pesan untuk Budi..." type="text">
+<button aria-label="Ambil Foto" class="absolute right-3 text-slate-400 hover:text-slate-600" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" class="lucide lucide-camera w-4 h-4"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+</button>
+</div>
+<!-- Send Button -->
+<button aria-label="Kirim Pesan" class="w-10 h-10 rounded-full bg-[#163A8A] hover:bg-[#0B1E48] active:scale-95 text-white flex items-center justify-center shadow-md transition shrink-0" type="submit">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" class="lucide lucide-send w-4 h-4 translate-x-0.5"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+</button>
+</form>
+<!-- Native iOS Home Indicator Bar -->
+<div class="w-32 h-1 bg-slate-300 rounded-full mx-auto mt-3"></div>
+</footer>
+<!-- END: Sticky Bottom Chat Input Bar -->
+</div>
+<!-- END: Mobile Fullscreen Layout Wrapper -->
+<!-- Icon Initialization Script -->
+<script data-purpose="icon-initialization">
+    lucide.createIcons();
+  </script>
+
+
+
+
+</body></html>

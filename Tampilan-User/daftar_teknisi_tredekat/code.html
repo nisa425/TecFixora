@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Pelacakan Pesanan - OmahServis</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#163A8A',
+              navyDark: '#0F2347',
+              orange: '#D9541A',
+              blueSoft: '#EAF1FF',
+              green: '#2E9E5B',
+              greenSoft: '#E6F6EC',
+              yellow: '#F5B301',
+              bg: '#F6F8FD',
+              card: '#FFFFFF',
+              grayText: '#6B7A90',
+              border: '#E3E8F1',
+              red: '#D64545',
+              redSoft: '#FDF2F2'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          borderRadius: {
+            'card': '16px',
+            'btn': '14px'
+          },
+          boxShadow: {
+            'subtle': '0 2px 8px -2px rgba(22, 58, 138, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02)',
+            'card-lift': '0 8px 24px -4px rgba(22, 58, 138, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scroll-and-resets">
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    body {
+      background-color: #ECEFF5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<style data-purpose="timeline-connectors">
+    /* Precise timeline vertical connecting lines */
+    .timeline-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 36px;
+      bottom: -16px;
+      width: 2px;
+      background-color: #E2E8F0;
+      z-index: 1;
+    }
+    .timeline-item.completed:not(:last-child)::after {
+      background-color: #163A8A;
+    }
+    .timeline-item.active-pulse::after {
+      background-color: #CBD5E1;
+    }
+  </style>
+<meta content="mobile_stack" name="shell-type"><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="flex justify-center min-h-screen p-0 sm:py-6">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="w-full max-w-[420px] bg-brand-bg min-h-screen sm:min-h-[880px] sm:max-h-[920px] sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden border border-slate-200"><div class="flex flex-col w-full text-slate-900 pb-10">
+<!-- Status Bar Simulation -->
+<header class="flex items-center justify-between px-5 pt-3 pb-2 text-slate-900 bg-white">
+<span class="text-xs font-bold tracking-tight">9:41</span>
+<div class="flex items-center gap-1.5 text-slate-900">
+<span class="material-symbols-outlined text-[17px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[17px]">wifi</span>
+<span class="material-symbols-outlined text-[20px]">battery_full</span>
+</div>
+</header>
+<!-- Top App Bar -->
+<nav class="flex items-center justify-between px-4 py-2 bg-white"><button aria-label="Kembali" class="w-10 h-10 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center text-brand-navy active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-[17px] text-brand-navy font-bold tracking-tight">Pilih Teknisi AC</span>
+<span class="text-xs text-brand-grayText font-medium">OmahServis Magelang</span>
+</div>
+<button aria-label="Bantuan" class="w-10 h-10 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center text-brand-navy active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button></nav>
+<!-- Stepper Alur Booking OmahServis -->
+<section class="px-5 pt-2 pb-3.5 bg-white border-b border-brand-border/60"><div class="flex items-center justify-between gap-2 w-full">
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="w-6 h-6 rounded-full bg-[#16a34a] text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+<span class="text-[11px] text-slate-700 font-semibold whitespace-nowrap">Pilih Layanan</span>
+</div>
+<div class="flex-1 h-[2px] bg-[#16a34a]"></div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="w-6 h-6 rounded-full bg-[#163a8a] text-white flex items-center justify-center shadow-sm ring-2 ring-brand-blueSoft">
+<span class="text-[11px] font-bold">2</span>
+</div>
+<span class="text-[11px] text-[#163a8a] font-bold whitespace-nowrap">Teknisi</span>
+</div>
+<div class="flex-1 h-[2px] bg-slate-200"></div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="w-6 h-6 rounded-full bg-slate-100 border border-slate-200 text-slate-400 flex items-center justify-center">
+<span class="text-[11px] font-semibold">3</span>
+</div>
+<span class="text-[11px] text-slate-400 font-medium whitespace-nowrap">Estimasi</span>
+</div>
+</div></section>
+<!-- Context Summary Card -->
+<section class="px-4 pt-3">
+<div class="bg-white rounded-card p-3.5 shadow-subtle border border-brand-border/80 flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-brand-greenSoft text-brand-green flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="text-[13px] text-slate-900 font-bold truncate">Jl. Pahlawan No. 42, Magelang Tengah</p>
+<a class="shrink-0 px-2 py-0.5 rounded-full bg-brand-blueSoft text-brand-navy text-[11px] font-bold hover:underline" href="javascript:void(0)">Ubah</a>
+</div>
+<p class="text-xs text-brand-grayText mt-0.5 truncate">Kendala: <span class="font-semibold text-brand-orange">AC Tidak Dingin</span> (1 Unit Split)</p>
+</div>
+</div>
+</section>
+<!-- Interactive Filter Chips -->
+<section class="pl-4 pr-4 py-3 overflow-x-auto no-scrollbar flex items-center gap-2">
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-brand-navy text-white font-semibold text-xs flex items-center gap-1 shadow-sm" type="button">
+      Semua (4)
+    </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-brand-border text-slate-600 font-semibold text-xs flex items-center gap-1 shadow-subtle" type="button">
+<span class="material-symbols-outlined text-[15px] text-brand-yellow fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+      Rating 4.8+
+    </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-brand-border text-slate-600 font-semibold text-xs flex items-center gap-1 shadow-subtle" type="button">
+<span class="material-symbols-outlined text-[15px] text-brand-navy">near_me</span>
+      Terdekat (&lt;2 km)
+    </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-brand-border text-brand-orange font-semibold text-xs flex items-center gap-1 shadow-subtle" type="button">
+<span class="material-symbols-outlined text-[15px]">sell</span>
+      Cek Rp10rb
+    </button>
+</section>
+<!-- Mini Live Radar / Map Container -->
+<section class="px-4 pb-2">
+<div class="relative w-full h-44 rounded-card overflow-hidden shadow-subtle border border-brand-border bg-[#F0F6FF]">
+<!-- Clean Vector Grid Map -->
+<svg aria-hidden="true" class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 180">
+<rect fill="#F4F8FF" height="180" width="400"></rect>
+<!-- Soft Green Parks -->
+<rect fill="#E6F6EC" height="42" rx="10" width="70" x="20" y="18"></rect>
+<rect fill="#E6F6EC" height="55" rx="12" width="85" x="290" y="95"></rect>
+<circle cx="150" cy="135" fill="#E6F6EC" r="24"></circle>
+<!-- Soft Blue Water/Blocks -->
+<rect fill="#E4EEFF" height="32" rx="8" width="60" x="210" y="12"></rect>
+<rect fill="#E4EEFF" height="38" rx="8" width="55" x="35" y="100"></rect>
+<!-- Clean Road Grid -->
+<path d="M0 55 H400 M0 115 H400 M85 0 V180 M195 0 V180 M305 0 V180" stroke="#FFFFFF" stroke-width="6"></path>
+<path d="M0 55 H400 M0 115 H400 M85 0 V180 M195 0 V180 M305 0 V180" stroke="#DCE7F9" stroke-width="1.5"></path>
+<!-- Diagonal Main Road -->
+<path d="M-10 155 L240 20 L410 75" fill="none" stroke="#FFFFFF" stroke-width="7"></path>
+<path d="M-10 155 L240 20 L410 75" fill="none" stroke="#CFE0FA" stroke-width="1.5"></path>
+</svg>
+<!-- Radar Pulse Effects around User -->
+<div class="absolute top-[48%] left-[45%] -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full border border-brand-navy/30 bg-brand-navy/5 animate-ping"></div>
+<div class="absolute top-[48%] left-[45%] -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full border border-brand-navy/20"></div>
+<!-- User Pin Marker (Pulsing Blue Dot) -->
+<div class="absolute top-[48%] left-[45%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-brand-navy border-2 border-white shadow-md flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-white text-brand-navy text-[9px] font-bold shadow-sm border border-brand-border whitespace-nowrap">Lokasimu</span>
+</div>
+<!-- Technician Pin 1: Budi -->
+<div class="absolute top-[24%] left-[66%] z-10 flex flex-col items-center group cursor-pointer">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-white p-0.5 shadow-md flex items-center justify-center ring-2 ring-brand-green">
+<img class="w-full h-full rounded-full object-cover" data-alt="A friendly Indonesian male air conditioning technician wearing a navy blue cap and service uniform, flat warm vector portrait illustration, soft modern tech style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9I8azvWRAZDW0sRkGyPZJh4dEWPT2byOa03BMgztChTqGH2TqzseRaVETpeFUrZ-06FZrMq1_ND0Oin-YKzIBQvDBheJ7UQMSJeEZy74FqyxEVldUt8L2H06Wn7ZxNWHTCMRR3ziogqfRu2MCEBkqvrGmusc4qnBAc3fkbuC4KXr1B49ocojBFy1uUkMA5n9FjJEy55H11IclSRgb_aJJPjOeHDgmil__t3ji65U">
+</div>
+<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-brand-green ring-1 ring-white"></span>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-brand-navy text-white text-[9px] font-bold shadow-subtle whitespace-nowrap">Budi • 10 mnt</span>
+</div>
+<!-- Technician Pin 2: Andi -->
+<div class="absolute top-[58%] left-[20%] z-10 flex flex-col items-center cursor-pointer">
+<div class="relative">
+<div class="w-7 h-7 rounded-full bg-white p-0.5 shadow-md flex items-center justify-center ring-2 ring-brand-navy">
+<img class="w-full h-full rounded-full object-cover" data-alt="Professional Indonesian AC maintenance expert with neat hair and branded blue polo shirt, clean minimal vector avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNTEE7CgohQgtOljeUzUzgsoc75SeNspgBpyBEuBi8BeJimOVyz9AJyiuPU63U66p61hL9G0mF-ep49sqAE_mizKhgEllLQf91_uioF2CN8fo9C6BO73iP8WRsVGueF-oVWXSW-qwOZEcAmI5zeeTROdG3gm3rvpoZ74co8ieJdueH5byy6-6EnLnlW4DAudUPRTvK8u5ha61U7Tp0nNSmsuxf1lZ48RF1PohSmIQ">
+</div>
+<span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-brand-green ring-1 ring-white"></span>
+</div>
+<span class="mt-0.5 px-1.5 py-0.5 rounded-full bg-slate-800 text-white text-[8px] font-semibold shadow-subtle whitespace-nowrap">Andi • 15 mnt</span>
+</div>
+<!-- Technician Pin 3: Wahyu -->
+<div class="absolute top-[16%] left-[25%] z-10 flex flex-col items-center cursor-pointer">
+<div class="w-7 h-7 rounded-full bg-white p-0.5 shadow-md flex items-center justify-center ring-1 ring-slate-300">
+<img class="w-full h-full rounded-full object-cover" data-alt="Young Indonesian technician avatar wearing cap and work outfit, vector design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGGLNauYD2OAWY4-jLfkOSRRnSmaAgK-i9IDFeTGpU5J4do9eNspPsRJ6lpkeQOvPauQhDBI8dz1e-wIjR0Vl0LlIdGwH8nA76TU0AxsVojGxWr4i3sauA1-aycAN_M1_clhSGjKwBjY2wLp77eMzcELkHQYB6b4V3rXt50tHLPS4s0cfdGlz0suV-FL1Ub_0gtDkfT0WymbjL0InwlDLk8zys9I9OlLkhCj63Gco">
+</div>
+<span class="mt-0.5 px-1.5 py-0.5 rounded-full bg-white text-slate-800 border border-brand-border text-[8px] font-semibold shadow-subtle whitespace-nowrap">Wahyu • 20 mnt</span>
+</div>
+<!-- Map Floating Badge Header -->
+<div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between z-10">
+<div class="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-brand-border flex items-center gap-1.5 shadow-subtle">
+<span class="material-symbols-outlined text-[15px] text-brand-green fill-1" style="font-variation-settings: 'FILL' 1;">sensors</span>
+<span class="text-[11px] text-brand-navy font-bold">4 Teknisi Standby di Magelang</span>
+</div>
+<button class="w-7 h-7 rounded-full bg-white/95 backdrop-blur-sm border border-brand-border text-brand-navy flex items-center justify-center shadow-subtle active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">my_location</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Escrow Protection Trust Banner -->
+<section class="px-4 py-2">
+<div class="bg-[#ECFDF5] border border-[#A7F3D0] rounded-card p-3 flex items-center gap-3 shadow-subtle">
+<div class="w-9 h-9 rounded-full bg-[#D1FAE5] flex items-center justify-center text-brand-green shrink-0">
+<span class="material-symbols-outlined text-[20px] fill-1" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="text-xs text-[#065F46] font-bold tracking-tight">Garansi Pembayaran Escrow OmahServis</h2>
+<p class="text-[11px] text-[#047857] leading-tight mt-0.5">Biaya ditahan aman oleh sistem sampai pengerjaan AC dingin dan beres sesuai kepuasan Anda.</p>
+</div>
+</div>
+</section>
+<!-- Section Title: Daftar Teknisi -->
+<div class="px-4 pt-3 pb-1 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h3 class="text-[15px] text-brand-navy font-bold">Rekomendasi Teknisi AC</h3>
+<span class="px-2 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy font-bold text-[10px]">Tersedia</span>
+</div>
+<span class="text-xs text-brand-grayText font-medium">Urut: Terdekat</span>
+</div>
+<!-- Technicians Comparison List -->
+<section class="px-4 space-y-3 pt-1">
+<!-- CARD 1: Rekomendasi Utama (Budi Elektronik) -->
+<article class="bg-white rounded-card p-4 shadow-card-lift border border-brand-border/80 flex flex-col gap-3 relative">
+<!-- Tag Badge Paling Cepat Tiba -->
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px] text-brand-orange fill-1" style="font-variation-settings: 'FILL' 1;">bolt</span>
+          Paling Cepat Tiba (±10 mnt)
+        </span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-green">
+<span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+          Standby
+        </span>
+</div>
+<!-- Technician Profile Core -->
+<div class="flex items-start gap-3">
+<div class="relative shrink-0">
+<div class="w-14 h-14 rounded-full bg-slate-100 overflow-hidden shadow-subtle border border-brand-border">
+<img class="w-full h-full object-cover" data-alt="Portrait of Budi Santoso, a skilled Indonesian air conditioner technician in a tidy dark navy uniform and baseball cap, warm friendly smile, vector illustration style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKfbXK-Zl4RMEa-kSRCRsuguqq5jdANfj2_J2b4EtLWyEio7mklrSjn-M08gq_5iFPRlzhwKppxykBESiAjWXY2-iZfr-gHaINlLFcuBYvlNoyIbiIH3xN_N7GcN6j2eL_5fyZnnWfAYLKr7VrMsNT7QtumLRDpOL-ARngGYm9axFcI20807X2kENEc6fC2GoXLJVIBz2SDNDx5x4h5Dkh1mkoQ4XlPYULDU9Ijgs">
+</div>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-brand-green ring-2 ring-white"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="text-[15px] text-slate-900 font-bold truncate">Budi Elektronik</h4>
+</div>
+<p class="text-[11px] text-brand-grayText truncate">Budi Santoso • 5+ Thn Pengalaman</p>
+<div class="flex items-center gap-2 mt-1 flex-wrap">
+<span class="inline-flex items-center gap-0.5 text-slate-900 text-xs font-bold">
+<span class="material-symbols-outlined text-[15px] text-brand-yellow fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+              4.8
+            </span>
+<span class="text-brand-grayText text-[11px]">(1.2k ulasan)</span>
+<span class="text-slate-300">•</span>
+<span class="text-brand-navy font-semibold text-[11px] flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">distance</span> 0.9 km
+            </span>
+</div>
+</div>
+</div>
+<!-- Specialization Pill Tags -->
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">Spesialis AC Split</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">Inverter</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">Cuci AC &amp; Cek Freon</span>
+</div>
+<!-- Pricing Summary Breakdown -->
+<div class="bg-brand-bg rounded-xl p-2.5 flex items-center justify-between text-xs border border-brand-border/50">
+<div>
+<span class="block text-[10px] text-brand-grayText font-medium">Biaya Cek &amp; Transport</span>
+<span class="text-sm text-brand-navy font-bold">Rp 10.000</span>
+</div>
+<div class="text-right">
+<span class="block text-[10px] text-brand-grayText font-medium">Estimasi Jasa Servis</span>
+<span class="text-sm text-brand-orange font-bold">Rp 60rb - 180rb</span>
+</div>
+</div>
+<!-- Actions CTA Group -->
+<div class="flex items-center gap-2 pt-0.5"><button class="h-11 px-3.5 rounded-btn border border-brand-border bg-white text-brand-navy text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-subtle active:scale-98 transition-transform" type="button" aria-label="Lihat Profil Budi"><span class="material-symbols-outlined text-[18px]">person</span><span class="hidden sm:inline">Profil</span></button><button class="h-11 px-3.5 rounded-btn border border-brand-navy/30 bg-[#EFF4FF] text-brand-navy text-[13px] font-bold flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-subtle" type="button" aria-label="Chat Konsultasi Budi"><span class="material-symbols-outlined text-[18px] text-brand-navy">chat</span><span>Chat</span></button><button class="h-11 flex-1 rounded-btn bg-brand-orange text-white text-[13px] font-bold flex items-center justify-center gap-1.5 shadow-md active:opacity-90 transition-opacity" type="button"><span>Pilih &amp; Pesan</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div>
+</article>
+<!-- CARD 2: Rating Tertinggi (Andi Servis AC) -->
+<article class="bg-white rounded-card p-4 shadow-subtle border border-brand-border/80 flex flex-col gap-3">
+<!-- Tag Badge Rating Tertinggi -->
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px] text-brand-yellow fill-1" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+          Rating Tertinggi (Top Rated)
+        </span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-green">
+<span class="w-2 h-2 rounded-full bg-brand-green"></span>
+          Standby
+        </span>
+</div>
+<!-- Technician Profile Core -->
+<div class="flex items-start gap-3">
+<div class="relative shrink-0">
+<div class="w-14 h-14 rounded-full bg-slate-100 overflow-hidden shadow-subtle border border-brand-border">
+<img class="w-full h-full object-cover" data-alt="Portrait of Andi Prasetyo, an expert HVAC and AC technician in Magelang, wearing branded uniform, friendly professional demeanor, vector portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJKj-9sHMtX_Xls4XmZ5dbXFFMYi7xWUxh8jPbAZZjF_Csi07e7SCD5iAk0s6A8YHHJ2dtpRvw0HcLJKPejAEy5VixCnna_Yquxxox2JPL4KknfEby1chRUcYuuwgqRxUnovx6ZjJ-zZGW3e-IaLMLG1iU5NPnN2FWO_hPWVRIhH9nzEOI4hKXPKclZlt2nF3Wu5Kt1juq1qeXdf0rd_5bLvV85fwDKb6y5424oQA">
+</div>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-brand-green ring-2 ring-white"></span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-[15px] text-slate-900 font-bold truncate">Andi Servis Dingin</h4>
+<p class="text-[11px] text-brand-grayText truncate">Andi Prasetyo • Garansi 30 Hari</p>
+<div class="flex items-center gap-2 mt-1 flex-wrap">
+<span class="inline-flex items-center gap-0.5 text-slate-900 text-xs font-bold">
+<span class="material-symbols-outlined text-[15px] text-brand-yellow fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+              4.9
+            </span>
+<span class="text-brand-grayText text-[11px]">(890 ulasan)</span>
+<span class="text-slate-300">•</span>
+<span class="text-brand-navy font-semibold text-[11px] flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">distance</span> 1.8 km (±15 mnt)
+            </span>
+</div>
+</div>
+</div>
+<!-- Specialization Pill Tags -->
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">Bongkar Pasang AC</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">Las Pipa Bocor</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">Semua Merk AC</span>
+</div>
+<!-- Pricing Summary Breakdown -->
+<div class="bg-brand-bg rounded-xl p-2.5 flex items-center justify-between text-xs border border-brand-border/50">
+<div>
+<span class="block text-[10px] text-brand-grayText font-medium">Biaya Cek &amp; Transport</span>
+<span class="text-sm text-brand-navy font-bold">Rp 10.000</span>
+</div>
+<div class="text-right">
+<span class="block text-[10px] text-brand-grayText font-medium">Estimasi Jasa Servis</span>
+<span class="text-sm text-brand-orange font-bold">Rp 75rb - 200rb</span>
+</div>
+</div>
+<!-- Actions CTA Group -->
+<div class="flex items-center gap-2 pt-0.5"><button class="h-11 px-3.5 rounded-btn border border-brand-border bg-white text-brand-navy text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-subtle active:scale-98 transition-transform" type="button" aria-label="Lihat Profil Andi"><span class="material-symbols-outlined text-[18px]">person</span><span class="hidden sm:inline">Profil</span></button><button class="h-11 px-3.5 rounded-btn border border-brand-navy/30 bg-[#EFF4FF] text-brand-navy text-[13px] font-bold flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-subtle" type="button" aria-label="Chat Konsultasi Andi"><span class="material-symbols-outlined text-[18px] text-brand-navy">chat</span><span>Chat</span></button><button class="h-11 flex-1 rounded-btn bg-brand-orange text-white text-[13px] font-bold flex items-center justify-center gap-1.5 shadow-md active:opacity-90 transition-opacity" type="button"><span>Pilih &amp; Pesan</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div>
+</article>
+<!-- CARD 3: Kurnia AC Teknik -->
+<article class="bg-white rounded-card p-4 shadow-subtle border border-brand-border/80 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px] text-brand-navy">build</span>
+          Spesialis AC Komersil &amp; Rumah
+        </span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-green">
+<span class="w-2 h-2 rounded-full bg-brand-green"></span>
+          Standby
+        </span>
+</div>
+<!-- Technician Profile Core -->
+<div class="flex items-start gap-3">
+<div class="relative shrink-0">
+<div class="w-14 h-14 rounded-full bg-slate-100 overflow-hidden shadow-subtle border border-brand-border">
+<img class="w-full h-full object-cover" data-alt="Portrait of Wahyu Kurnia, electronics and AC technician from Magelang, wearing safety polo shirt, clean minimal vector" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2zr8jCzAiHdPysNTlmayoxbA9WFJ8InIO-2SMJtQbYOB_GxTqT_AeVf9DVbJM2XdNPqwcviqY3pC0heHTpbhke05dEM4O6MLOQpHGGoRRSIDFaRDXAZBU2o-KrfFE21eCXdirBTZk9v6y1bk8L1wOyDmVZxYGGcP3MEXJ1x44n4tIAKmNXcpCu2-Z74dCIVCNo60JlOyUnw0Erqm4YyUhWZHILzSEc5_1EgWQc3E">
+</div>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-brand-green ring-2 ring-white"></span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-[15px] text-slate-900 font-bold truncate">Kurnia AC Teknik</h4>
+<p class="text-[11px] text-brand-grayText truncate">Wahyu K. • Teknisi Bersertifikat</p>
+<div class="flex items-center gap-2 mt-1 flex-wrap">
+<span class="inline-flex items-center gap-0.5 text-slate-900 text-xs font-bold">
+<span class="material-symbols-outlined text-[15px] text-brand-yellow fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+              4.7
+            </span>
+<span class="text-brand-grayText text-[11px]">(540 ulasan)</span>
+<span class="text-slate-300">•</span>
+<span class="text-brand-navy font-semibold text-[11px] flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">distance</span> 2.4 km (±20 mnt)
+            </span>
+</div>
+</div>
+</div>
+<!-- Specialization Pill Tags -->
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">AC Cassette</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">Split Duct</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-brand-navy text-[11px] font-medium">Isi Freon R32 / R410</span>
+</div>
+<!-- Pricing Summary Breakdown -->
+<div class="bg-brand-bg rounded-xl p-2.5 flex items-center justify-between text-xs border border-brand-border/50">
+<div>
+<span class="block text-[10px] text-brand-grayText font-medium">Biaya Cek &amp; Transport</span>
+<span class="text-sm text-brand-navy font-bold">Rp 10.000</span>
+</div>
+<div class="text-right">
+<span class="block text-[10px] text-brand-grayText font-medium">Estimasi Jasa Servis</span>
+<span class="text-sm text-brand-orange font-bold">Rp 65rb - 190rb</span>
+</div>
+</div>
+<!-- Actions CTA Group -->
+<div class="flex items-center gap-2 pt-0.5"><button class="h-11 px-3.5 rounded-btn border border-brand-border bg-white text-brand-navy text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-subtle active:scale-98 transition-transform" type="button" aria-label="Lihat Profil Kurnia"><span class="material-symbols-outlined text-[18px]">person</span><span class="hidden sm:inline">Profil</span></button><button class="h-11 px-3.5 rounded-btn border border-brand-navy/30 bg-[#EFF4FF] text-brand-navy text-[13px] font-bold flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-subtle" type="button" aria-label="Chat Konsultasi Kurnia"><span class="material-symbols-outlined text-[18px] text-brand-navy">chat</span><span>Chat</span></button><button class="h-11 flex-1 rounded-btn bg-brand-orange text-white text-[13px] font-bold flex items-center justify-center gap-1.5 shadow-md active:opacity-90 transition-opacity" type="button"><span>Pilih &amp; Pesan</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div>
+</article>
+</section>
+<!-- Help & Customer Care Touchpoint -->
+<footer class="px-5 pt-5 pb-2 text-center">
+<p class="text-xs text-brand-grayText">
+      Butuh bantuan darurat atau konsultasi teknisi?
+      <a class="text-brand-navy font-bold hover:underline inline-flex items-center gap-0.5 ml-1" href="javascript:void(0)">
+        Hubungi CS 24 Jam
+        <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</p>
+</footer>
+</div>
+<script>
+  // Simple micro-interaction for active filter pills toggling
+  document.querySelectorAll('section button.shrink-0').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('section button.shrink-0').forEach(p => {
+        p.classList.remove('bg-brand-navy', 'text-white');
+        p.classList.add('bg-white', 'border', 'border-brand-border', 'text-slate-600');
+      });
+      this.classList.remove('bg-white', 'border', 'border-brand-border', 'text-slate-600');
+      this.classList.add('bg-brand-navy', 'text-white');
+    });
+  });
+</script></main>
+<!-- END: MobileDeviceFrame -->
+<!-- Icon Initialization Script -->
+<script data-purpose="lucide-icons-init">
+    lucide.createIcons();
+  </script>
+
+
+
+
+</body></html>
