@@ -146,7 +146,30 @@ cd TecFixora
 
 **Cara membuka atau menjalankan prototipe:**
 
-[ISI DENGAN CARA MEMBUKA PROTOTIPE ATAU MENJALANKAN KODE SESUAI ISI REPOSITORY]
+Prototipe TecFixora sisi pelanggan dibuat sebagai aplikasi **Flutter** pada folder `lib/`.
+
+1. Pasang Flutter 3.47+ (Dart 3.13+) lalu jalankan:
+
+   ```bash
+   flutter pub get
+   flutter run -d chrome        # atau: flutter run -d windows
+   ```
+
+2. Untuk mode ponsel di browser: buka DevTools (F12) → aktifkan mode perangkat → pilih layar
+   **390 × 844**.
+3. Alur utama: Beranda → **Servis AC** → **Lanjut Cari Teknisi Terdekat** → **Pilih & Pesan** →
+   **Konfirmasi & Lanjut Bayar DP** → **Bayar DP Sekarang** → **Saya Sudah Bayar (simulasi)** →
+   **Lacak Teknisi Sekarang** → **Konfirmasi & Pelunasan** → **Bayar & Kirim Ulasan**.
+4. Perintah pemeriksaan:
+
+   ```bash
+   flutter analyze   # harus "No issues found!"
+   flutter test      # 3 tes otomatis, termasuk alur penuh
+   flutter build web --release --base-href /TecFixora/
+   ```
+
+Tangkapan layar alur utama ada di `docs/screenshots/` dan dapat dibuat ulang dengan
+`flutter test --update-goldens tool/screenshot_test.dart`.
 
 ### Tools yang Digunakan
 
@@ -262,6 +285,13 @@ Beberapa fitur belum dikembangkan secara penuh karena MVP difokuskan untuk mengu
 ## 9. Dokumentasi Alur Utama
 
 Dokumentasi berikut digunakan untuk menunjukkan tampilan utama prototipe TecFixora.
+
+Saat dibuka di browser desktop, aplikasi otomatis ditampilkan sebagai **mockup ponsel 390 px**
+yang dipusatkan pada kanvas, sehingga proporsi tampilan tetap seperti aplikasi mobile:
+
+<p align="center">
+  <img src="docs/screenshots/00-mockup-beranda.png" width="330" alt="Mockup mobile Beranda TecFixora">
+</p>
 
 | 1. Beranda dan Teknisi | 2. Pilih Layanan dan Lokasi | 3. Chat dan Penawaran DP |
 |---|---|---|
