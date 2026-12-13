@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dipakai untuk memuat aset web/API saat aplikasi berjalan di perangkat. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="omahservis_customer"
+        android:label="OmahServis"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

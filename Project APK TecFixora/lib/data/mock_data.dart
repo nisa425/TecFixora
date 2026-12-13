@@ -116,6 +116,62 @@ abstract final class MockData {
     ),
   ];
 
+  /// Detail tiap kategori. Kunci = [ServiceCategory.id].
+  static const categoryDetails = <String, CategoryDetail>{
+    'ac': CategoryDetail(
+      serviceLabel: 'Servis & Cuci AC Standar',
+      unitLabel: 'AC',
+      unitHint: 'AC Wall Split / Inverter (0,5–2 PK)',
+      extras: ['Cuci AC', 'Tambah Freon', 'Bongkar Pasang', 'Cek Kebocoran'],
+    ),
+    'cuci': CategoryDetail(
+      serviceLabel: 'Servis Mesin Cuci Standar',
+      unitLabel: 'Mesin Cuci',
+      unitHint: 'Mesin cuci 1 atau 2 tabung',
+      extras: ['Tidak Berputar', 'Bocor', 'Berisik', 'Pengering Lemah'],
+    ),
+    'kulkas': CategoryDetail(
+      serviceLabel: 'Servis Kulkas Standar',
+      unitLabel: 'Kulkas',
+      unitHint: 'Kulkas 1 atau 2 pintu',
+      extras: ['Tidak Dingin', 'Bocor', 'Bunga Es', 'Kompresor Berisik'],
+    ),
+    'tv': CategoryDetail(
+      serviceLabel: 'Servis TV & Audio Standar',
+      unitLabel: 'TV',
+      unitHint: 'TV LED / Smart TV 32–55 inci',
+      extras: ['Mati Total', 'Layar Bergaris', 'Tidak Ada Suara', 'Ganti Panel'],
+    ),
+    'dapur': CategoryDetail(
+      serviceLabel: 'Servis Alat Dapur Standar',
+      unitLabel: 'Alat Dapur',
+      unitHint: 'Microwave, oven, atau kompor listrik',
+      extras: ['Tidak Panas', 'Tombol Rusak', 'Korsleting', 'Bersihkan Kerak'],
+    ),
+    'pompa': CategoryDetail(
+      serviceLabel: 'Servis Pompa & Instalasi Listrik',
+      unitLabel: 'Titik',
+      unitHint: 'Pompa air, MCB, atau instalasi rumah',
+      extras: ['Pompa Tidak Menyala', 'MCB Sering Jeglek', 'Ganti Kabel', 'Cek Arus'],
+    ),
+    'pemanas': CategoryDetail(
+      serviceLabel: 'Servis Pemanas Air Standar',
+      unitLabel: 'Pemanas',
+      unitHint: 'Water heater listrik / gas',
+      extras: ['Air Tidak Panas', 'Bocor Tabung', 'Thermostat Rusak', 'Ganti Elemen'],
+    ),
+    'lain': CategoryDetail(
+      serviceLabel: 'Servis Elektronik Lainnya',
+      unitLabel: 'Unit',
+      unitHint: 'Ceritakan alat & keluhannya',
+      extras: ['Tidak Menyala', 'Berisik', 'Panas Berlebih', 'Konsultasi Dulu'],
+    ),
+  };
+
+  /// Detail kategori terpilih; jatuh ke "Servis Lainnya" bila tidak dikenal.
+  static CategoryDetail detailFor(ServiceCategory? category) =>
+      categoryDetails[category?.id] ?? categoryDetails['lain']!;
+
   static const timeSlots = <String>[
     '08:00',
     '09:00',
