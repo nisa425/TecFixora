@@ -21,6 +21,31 @@ class ServiceCategory {
   final int basePrice;
 }
 
+/// Detail layanan per kategori.
+///
+/// Dipakai layar jadwal & pilih teknisi supaya teks tidak lagi selalu
+/// menyebut "AC" untuk semua kategori.
+class CategoryDetail {
+  const CategoryDetail({
+    required this.serviceLabel,
+    required this.unitLabel,
+    required this.unitHint,
+    required this.extras,
+  });
+
+  /// Nama paket layanan, mis. "Servis & Cuci AC Standar".
+  final String serviceLabel;
+
+  /// Satuan unit, mis. "AC" atau "Mesin Cuci".
+  final String unitLabel;
+
+  /// Keterangan jenis/tipe unit, mis. "AC Wall Split / Inverter (0,5–2 PK)".
+  final String unitHint;
+
+  /// Pekerjaan tambahan yang bisa dipilih pelanggan.
+  final List<String> extras;
+}
+
 /// Teknisi mitra OmahServis.
 class Technician {
   const Technician({

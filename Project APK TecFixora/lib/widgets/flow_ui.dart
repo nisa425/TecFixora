@@ -63,7 +63,10 @@ class FlowHeader extends StatelessWidget {
             ),
           ),
           trailing ??
-              _RoundIconButton(icon: Icons.help_outline_rounded, onTap: () {}),
+              _RoundIconButton(
+                icon: Icons.help_outline_rounded,
+                onTap: () => showHelpSheet(context),
+              ),
         ],
       ),
     );
@@ -484,6 +487,161 @@ class TechnicianRow extends StatelessWidget {
         ),
         if (trailing != null) ...[const SizedBox(width: 8), trailing!],
       ],
+    );
+  }
+}
+
+/// Menampilkan lembar bantuan singkat.
+///
+/// Dipakai ikon tanda tanya di [FlowHeader] dan bisa dipanggil ulang dari
+/// tombol bantuan mana pun.
+Future<void> showHelpSheet(BuildContext context) {
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppColors.white,
+    showDragHandle: true,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (_) => const _HelpSheet(),
+  );
+}
+
+class _HelpSheet extends StatelessWidget {
+  const _HelpSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Butuh bantuan?',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: AppColors.navyDark,
+                letterSpacing: -0.3,
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Tim OmahServis siap menemani pesanan Anda dari pemesanan '
+              'sampai masa garansi.',
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.45,
+                fontWeight: FontWeight.w500,
+                color: AppColors.gray,
+              ),
+            ),
+            const SizedBox(height: 16),
+            const _HelpRow(
+              icon: Icons.chat_rounded,
+              title: 'WhatsApp customer care',
+              value: '0821-2345-6789',
+            ),
+            const _HelpRow(
+              icon: Icons.mail_outline_rounded,
+              title: 'Email',
+              value: 'halo@omahservis.id',
+            ),
+            const _HelpRow(
+              icon: Icons.schedule_rounded,
+              title: 'Jam layanan',
+              value: 'Setiap hari, 07.00–21.00 WIB',
+            ),
+            const _HelpRow(
+              icon: Icons.autorenew_rounded,
+              title: 'Ubah jadwal',
+              value: 'Maksimal 2 jam sebelum jadwal, tanpa biaya',
+            ),
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              height: 46,
+              child: OutlinedButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.navy,
+                  side: const BorderSide(color: AppColors.border),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: const Text(
+                  'Tutup',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HelpRow extends StatelessWidget {
+  const _HelpRow({
+    required this.icon,
+    required this.title,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String title;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: AppColors.blueSoft,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 17, color: AppColors.navy),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.gray,
+                  ),
+                ),
+                const SizedBox(height: 1),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.navyDark,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
