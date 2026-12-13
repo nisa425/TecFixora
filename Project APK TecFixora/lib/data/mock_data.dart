@@ -88,6 +88,7 @@ abstract final class MockData {
       reviewCount: 1420,
       completedJobs: 864,
       photoAsset: 'assets/images/teknisi_budi.jpg',
+      phone: '+62 812 1000 0001',
     ),
     Technician(
       name: 'Andi Prasetyo',
@@ -97,6 +98,7 @@ abstract final class MockData {
       reviewCount: 980,
       completedJobs: 512,
       photoAsset: 'assets/images/teknisi_budi.jpg',
+      phone: '+62 812 1000 0002',
     ),
     Technician(
       name: 'Joko Susilo',
@@ -105,6 +107,7 @@ abstract final class MockData {
       rating: 4.7,
       reviewCount: 640,
       completedJobs: 388,
+      phone: '+62 812 1000 0003',
     ),
     Technician(
       name: 'Rina Wulandari',
@@ -113,6 +116,7 @@ abstract final class MockData {
       rating: 4.9,
       reviewCount: 320,
       completedJobs: 210,
+      phone: '+62 812 1000 0004',
     ),
   ];
 
@@ -140,7 +144,12 @@ abstract final class MockData {
       serviceLabel: 'Servis TV & Audio Standar',
       unitLabel: 'TV',
       unitHint: 'TV LED / Smart TV 32–55 inci',
-      extras: ['Mati Total', 'Layar Bergaris', 'Tidak Ada Suara', 'Ganti Panel'],
+      extras: [
+        'Mati Total',
+        'Layar Bergaris',
+        'Tidak Ada Suara',
+        'Ganti Panel',
+      ],
     ),
     'dapur': CategoryDetail(
       serviceLabel: 'Servis Alat Dapur Standar',
@@ -152,13 +161,23 @@ abstract final class MockData {
       serviceLabel: 'Servis Pompa & Instalasi Listrik',
       unitLabel: 'Titik',
       unitHint: 'Pompa air, MCB, atau instalasi rumah',
-      extras: ['Pompa Tidak Menyala', 'MCB Sering Jeglek', 'Ganti Kabel', 'Cek Arus'],
+      extras: [
+        'Pompa Tidak Menyala',
+        'MCB Sering Jeglek',
+        'Ganti Kabel',
+        'Cek Arus',
+      ],
     ),
     'pemanas': CategoryDetail(
       serviceLabel: 'Servis Pemanas Air Standar',
       unitLabel: 'Pemanas',
       unitHint: 'Water heater listrik / gas',
-      extras: ['Air Tidak Panas', 'Bocor Tabung', 'Thermostat Rusak', 'Ganti Elemen'],
+      extras: [
+        'Air Tidak Panas',
+        'Bocor Tabung',
+        'Thermostat Rusak',
+        'Ganti Elemen',
+      ],
     ),
     'lain': CategoryDetail(
       serviceLabel: 'Servis Elektronik Lainnya',
@@ -171,6 +190,9 @@ abstract final class MockData {
   /// Detail kategori terpilih; jatuh ke "Servis Lainnya" bila tidak dikenal.
   static CategoryDetail detailFor(ServiceCategory? category) =>
       categoryDetails[category?.id] ?? categoryDetails['lain']!;
+
+  /// Nomor customer care OmahServis.
+  static const customerCarePhone = '+62 821 2345 6789';
 
   static const timeSlots = <String>[
     '08:00',

@@ -1,9 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../app_scope.dart';
 import '../data/mock_data.dart';
+import '../models/models.dart';
+import '../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../utils/format.dart';
 import '../widgets/app_card.dart';
@@ -22,6 +25,15 @@ class PaymentScreen extends StatefulWidget {
 
 class _PaymentScreenState extends State<PaymentScreen> {
   String _method = 'qris';
+  bool _initialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    _method = AppScope.of(context).paymentMethod;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +83,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   const SizedBox(height: 10),
                   _OfferSummary(
                     technician: technician,
-                    categoryLabel: category.label,
+                    serviceLabel: MockData.detailFor(category).serviceLabel,
+                    unitHint: MockData.detailFor(category).unitHint,
+                    icon: category.icon,
+                    orderCode: state.orderCode,
                     schedule: state.scheduleLabel,
                     address: state.address,
                     unitCount: state.unitCount,
@@ -176,8 +191,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       builder: (sheetContext) => PaymentSheet(
         amount: state.dpAmount,
         label: 'Servis ${state.category?.label ?? 'AC'} OmahServis',
+        method: _method,
         onPaid: () {
-          state.payDp();
+          state.payDp(method: _method);
           Navigator.of(sheetContext).pop();
           Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -253,7 +269,7 @@ class _LockedBanner extends StatelessWidget {
                 Icon(Icons.bolt_rounded, size: 11, color: AppColors.orange),
                 SizedBox(width: 3),
                 Text(
-                  '14:56',
+                  '±5 menit',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -272,14 +288,20 @@ class _LockedBanner extends StatelessWidget {
 class _OfferSummary extends StatelessWidget {
   const _OfferSummary({
     required this.technician,
-    required this.categoryLabel,
+    required this.serviceLabel,
+    required this.unitHint,
+    required this.icon,
+    required this.orderCode,
     required this.schedule,
     required this.address,
     required this.unitCount,
   });
 
-  final dynamic technician;
-  final String categoryLabel;
+  final Technician technician;
+  final String serviceLabel;
+  final String unitHint;
+  final IconData icon;
+  final String orderCode;
   final String schedule;
   final String address;
   final int unitCount;
@@ -301,7 +323,7 @@ class _OfferSummary extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                '#SRV-20251225-001',
+                '#$orderCode',
                 style: TextStyle(
                   fontSize: 8.5,
                   fontWeight: FontWeight.w600,
@@ -322,11 +344,7 @@ class _OfferSummary extends StatelessWidget {
                   color: AppColors.blueSoft,
                   borderRadius: BorderRadius.circular(9),
                 ),
-                child: Icon(
-                  Icons.ac_unit_rounded,
-                  size: 15,
-                  color: AppColors.navy,
-                ),
+                child: Icon(icon, size: 15, color: AppColors.navy),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -334,7 +352,7 @@ class _OfferSummary extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Paket Servis $categoryLabel Standard',
+                      serviceLabel,
                       style: const TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800,
@@ -342,7 +360,9 @@ class _OfferSummary extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '$unitCount Unit • Pembersihan evaporator & blower',
+                      '$unitCount unit • $unitHint',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 9.5,
                         fontWeight: FontWeight.w500,
@@ -429,7 +449,7 @@ class _IconLine extends StatelessWidget {
 class _CostCard extends StatelessWidget {
   const _CostCard({required this.state});
 
-  final dynamic state;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
@@ -909,18 +929,27 @@ class _MethodTile extends StatelessWidget {
   }
 }
 
-/// Sheet QRIS (layar 05a) dengan hitung mundur.
+/// Sheet pembayaran DP (QRIS / Virtual Account / E-Wallet) dengan hitung
+/// mundur 5 menit. Bila waktu habis, tombol bayar dinonaktifkan.
 class PaymentSheet extends StatefulWidget {
   const PaymentSheet({
     super.key,
     required this.amount,
     required this.label,
     required this.onPaid,
+    this.method = 'qris',
+    this.expirySeconds = 299,
   });
 
   final int amount;
   final String label;
   final VoidCallback onPaid;
+
+  /// "qris", "va", atau "ewallet".
+  final String method;
+
+  /// Lama hitung mundur sebelum pembayaran dianggap kedaluwarsa.
+  final int expirySeconds;
 
   @override
   State<PaymentSheet> createState() => _PaymentSheetState();
@@ -928,16 +957,20 @@ class PaymentSheet extends StatefulWidget {
 
 class _PaymentSheetState extends State<PaymentSheet> {
   Timer? _timer;
-  int _seconds = 299;
+  late int _seconds = widget.expirySeconds;
+
+  bool get _expired => _seconds == 0;
 
   @override
   void initState() {
     super.initState();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) return;
-      setState(() {
-        if (_seconds > 0) _seconds--;
-      });
+      if (_seconds == 0) {
+        timer.cancel();
+        return;
+      }
+      setState(() => _seconds--);
     });
   }
 
@@ -952,6 +985,12 @@ class _PaymentSheetState extends State<PaymentSheet> {
     final seconds = (_seconds % 60).toString().padLeft(2, '0');
     return '$minutes:$seconds';
   }
+
+  String get _title => switch (widget.method) {
+    'va' => 'Transfer Virtual Account',
+    'ewallet' => 'Bayar dengan E-Wallet',
+    _ => 'Scan QRIS untuk Bayar DP',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -986,9 +1025,9 @@ class _PaymentSheetState extends State<PaymentSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Scan QRIS untuk Bayar DP',
-                          style: TextStyle(
+                        Text(
+                          _title,
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
                             color: AppColors.navyDark,
@@ -1038,145 +1077,171 @@ class _PaymentSheetState extends State<PaymentSheet> {
                         vertical: 10,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFEDE7),
+                        color: _expired
+                            ? const Color(0xFFFDECEC)
+                            : const Color(0xFFFFEDE7),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.timer_outlined,
+                          Icon(
+                            _expired
+                                ? Icons.error_outline_rounded
+                                : Icons.timer_outlined,
                             size: 16,
-                            color: AppColors.orange,
+                            color: _expired ? AppColors.red : AppColors.orange,
                           ),
                           const SizedBox(width: 6),
-                          const Expanded(
+                          Expanded(
                             child: Text(
-                              'Selesaikan pembayaran dalam',
+                              _expired
+                                  ? 'Waktu pembayaran habis'
+                                  : 'Selesaikan pembayaran dalam',
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.orange,
+                                color: _expired
+                                    ? AppColors.red
+                                    : AppColors.orange,
                               ),
                             ),
                           ),
                           Text(
-                            _countdown,
-                            style: const TextStyle(
-                              fontSize: 15,
+                            _expired ? 'Kedaluwarsa' : _countdown,
+                            style: TextStyle(
+                              fontSize: _expired ? 11.5 : 15,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.secondary,
+                              color: _expired
+                                  ? AppColors.red
+                                  : AppColors.secondary,
                             ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 12),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEFF5FF),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              const Text(
-                                'QRIS',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w800,
-                                  fontStyle: FontStyle.italic,
-                                  color: AppColors.navy,
-                                ),
-                              ),
-                              const SizedBox(width: 6),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 5,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.white,
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: const Text(
-                                  'NASIONAL',
+                    if (widget.method == 'qris') ...[
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEFF5FF),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                const Text(
+                                  'QRIS',
                                   style: TextStyle(
-                                    fontSize: 7,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.gray,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                    fontStyle: FontStyle.italic,
+                                    color: AppColors.navy,
                                   ),
                                 ),
-                              ),
-                              const Spacer(),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 3,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.white,
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
-                                child: const Row(
-                                  children: [
-                                    Icon(
-                                      Icons.circle,
-                                      size: 7,
-                                      color: AppColors.red,
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 5,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.white,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: const Text(
+                                    'NASIONAL',
+                                    style: TextStyle(
+                                      fontSize: 7,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.gray,
                                     ),
-                                    SizedBox(width: 3),
-                                    Text(
-                                      'GPN',
-                                      style: TextStyle(
-                                        fontSize: 8,
-                                        fontWeight: FontWeight.w800,
-                                        color: AppColors.navyDark,
+                                  ),
+                                ),
+                                const Spacer(),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.white,
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: const Row(
+                                    children: [
+                                      Icon(
+                                        Icons.circle,
+                                        size: 7,
+                                        color: AppColors.red,
                                       ),
-                                    ),
-                                  ],
+                                      SizedBox(width: 3),
+                                      Text(
+                                        'GPN',
+                                        style: TextStyle(
+                                          fontSize: 8,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppColors.navyDark,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Container(
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                borderRadius: BorderRadius.circular(10),
                               ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Container(
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: AppColors.white,
-                              borderRadius: BorderRadius.circular(10),
+                              child: const QrisCode(size: 190),
                             ),
-                            child: const QrisCode(size: 190),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            rupiah(widget.amount),
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.navy,
-                              letterSpacing: -0.6,
+                            const SizedBox(height: 10),
+                            Text(
+                              rupiah(widget.amount),
+                              style: const TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.navy,
+                                letterSpacing: -0.6,
+                              ),
                             ),
-                          ),
-                          const Text(
-                            'DP 30% • OmahServis',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.gray,
+                            const Text(
+                              'DP 30% • OmahServis',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.gray,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
+                    ],
+                    if (widget.method == 'va') _VaBody(amount: widget.amount),
+                    if (widget.method == 'ewallet')
+                      _EwalletBody(amount: widget.amount),
                     const SizedBox(height: 10),
-                    const Text(
-                      'Buka aplikasi e-wallet / m-banking, pindai kode QR di '
-                      'atas, lalu tekan tombol di bawah setelah pembayaran '
-                      'berhasil.',
+                    Text(
+                      switch (widget.method) {
+                        'va' =>
+                          'Buka m-banking, pilih Transfer → Virtual Account, '
+                              'lalu masukkan nomor VA di atas. Tekan tombol di '
+                              'bawah setelah transfer berhasil.',
+                        'ewallet' =>
+                          'Buka aplikasi GoPay atau ShopeePay, transfer ke '
+                              'nomor tujuan di atas, lalu tekan tombol di bawah '
+                              'setelah pembayaran berhasil.',
+                        _ =>
+                          'Buka aplikasi e-wallet / m-banking, pindai kode QR '
+                              'di atas, lalu tekan tombol di bawah setelah '
+                              'pembayaran berhasil.',
+                      },
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 9.5,
                         height: 1.5,
                         fontWeight: FontWeight.w500,
@@ -1190,15 +1255,21 @@ class _PaymentSheetState extends State<PaymentSheet> {
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 10, 18, 0),
               child: BottomCta(
-                label: 'Saya Sudah Bayar (simulasi)',
-                icon: Icons.check_circle_rounded,
-                onPressed: widget.onPaid,
+                label: _expired
+                    ? 'Waktu Habis — Tutup & Buat Ulang'
+                    : 'Saya Sudah Bayar (simulasi)',
+                icon: _expired
+                    ? Icons.refresh_rounded
+                    : Icons.check_circle_rounded,
+                onPressed: _expired ? null : widget.onPaid,
               ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
               child: SoftButton(
-                label: 'Ganti Metode Pembayaran',
+                label: _expired
+                    ? 'Tutup & Buat Ulang'
+                    : 'Ganti Metode Pembayaran',
                 onPressed: () => Navigator.of(context).pop(),
                 height: 40,
                 background: AppColors.background,
@@ -1208,6 +1279,251 @@ class _PaymentSheetState extends State<PaymentSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Isi sheet untuk metode Virtual Account.
+class _VaBody extends StatelessWidget {
+  const _VaBody({required this.amount});
+
+  final int amount;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFEFF5FF),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              const Text(
+                'BCA',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  fontStyle: FontStyle.italic,
+                  color: AppColors.navy,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: const Text(
+                  'VIRTUAL ACCOUNT',
+                  style: TextStyle(
+                    fontSize: 7.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.gray,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Column(
+              children: [
+                const Text(
+                  'Nomor Virtual Account',
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.gray,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                _CopyableNumber(value: '8808 1234 5678 9012'),
+                const SizedBox(height: 4),
+                Text(
+                  'a.n. OmahServis Customer',
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.gray.withValues(alpha: 0.95),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            rupiah(amount),
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: AppColors.navy,
+              letterSpacing: -0.6,
+            ),
+          ),
+          const Text(
+            'DP 30% • OmahServis',
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+              color: AppColors.gray,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Isi sheet untuk metode Direct E-Wallet.
+class _EwalletBody extends StatelessWidget {
+  const _EwalletBody({required this.amount});
+
+  final int amount;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFEFF5FF),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              _WalletChip(label: 'GoPay', color: const Color(0xFF00AED6)),
+              const SizedBox(width: 8),
+              _WalletChip(label: 'ShopeePay', color: const Color(0xFFEE4D2D)),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Column(
+              children: [
+                const Text(
+                  'Nomor Tujuan (GoPay / ShopeePay)',
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.gray,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                _CopyableNumber(value: '0812 3456 7890'),
+                const SizedBox(height: 4),
+                Text(
+                  'a.n. OmahServis',
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.gray.withValues(alpha: 0.95),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            rupiah(amount),
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: AppColors.navy,
+              letterSpacing: -0.6,
+            ),
+          ),
+          const Text(
+            'DP 30% • OmahServis',
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+              color: AppColors.gray,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WalletChip extends StatelessWidget {
+  const _WalletChip({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w800,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+}
+
+/// Nomor pembayaran yang bisa disalin ke clipboard.
+class _CopyableNumber extends StatelessWidget {
+  const _CopyableNumber({required this.value});
+
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Flexible(
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: AppColors.navyDark,
+              letterSpacing: 1,
+            ),
+          ),
+        ),
+        const SizedBox(width: 6),
+        InkWell(
+          onTap: () async {
+            await Clipboard.setData(ClipboardData(text: value));
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text('Nomor $value disalin')));
+          },
+          borderRadius: BorderRadius.circular(6),
+          child: const Padding(
+            padding: EdgeInsets.all(4),
+            child: Icon(Icons.copy_rounded, size: 16, color: AppColors.navy),
+          ),
+        ),
+      ],
     );
   }
 }

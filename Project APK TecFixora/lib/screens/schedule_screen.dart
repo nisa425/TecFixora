@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import '../state/app_state.dart';
 import '../utils/format.dart';
 import '../widgets/app_card.dart';
+import '../widgets/address_picker.dart';
 import '../widgets/bottom_cta.dart';
 import '../widgets/flow_ui.dart';
 import 'payment_screen.dart';
@@ -24,30 +25,23 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   int _day = 0;
   bool _initialized = false;
 
-  static const _extras = <({String title, String sub, String? price})>[
-    (
-      title: 'Cuci AC Rutin & Pembersihan Filter',
-      sub: 'Pembersihan indoor & outdoor bertekanan',
-      price: 'Wajib',
-    ),
-    (
-      title: 'Tambah / Isi Freon (R32 / R410)',
-      sub: 'Disarankan jika AC sudah kurang dingin',
-      price: '+Rp 50rb',
-    ),
-    (
-      title: 'Pengecekan Kebocoran Pipa & Selang',
-      sub: 'Deteksi dini rembesan air dan gas freon',
-      price: 'Cek Gratis',
-    ),
-  ];
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_initialized) return;
     _initialized = true;
-    _note = TextEditingController(text: AppScope.of(context).note);
+    final state = AppScope.of(context);
+    _note = TextEditingController(text: state.note);
+    if (state.scheduleMode == 'later' && state.scheduleDate != null) {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final day = DateTime(
+        state.scheduleDate!.year,
+        state.scheduleDate!.month,
+        state.scheduleDate!.day,
+      );
+      _day = day.difference(today).inDays.clamp(0, 2);
+    }
   }
 
   @override
@@ -60,6 +54,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final category = state.category ?? MockData.categories.first;
+    final detail = MockData.detailFor(category);
     final technician = state.technician ?? MockData.technicians.first;
 
     return Scaffold(
@@ -138,7 +133,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  'Spesialis ${category.label} & Inverter',
+                                  'Spesialis ${detail.unitLabel} • '
+                                  'Area Magelang',
                                   style: const TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w600,
@@ -146,8 +142,10 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                   ),
                                 ),
                               ),
-                              const StatusPill(
-                                label: 'Tiba ±10 mnt',
+                              StatusPill(
+                                label: state.scheduleMode == 'now'
+                                    ? 'Tiba ±10 mnt'
+                                    : 'Sesuai jadwal',
                                 color: AppColors.green,
                                 background: AppColors.white,
                               ),
@@ -179,7 +177,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Servis & Cuci ${category.label} Standar',
+                                    detail.serviceLabel,
                                     style: const TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w800,
@@ -187,9 +185,9 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                     ),
                                   ),
                                   const SizedBox(height: 2),
-                                  const Text(
-                                    'Model AC Wall Split (0.5 PK – 2 PK)',
-                                    style: TextStyle(
+                                  Text(
+                                    detail.unitHint,
+                                    style: const TextStyle(
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.gray,
@@ -222,20 +220,19 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                           ),
                           child: Row(
                             children: [
-                              const Expanded(
+                              Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Jumlah Unit AC',
-                                      style: TextStyle(
+                                      'Jumlah ${detail.unitLabel}',
+                                      style: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
                                         color: AppColors.navyDark,
                                       ),
                                     ),
-                                    SizedBox(height: 2),
-                                    Text(
+                                    const Text(
                                       'Maksimal 5 unit per pesanan',
                                       style: TextStyle(
                                         fontSize: 9.5,
@@ -292,16 +289,13 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                           ),
                         ),
                         const SizedBox(height: 10),
-                        for (final extra in _extras) ...[
+                        for (final extra in detail.extras) ...[
                           _ExtraTile(
-                            title: extra.title,
-                            sub: extra.sub,
-                            price: extra.price,
-                            checked:
-                                extra.price == 'Wajib' ||
-                                state.issues.contains(extra.title),
-                            locked: extra.price == 'Wajib',
-                            onTap: () => state.toggleIssue(extra.title),
+                            title: extra,
+                            sub: 'Ditambahkan ke catatan teknisi',
+                            price: null,
+                            checked: state.issues.contains(extra),
+                            onTap: () => state.toggleIssue(extra),
                           ),
                           const SizedBox(height: 7),
                         ],
@@ -354,12 +348,26 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                     mode: state.scheduleMode,
                     day: _day,
                     onMode: state.setScheduleMode,
-                    onDay: (value) => setState(() => _day = value),
+                    onDay: (value) {
+                      setState(() => _day = value);
+                      final slot = state.scheduleSlot;
+                      if (slot != null) {
+                        final date = DateTime.now().add(Duration(days: value));
+                        state.setSchedule(date, slot);
+                      }
+                    },
                     selectedSlot: state.scheduleSlot,
                     onSlot: (slot) {
                       final date = DateTime.now().add(Duration(days: _day));
                       state.setSchedule(date, slot);
                     },
+                    laterSummary:
+                        state.scheduleDate != null && state.scheduleSlot != null
+                        ? '${longDate(state.scheduleDate!)} • '
+                              '${state.scheduleSlot}'
+                        : 'Pilih hari dan jam kunjungan di bawah',
+                    address: state.address,
+                    onEditAddress: () => showAddressPicker(context),
                   ),
                   const SizedBox(height: 12),
                   _EstimateCard(state: state),
@@ -427,10 +435,47 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
               label: 'Konfirmasi & Lanjut Bayar DP',
               icon: Icons.arrow_forward_rounded,
               onPressed: () {
-                if (state.scheduleMode == 'now') {
-                  final now = DateTime.now();
-                  state.setSchedule(now, 'Secepatnya');
+                if (state.category == null) {
+                  state.selectCategory(MockData.categories.first);
                 }
+                if (state.technician == null) {
+                  state.selectTechnician(MockData.technicians.first);
+                }
+
+                if (state.scheduleMode == 'now') {
+                  state.setSchedule(DateTime.now(), 'Secepatnya');
+                } else {
+                  final slot = state.scheduleSlot;
+                  if (slot == null) {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Pilih jam kunjungan dulu sebelum lanjut bayar.',
+                          ),
+                        ),
+                      );
+                    return;
+                  }
+                  final date = DateTime.now().add(Duration(days: _day));
+                  state.setSchedule(date, slot);
+                }
+
+                if (!state.hasBooking) {
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Data pesanan belum lengkap. Periksa jadwal, '
+                          'teknisi, dan layanan.',
+                        ),
+                      ),
+                    );
+                  return;
+                }
+
                 state.acceptOffer();
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -492,7 +537,6 @@ class _ExtraTile extends StatelessWidget {
     required this.price,
     required this.checked,
     required this.onTap,
-    this.locked = false,
   });
 
   final String title;
@@ -500,12 +544,11 @@ class _ExtraTile extends StatelessWidget {
   final String? price;
   final bool checked;
   final VoidCallback onTap;
-  final bool locked;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: locked ? null : onTap,
+      onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
         decoration: BoxDecoration(
@@ -591,6 +634,9 @@ class _ScheduleCard extends StatelessWidget {
     required this.onDay,
     required this.selectedSlot,
     required this.onSlot,
+    required this.laterSummary,
+    required this.address,
+    required this.onEditAddress,
   });
 
   final String mode;
@@ -599,6 +645,9 @@ class _ScheduleCard extends StatelessWidget {
   final ValueChanged<int> onDay;
   final String? selectedSlot;
   final ValueChanged<String> onSlot;
+  final String laterSummary;
+  final String address;
+  final VoidCallback onEditAddress;
 
   @override
   Widget build(BuildContext context) {
@@ -638,8 +687,8 @@ class _ScheduleCard extends StatelessWidget {
           _ModeTile(
             title: 'Jadwalkan Waktu Lain',
             sub: mode == 'later'
-                ? 'Pilih hari dan jam kunjungan di bawah'
-                : 'Selasa, 25 Nov 2025 • 09.00–11.00 WIB',
+                ? laterSummary
+                : 'Pilih hari & jam kunjungan sesuai kebutuhan',
             selected: mode == 'later',
             icon: Icons.event_rounded,
             onTap: () => onMode('later'),
@@ -751,22 +800,34 @@ class _ScheduleCard extends StatelessWidget {
                   color: AppColors.navy,
                 ),
                 const SizedBox(width: 6),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Jl. Pahlawan No. 42, Magelang Tengah',
-                    style: TextStyle(
+                    address,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.navyDark,
                     ),
                   ),
                 ),
-                Text(
-                  'Ubah',
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.navy.withValues(alpha: 0.9),
+                InkWell(
+                  onTap: onEditAddress,
+                  borderRadius: BorderRadius.circular(6),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 2,
+                    ),
+                    child: Text(
+                      'Ubah',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.navy.withValues(alpha: 0.9),
+                      ),
+                    ),
                   ),
                 ),
               ],

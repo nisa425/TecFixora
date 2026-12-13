@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../app_scope.dart';
 import '../data/mock_data.dart';
+import '../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../utils/format.dart';
 import '../widgets/app_card.dart';
@@ -57,7 +59,7 @@ class PaymentStatusScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 2, 16, 18),
                 children: [
-                  _SuccessCard(),
+                  _SuccessCard(orderCode: state.orderCode),
                   const SizedBox(height: 10),
                   const _EscrowNote(),
                   const SizedBox(height: 10),
@@ -102,15 +104,17 @@ class PaymentStatusScreen extends StatelessWidget {
                         _InfoRow(
                           icon: Icons.ac_unit_rounded,
                           title: 'Layanan Dipesan',
-                          value:
-                              'Paket Servis ${category.label} Standard + '
-                              'Pengecekan',
+                          value: MockData.detailFor(category).serviceLabel,
                         ),
                         _InfoRow(
                           icon: Icons.near_me_rounded,
                           title: 'Estimasi Kedatangan',
-                          value: 'Hari ini • 09.30 – 09.45 WIB',
-                          accent: '± 15 Menit lagi',
+                          value: state.scheduleMode == 'now'
+                              ? 'Hari ini • ±10–20 menit lagi'
+                              : state.scheduleLabel,
+                          accent: state.scheduleMode == 'now'
+                              ? '± 15 Menit lagi'
+                              : null,
                         ),
                         _InfoRow(
                           icon: Icons.location_on_rounded,
@@ -156,8 +160,13 @@ class PaymentStatusScreen extends StatelessWidget {
 }
 
 class _SuccessCard extends StatelessWidget {
+  const _SuccessCard({required this.orderCode});
+
+  final String orderCode;
+
   @override
   Widget build(BuildContext context) {
+    final now = DateTime.now();
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
       decoration: BoxDecoration(
@@ -238,9 +247,10 @@ class _SuccessCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 5),
-                const Text(
-                  'Diverifikasi otomatis • 25 Nov 2025, 09.22 WIB',
-                  style: TextStyle(
+                Text(
+                  'Diverifikasi otomatis • ${longDate(now)}, '
+                  '${clockLabel(now)} WIB',
+                  style: const TextStyle(
                     fontSize: 8.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.gray,
@@ -401,7 +411,7 @@ class _InfoRow extends StatelessWidget {
 class _ReceiptCard extends StatelessWidget {
   const _ReceiptCard({required this.state});
 
-  final dynamic state;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
@@ -446,46 +456,67 @@ class _ReceiptCard extends StatelessWidget {
                           color: AppColors.gray,
                         ),
                       ),
-                      Text(
-                        '#SRV-20251225-001',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.navy,
-                        ),
-                      ),
                     ],
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 5,
+                Text(
+                  '#${state.orderCode}',
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.navy,
                   ),
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(7),
-                  ),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.copy_rounded, size: 11, color: AppColors.navy),
-                      SizedBox(width: 3),
-                      Text(
-                        'Salin',
-                        style: TextStyle(
-                          fontSize: 8.5,
-                          fontWeight: FontWeight.w700,
+                ),
+                InkWell(
+                  onTap: () async {
+                    await Clipboard.setData(
+                      ClipboardData(text: state.orderCode),
+                    );
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Nomor ${state.orderCode} disalin'),
+                      ),
+                    );
+                  },
+                  borderRadius: BorderRadius.circular(7),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                    child: const Row(
+                      children: [
+                        Icon(
+                          Icons.copy_rounded,
+                          size: 11,
                           color: AppColors.navy,
                         ),
-                      ),
-                    ],
+                        SizedBox(width: 3),
+                        Text(
+                          'Salin',
+                          style: TextStyle(
+                            fontSize: 8.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.navy,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 6),
-          PriceLine(label: 'Metode Pembayaran', value: 'QRIS Instan'),
+          PriceLine(
+            label: 'Metode Pembayaran',
+            value: state.paymentMethodLabel,
+          ),
           PriceLine(
             label: 'Uang Muka (DP 30%)',
             value: rupiah((state.serviceFee * 0.3).round()),

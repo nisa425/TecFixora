@@ -1,11 +1,11 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
 import '../data/mock_data.dart';
 import '../models/models.dart';
+import '../state/app_state.dart';
 import '../theme/app_colors.dart';
+import '../utils/contact.dart';
 import '../utils/format.dart';
 import '../widgets/app_card.dart';
 import '../widgets/bottom_cta.dart';
@@ -14,6 +14,7 @@ import '../widgets/map_sketch.dart';
 import '../widgets/technician_avatar.dart';
 import 'chat_screen.dart';
 import 'completion_screen.dart';
+import 'invoice_screen.dart';
 
 /// Layar 06 — Pelacakan Teknisi.
 class TrackingScreen extends StatefulWidget {
@@ -24,66 +25,62 @@ class TrackingScreen extends StatefulWidget {
 }
 
 class _TrackingScreenState extends State<TrackingScreen> {
-  static const _stages = <({String title, String sub, String time})>[
+  static List<({String title, String sub, String time})> _stages(
+    String unitLabel,
+  ) => [
     (
       title: 'Pesanan & DP Dikonfirmasi',
-      sub: 'DP terbayar via QRIS lunas & jadwal otomatis.',
-      time: '09.22 WIB',
+      sub: 'DP terbayar & jadwal teknisi otomatis dikunci.',
+      time: '',
     ),
     (
       title: 'Teknisi Menuju Lokasi',
-      sub: 'Sedang melaju melalui perempatan Pahlawan Timur.',
-      time: '09.25 WIB',
+      sub: 'Teknisi sedang dalam perjalanan ke alamat Anda.',
+      time: '',
     ),
     (
-      title: 'Tiba & Cek Diagnosa Unit AC',
-      sub: 'Pengecekan arus listrik, suhu awal & kebocoran air.',
-      time: 'Est. 09.38 WIB',
+      title: 'Tiba & Cek Diagnosa $unitLabel',
+      sub: 'Pengecekan awal sebelum pekerjaan dimulai.',
+      time: '',
     ),
     (
-      title: 'Pengerjaan Cuci Unit & Cek Freon',
-      sub: 'Proses cuci evaporator, filter indoor & sirip outdoor.',
+      title: 'Pengerjaan Servis',
+      sub: 'Teknisi mengerjakan servis sesuai keluhan Anda.',
       time: '',
     ),
     (
       title: 'Selesai & Pelunasan Sisa',
       sub: 'Pemberian kartu garansi 30 hari via aplikasi.',
-      time: 'Rp 52.500',
+      time: '',
     ),
   ];
 
-  Timer? _timer;
-  int _step = 1;
-  bool _started = false;
+  int _step = 0;
+  bool _initialized = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    final state = AppScope.of(context);
-    _step = state.trackingStep.clamp(1, 4);
-    _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
-      if (!mounted) return;
-      if (_step >= 4) {
-        timer.cancel();
-        return;
-      }
-      setState(() => _step++);
-      state.setTrackingStep(_step);
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
+    if (_initialized) return;
+    _initialized = true;
+    _step = AppScope.of(context).trackingStep.clamp(0, 4);
   }
 
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final technician = state.technician ?? MockData.technicians.first;
+    final detail = MockData.detailFor(state.category);
+    final stages = _stages(detail.unitLabel);
+
+    if (state.phase == OrderPhase.idle) {
+      return _NoActiveOrder(
+        onStart: () {
+          state.setTab(0);
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        },
+      );
+    }
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -102,10 +99,21 @@ class _TrackingScreenState extends State<TrackingScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _StatusHeadline(step: _step),
+                        _StatusHeadline(
+                          step: _step,
+                          technicianName: technician.name,
+                          unitLabel: detail.unitLabel,
+                          eta: state.scheduleMode == 'now'
+                              ? 'Estimasi Tiba: ±10–20 menit'
+                              : 'Jadwal: ${state.scheduleLabel}',
+                        ),
                         const SizedBox(height: 12),
                         _TechnicianCard(
                           technician: technician,
+                          onCall: () => launchPhoneCall(
+                            context,
+                            technician.phone ?? MockData.customerCarePhone,
+                          ),
                           onChat: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (_) =>
@@ -114,11 +122,37 @@ class _TrackingScreenState extends State<TrackingScreen> {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        _Timeline(step: _step, stages: _stages),
-                        const SizedBox(height: 12),
+                        _Timeline(step: _step, stages: stages),
+                        const SizedBox(height: 4),
+                        Center(
+                          child: TextButton.icon(
+                            onPressed: _step >= 4
+                                ? null
+                                : () {
+                                    final next = _step + 1;
+                                    setState(() => _step = next);
+                                    state.setTrackingStep(next);
+                                  },
+                            icon: const Icon(
+                              Icons.fast_forward_rounded,
+                              size: 16,
+                            ),
+                            label: Text(
+                              _step >= 4
+                                  ? 'Tahap terakhir'
+                                  : 'Majukan tahap (mode demo)',
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
                         _OrderCard(state: state),
                         const SizedBox(height: 10),
                         AppCard(
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const InvoiceScreen(),
+                            ),
+                          ),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 13,
@@ -139,6 +173,12 @@ class _TrackingScreenState extends State<TrackingScreen> {
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.navy,
                                 ),
+                              ),
+                              SizedBox(width: 2),
+                              Icon(
+                                Icons.chevron_right_rounded,
+                                size: 16,
+                                color: AppColors.navy,
                               ),
                             ],
                           ),
@@ -236,7 +276,7 @@ class _MapArea extends StatelessWidget {
                   ),
                   const SizedBox(width: 5),
                   const Text(
-                    'GPS Aktif • Update tiap 10s',
+                    'Peta simulasi • posisi ilustrasi',
                     style: TextStyle(
                       fontSize: 9,
                       fontWeight: FontWeight.w700,
@@ -252,9 +292,15 @@ class _MapArea extends StatelessWidget {
             top: 12,
             child: Column(
               children: [
-                _MapButton(icon: Icons.my_location_rounded),
+                _MapButton(
+                  icon: Icons.my_location_rounded,
+                  onTap: () => _showMapNote(context),
+                ),
                 const SizedBox(height: 8),
-                _MapButton(icon: Icons.layers_outlined),
+                _MapButton(
+                  icon: Icons.layers_outlined,
+                  onTap: () => _showMapNote(context),
+                ),
               ],
             ),
           ),
@@ -347,54 +393,72 @@ class _MapArea extends StatelessWidget {
 }
 
 class _MapButton extends StatelessWidget {
-  const _MapButton({required this.icon});
+  const _MapButton({required this.icon, required this.onTap});
 
   final IconData icon;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 34,
-      height: 34,
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        shape: BoxShape.circle,
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x140F2347),
-            blurRadius: 10,
-            offset: Offset(0, 2),
-          ),
-        ],
+    return Material(
+      color: AppColors.white,
+      shape: const CircleBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: SizedBox(
+          width: 34,
+          height: 34,
+          child: Icon(icon, size: 17, color: AppColors.navyDark),
+        ),
       ),
-      child: Icon(icon, size: 17, color: AppColors.navyDark),
     );
   }
 }
 
+void _showMapNote(BuildContext context) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Peta pada prototipe ini hanya ilustrasi. Ikuti posisi teknisi '
+          'lewat chat.',
+        ),
+      ),
+    );
+}
+
 class _StatusHeadline extends StatelessWidget {
-  const _StatusHeadline({required this.step});
+  const _StatusHeadline({
+    required this.step,
+    required this.technicianName,
+    required this.unitLabel,
+    required this.eta,
+  });
 
   final int step;
+  final String technicianName;
+  final String unitLabel;
+  final String eta;
 
   @override
   Widget build(BuildContext context) {
     final (pill, headline, body) = switch (step) {
       <= 1 => (
         'Menuju Lokasi',
-        'Pak Budi Bersiap Berangkat',
+        '$technicianName Bersiap Berangkat',
         'Teknisi menyiapkan peralatan servis dan menuju alamat Anda.',
       ),
       2 => (
         'Menuju Lokasi',
-        'Pak Budi Sudah Dekat',
-        'Teknisi membawa unit steam washer bertekanan tinggi dan manifold '
-            'gauge freon R32.',
+        '$technicianName Sudah Dekat',
+        'Teknisi membawa peralatan servis lengkap dan siap bekerja.',
       ),
       3 => (
         'Sedang Dikerjakan',
-        'Unit AC Sedang Dicuci',
-        'Pembersihan evaporator, filter indoor dan pengecekan tekanan freon.',
+        '$unitLabel Sedang Diservis',
+        'Teknisi menangani keluhan sesuai catatan pesanan Anda.',
       ),
       _ => (
         'Menunggu Konfirmasi',
@@ -430,9 +494,9 @@ class _StatusHeadline extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            const Text(
-              'Estimasi Tiba: 09.38 WIB',
-              style: TextStyle(
+            Text(
+              eta,
+              style: const TextStyle(
                 fontSize: 9.5,
                 fontWeight: FontWeight.w600,
                 color: AppColors.navy,
@@ -466,9 +530,14 @@ class _StatusHeadline extends StatelessWidget {
 }
 
 class _TechnicianCard extends StatelessWidget {
-  const _TechnicianCard({required this.technician, required this.onChat});
+  const _TechnicianCard({
+    required this.technician,
+    required this.onCall,
+    required this.onChat,
+  });
 
   final Technician technician;
+  final VoidCallback onCall;
   final VoidCallback onChat;
 
   @override
@@ -544,7 +613,7 @@ class _TechnicianCard extends StatelessWidget {
                   ],
                 ),
               ),
-              _CircleAction(icon: Icons.call_outlined, onTap: () {}),
+              _CircleAction(icon: Icons.call_outlined, onTap: onCall),
               const SizedBox(width: 6),
               _CircleAction(
                 icon: Icons.chat_bubble_rounded,
@@ -797,10 +866,11 @@ class _TimelineRow extends StatelessWidget {
 class _OrderCard extends StatelessWidget {
   const _OrderCard({required this.state});
 
-  final dynamic state;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
+    final detail = MockData.detailFor(state.category);
     return AppCard(
       color: const Color(0xFFF7F9FF),
       padding: const EdgeInsets.all(12),
@@ -819,9 +889,9 @@ class _OrderCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              const Text(
-                '#SRV-20251225-001',
-                style: TextStyle(
+              Text(
+                '#${state.orderCode}',
+                style: const TextStyle(
                   fontSize: 9.5,
                   fontWeight: FontWeight.w800,
                   color: AppColors.navy,
@@ -840,7 +910,7 @@ class _OrderCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
-                  state.category?.icon ?? Icons.ac_unit_rounded,
+                  state.category?.icon ?? Icons.handyman_outlined,
                   size: 17,
                   color: AppColors.navy,
                 ),
@@ -851,8 +921,8 @@ class _OrderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Paket Servis ${state.category?.label ?? 'AC'} Standard + '
-                      'Cek Freon',
+                      '${detail.serviceLabel} + ${state.unitCount} '
+                      '${detail.unitLabel}',
                       style: const TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w800,
@@ -860,8 +930,8 @@ class _OrderCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '${state.unitCount} Unit Indoor & Outdoor • '
-                      'Jl. Pahlawan No. 42, Magelang Tengah',
+                      '${state.unitCount} ${detail.unitLabel} • '
+                      '${state.address}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -964,6 +1034,82 @@ class _OrderCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Ditampilkan bila pengguna membuka pelacakan tanpa pesanan aktif.
+class _NoActiveOrder extends StatelessWidget {
+  const _NoActiveOrder({required this.onStart});
+
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: Column(
+          children: [
+            const FlowHeader(title: 'Pelacakan Teknisi'),
+            Expanded(
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 74,
+                        height: 74,
+                        decoration: const BoxDecoration(
+                          color: AppColors.blueSoft,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.explore_off_outlined,
+                          size: 34,
+                          color: AppColors.navy,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Belum ada pesanan aktif',
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.navyDark,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Pelacakan teknisi muncul otomatis setelah DP '
+                        'dibayar. Yuk pesan servis dulu.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          height: 1.5,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.gray,
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        width: 220,
+                        child: BottomCta(
+                          label: 'Pesan Servis',
+                          icon: Icons.home_rounded,
+                          onPressed: onStart,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

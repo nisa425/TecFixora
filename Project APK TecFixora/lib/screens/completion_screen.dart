@@ -11,6 +11,7 @@ import '../widgets/app_card.dart';
 import '../widgets/bottom_cta.dart';
 import '../widgets/flow_ui.dart';
 import '../widgets/technician_avatar.dart';
+import 'payment_screen.dart';
 
 /// Layar 07 — Pelunasan & Ulasan Servis.
 class CompletionScreen extends StatefulWidget {
@@ -47,6 +48,55 @@ class _CompletionScreenState extends State<CompletionScreen> {
   void dispose() {
     _review.dispose();
     super.dispose();
+  }
+
+  void _finish(AppState state) {
+    state.submitReview(
+      _stars,
+      _review.text.trim(),
+      tags: _tags.toList(),
+      anonymous: _anonymous,
+    );
+    state.setTab(1);
+    Navigator.of(context).popUntil((route) => route.isFirst);
+  }
+
+  void _showNeedRating() {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text('Pilih rating bintang dulu sebelum mengirim ulasan.'),
+        ),
+      );
+  }
+
+  Future<void> _onSubmit(AppState state) async {
+    if (_stars == 0) {
+      _showNeedRating();
+      return;
+    }
+
+    if (_method == 'Tunai ke Teknisi') {
+      _finish(state);
+      return;
+    }
+
+    final methodId = _method == 'Virtual Account' ? 'va' : 'qris';
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => PaymentSheet(
+        amount: state.remainingAmount,
+        label: 'Pelunasan ${state.category?.label ?? 'servis'} OmahServis',
+        method: methodId,
+        onPaid: () {
+          Navigator.of(sheetContext).pop();
+          _finish(state);
+        },
+      ),
+    );
   }
 
   @override
@@ -148,14 +198,7 @@ class _CompletionScreenState extends State<CompletionScreen> {
             BottomCta(
               label: 'Bayar & Kirim Ulasan',
               icon: Icons.arrow_forward_rounded,
-              onPressed: () {
-                state.submitReview(
-                  _stars == 0 ? 5 : _stars,
-                  _review.text.trim(),
-                );
-                state.setTab(1);
-                Navigator.of(context).popUntil((route) => route.isFirst);
-              },
+              onPressed: () => _onSubmit(state),
             ),
           ],
         ),
@@ -171,6 +214,8 @@ class _DoneCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final detail = MockData.detailFor(state.category);
+    final isAc = state.category?.id == 'ac';
     return AppCard(
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -206,20 +251,20 @@ class _DoneCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 5),
-          const Text(
-            'ID Order: #SRV-20251225-001',
-            style: TextStyle(
+          Text(
+            'ID Order: #${state.orderCode}',
+            style: const TextStyle(
               fontSize: 9,
               fontWeight: FontWeight.w500,
               color: AppColors.gray,
             ),
           ),
           const SizedBox(height: 7),
-          const Text(
-            'Teknisi telah menyelesaikan pencucian unit indoor/outdoor dan '
-            'pengecekan freon R32. AC sudah dingin normal dan siap digunakan '
-            'langsung.',
-            style: TextStyle(
+          Text(
+            'Teknisi telah menyelesaikan ${detail.serviceLabel.toLowerCase()} '
+            'untuk ${detail.unitLabel.toLowerCase()} Anda. Silakan periksa '
+            'hasilnya sebelum pelunasan.',
+            style: const TextStyle(
               fontSize: 10,
               height: 1.5,
               fontWeight: FontWeight.w500,
@@ -227,18 +272,24 @@ class _DoneCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          const _CheckRow(
-            label: 'Kebocoran Air & Talang',
-            value: 'Aman (Normal)',
-          ),
-          const _CheckRow(
-            label: 'Suhu Hembusan Udara',
-            value: '18°C (Sejuk Dingin)',
-          ),
-          const _CheckRow(
-            label: 'Tekanan Freon R32',
-            value: '140 PSI (Optimal)',
-          ),
+          if (isAc) ...[
+            const _CheckRow(
+              label: 'Kebocoran Air & Talang',
+              value: 'Aman (Normal)',
+            ),
+            const _CheckRow(
+              label: 'Suhu Hembusan Udara',
+              value: '18°C (Sejuk Dingin)',
+            ),
+            const _CheckRow(
+              label: 'Tekanan Freon R32',
+              value: '140 PSI (Optimal)',
+            ),
+          ] else ...[
+            _CheckRow(label: 'Uji Fungsi ${detail.unitLabel}', value: 'Normal'),
+            const _CheckRow(label: 'Kebersihan Area Kerja', value: 'Rapi'),
+            const _CheckRow(label: 'Kelengkapan Unit', value: 'Lengkap'),
+          ],
         ],
       ),
     );
@@ -351,7 +402,7 @@ class _TechnicianDoneRow extends StatelessWidget {
             ),
           ),
           const StatusPill(
-            label: 'Selesai 10.25 WIB',
+            label: 'Selesai',
             color: AppColors.navy,
             background: AppColors.blueSoft,
           ),
@@ -394,8 +445,10 @@ class _SettlementCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           PriceLine(
-            label: 'Paket Servis ${state.category?.label ?? 'AC'} Standard',
-            sub: '${state.unitCount} Unit • Pemeliharaan & cek freon',
+            label: MockData.detailFor(state.category).serviceLabel,
+            sub:
+                '${state.unitCount} ${MockData.detailFor(state.category).unitLabel} • '
+                'termasuk biaya layanan',
             value: rupiah(state.estimateTotal),
           ),
           PriceLine(
@@ -643,11 +696,11 @@ class _WarrantyCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 9),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                const Text(
                   'Garansi OmahServis 30 Hari Otomatis Aktif',
                   style: TextStyle(
                     fontSize: 10.5,
@@ -655,11 +708,11 @@ class _WarrantyCard extends StatelessWidget {
                     color: AppColors.navyDark,
                   ),
                 ),
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
                 Text(
-                  'Garansi berlaku s.d. 25 Desember 2025. Jika kendala '
+                  'Garansi berlaku s.d. ${_warrantyDeadline()}. Jika kendala '
                   'kembali, klaim ulang 1-klik dari aplikasi tanpa biaya.',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 9,
                     height: 1.45,
                     fontWeight: FontWeight.w500,
@@ -673,6 +726,12 @@ class _WarrantyCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Batas akhir garansi: 30 hari sejak pekerjaan selesai (hari ini).
+String _warrantyDeadline() {
+  final deadline = DateTime.now().add(const Duration(days: 30));
+  return longDate(deadline);
 }
 
 class _ReviewCard extends StatelessWidget {
