@@ -29,14 +29,17 @@ class InvoiceScreen extends StatelessWidget {
     final state = AppScope.of(context);
     final isHistory = order != null;
 
-    final serviceName = order?.service ??
+    final serviceName =
+        order?.service ??
         state.category?.label ??
         MockData.categories.first.label;
-    final technicianName = order?.technician ??
+    final technicianName =
+        order?.technician ??
         state.technician?.name ??
         MockData.technicians.first.name;
     final invoiceNo = order?.id ?? state.orderCode;
-    final dateText = order?.date ??
+    final dateText =
+        order?.date ??
         (state.scheduleDate == null
             ? longDate(DateTime.now())
             : longDate(state.scheduleDate!));
@@ -45,7 +48,8 @@ class InvoiceScreen extends StatelessWidget {
     final paid = isHistory ? order!.total : state.dpAmount;
     final remaining = isHistory ? 0 : state.remainingAmount;
 
-    final bool isPaid = isHistory ||
+    final bool isPaid =
+        isHistory ||
         state.phase == OrderPhase.inProgress ||
         state.phase == OrderPhase.done;
     final statusLabel = isPaid ? 'Lunas' : 'Menunggu DP';
@@ -137,7 +141,9 @@ class InvoiceScreen extends StatelessWidget {
                         ],
                         const Divider(height: 18, color: AppColors.border),
                         PriceLine(
-                          label: isHistory ? 'Total dibayar' : 'DP dibayar (30%)',
+                          label: isHistory
+                              ? 'Total dibayar'
+                              : 'DP dibayar (30%)',
                           value: rupiah(paid),
                           bold: true,
                           valueColor: AppColors.green,
@@ -172,9 +178,9 @@ class InvoiceScreen extends StatelessWidget {
                           child: Text(
                             isPaid
                                 ? 'Pembayaran tercatat aman di OmahServis. '
-                                    'Simpan kwitansi ini sebagai bukti transaksi.'
+                                      'Simpan kwitansi ini sebagai bukti transaksi.'
                                 : 'DP dibayar setelah teknisi menyetujui jadwal. '
-                                    'Dana diteruskan ke teknisi setelah servis selesai.',
+                                      'Dana diteruskan ke teknisi setelah servis selesai.',
                             style: const TextStyle(
                               fontSize: 10,
                               height: 1.45,
@@ -211,9 +217,9 @@ class InvoiceScreen extends StatelessWidget {
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: invoiceNo));
             if (!context.mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Nomor $invoiceNo disalin')),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text('Nomor $invoiceNo disalin')));
           },
         ),
       ),

@@ -56,6 +56,7 @@ class Technician {
     required this.reviewCount,
     required this.completedJobs,
     this.photoAsset,
+    this.phone,
   });
 
   final String name;
@@ -67,6 +68,9 @@ class Technician {
 
   /// Foto teknisi (null = pakai avatar ikon).
   final String? photoAsset;
+
+  /// Nomor telepon teknisi untuk tombol "Telepon".
+  final String? phone;
 
   String get distanceLabel => '${distanceKm.toStringAsFixed(1)} km';
 

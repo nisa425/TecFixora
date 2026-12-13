@@ -46,6 +46,13 @@ class AppState extends ChangeNotifier {
   int? rating;
   String? review;
 
+  /// Metode pembayaran DP terakhir yang dipakai ("qris", "va", "ewallet").
+  String paymentMethod = 'qris';
+
+  /// Tag apresiasi & status anonim pada ulasan terakhir.
+  List<String> reviewTags = const [];
+  bool reviewAnonymous = false;
+
   bool get hasBooking =>
       category != null &&
       technician != null &&
@@ -75,8 +82,19 @@ class AppState extends ChangeNotifier {
 
   int get remainingAmount => estimateTotal - dpAmount;
 
-  /// Nomor reservasi contoh.
-  String get orderCode => 'SRV-20251225-001';
+  /// Nomor reservasi contoh, mengikuti tanggal hari ini.
+  String get orderCode {
+    final now = DateTime.now();
+    final month = now.month.toString().padLeft(2, '0');
+    final day = now.day.toString().padLeft(2, '0');
+    return 'SRV-${now.year}$month$day-001';
+  }
+
+  String get paymentMethodLabel => switch (paymentMethod) {
+    'va' => 'Virtual Account',
+    'ewallet' => 'E-Wallet',
+    _ => 'QRIS Instan',
+  };
 
   static const List<String> _longDays = [
     'Senin',
@@ -171,7 +189,9 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void payDp() {
+  void payDp({String? method}) {
+    if (method != null) paymentMethod = method;
+    if (trackingStep < 1) trackingStep = 1;
     phase = OrderPhase.inProgress;
     notifyListeners();
   }
@@ -182,9 +202,16 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void submitReview(int stars, String text) {
+  void submitReview(
+    int stars,
+    String text, {
+    List<String> tags = const [],
+    bool anonymous = false,
+  }) {
     rating = stars;
     review = text;
+    reviewTags = List.unmodifiable(tags);
+    reviewAnonymous = anonymous;
     phase = OrderPhase.done;
     notifyListeners();
   }
@@ -204,6 +231,9 @@ class AppState extends ChangeNotifier {
     trackingStep = 0;
     rating = null;
     review = null;
+    paymentMethod = 'qris';
+    reviewTags = const [];
+    reviewAnonymous = false;
     tabIndex = 0;
     notifyListeners();
   }
