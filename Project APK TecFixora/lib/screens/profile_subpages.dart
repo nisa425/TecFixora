@@ -1,0 +1,407 @@
+import 'package:flutter/material.dart';
+
+import '../data/mock_data.dart';
+import '../theme/app_colors.dart';
+
+/// Halaman notifikasi dengan tampilan kosong.
+class NotificationScreen extends StatelessWidget {
+  const NotificationScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('Notifikasi'),
+        backgroundColor: AppColors.white,
+        foregroundColor: AppColors.navyDark,
+        elevation: 0,
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 85,
+                height: 85,
+                decoration: BoxDecoration(
+                  color: AppColors.blueSoft,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Icon(
+                  Icons.notifications_none_rounded,
+                  size: 42,
+                  color: AppColors.navy,
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Belum Ada Notifikasi',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.navyDark,
+                ),
+              ),
+              const SizedBox(height: 7),
+              const Text(
+                'Notifikasi pesanan dan informasi layanan '
+                'akan ditampilkan di halaman ini.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.5,
+                  color: AppColors.gray,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Halaman edit profil.
+class EditProfileScreen extends StatefulWidget {
+  const EditProfileScreen({super.key});
+
+  @override
+  State<EditProfileScreen> createState() => _EditProfileScreenState();
+}
+
+class _EditProfileScreenState extends State<EditProfileScreen> {
+  final _formKey = GlobalKey<FormState>();
+
+  late final TextEditingController _nameController;
+  late final TextEditingController _phoneController;
+  final TextEditingController _emailController = TextEditingController(
+    text: 'seftian.p@gmail.com',
+  );
+
+  @override
+  void initState() {
+    super.initState();
+
+    _nameController = TextEditingController(text: MockData.customerName);
+
+    _phoneController = TextEditingController(text: MockData.customerPhone);
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  void _saveProfile() {
+    if (!_formKey.currentState!.validate()) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Data berhasil divalidasi. Penyimpanan permanen belum tersedia.',
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('Ubah Profil'),
+        backgroundColor: AppColors.white,
+        foregroundColor: AppColors.navyDark,
+        elevation: 0,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              Container(
+                width: 82,
+                height: 82,
+                decoration: const BoxDecoration(
+                  color: AppColors.navy,
+                  shape: BoxShape.circle,
+                ),
+                child: const Center(
+                  child: Text(
+                    'SP',
+                    style: TextStyle(
+                      fontSize: 27,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 22),
+
+              _ProfileField(
+                controller: _nameController,
+                label: 'Nama Lengkap',
+                icon: Icons.person_outline,
+                validatorMessage: 'Nama tidak boleh kosong.',
+              ),
+
+              const SizedBox(height: 14),
+
+              _ProfileField(
+                controller: _phoneController,
+                label: 'Nomor Telepon',
+                icon: Icons.phone_outlined,
+                keyboardType: TextInputType.phone,
+                validatorMessage: 'Nomor telepon tidak boleh kosong.',
+              ),
+
+              const SizedBox(height: 14),
+
+              _ProfileField(
+                controller: _emailController,
+                label: 'Email',
+                icon: Icons.email_outlined,
+                keyboardType: TextInputType.emailAddress,
+                validatorMessage: 'Email tidak boleh kosong.',
+              ),
+
+              const SizedBox(height: 22),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: _saveProfile,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.navy,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Simpan Perubahan',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              const Text(
+                'Halaman ini masih berupa prototipe. '
+                'Perubahan belum disimpan secara permanen.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 10, color: AppColors.gray),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Komponen input pada halaman edit profil.
+class _ProfileField extends StatelessWidget {
+  const _ProfileField({
+    required this.controller,
+    required this.label,
+    required this.icon,
+    required this.validatorMessage,
+    this.keyboardType,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final IconData icon;
+  final String validatorMessage;
+  final TextInputType? keyboardType;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: keyboardType,
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
+          return validatorMessage;
+        }
+        return null;
+      },
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: Icon(icon, color: AppColors.navy, size: 20),
+        filled: true,
+        fillColor: AppColors.white,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.navy),
+        ),
+      ),
+    );
+  }
+}
+
+/// Halaman daftar perangkat pengguna.
+class DeviceListScreen extends StatelessWidget {
+  const DeviceListScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final devices = [
+      {
+        'name': 'AC Sharp 1 PK',
+        'type': 'Pendingin Ruangan',
+        'icon': Icons.ac_unit_rounded,
+      },
+      {
+        'name': 'Kulkas LG 2 Pintu',
+        'type': 'Peralatan Dapur',
+        'icon': Icons.kitchen_outlined,
+      },
+    ];
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('Daftar Perangkat Saya'),
+        backgroundColor: AppColors.white,
+        foregroundColor: AppColors.navyDark,
+        elevation: 0,
+      ),
+      body: ListView.separated(
+        padding: const EdgeInsets.all(16),
+        itemCount: devices.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        itemBuilder: (context, index) {
+          final device = devices[index];
+
+          return Card(
+            color: AppColors.white,
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: const BorderSide(color: AppColors.border),
+            ),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(12),
+              leading: Container(
+                width: 43,
+                height: 43,
+                decoration: BoxDecoration(
+                  color: AppColors.blueSoft,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(device['icon'] as IconData, color: AppColors.navy),
+              ),
+              title: Text(
+                device['name'] as String,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.navyDark,
+                ),
+              ),
+              subtitle: Text(
+                device['type'] as String,
+                style: const TextStyle(fontSize: 11, color: AppColors.gray),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Halaman informasi untuk bantuan, syarat ketentuan, dan tentang aplikasi.
+class ProfileInfoScreen extends StatelessWidget {
+  const ProfileInfoScreen({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.icon,
+  });
+
+  final String title;
+  final String description;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: Text(title),
+        backgroundColor: AppColors.white,
+        foregroundColor: AppColors.navyDark,
+        elevation: 0,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 65,
+                  height: 65,
+                  decoration: BoxDecoration(
+                    color: AppColors.blueSoft,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Icon(icon, size: 32, color: AppColors.navy),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.navyDark,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                description,
+                style: const TextStyle(
+                  fontSize: 12,
+                  height: 1.7,
+                  color: AppColors.gray,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
