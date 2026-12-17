@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../data/mock_data.dart';
+import '../state/profile_store.dart';
 import '../theme/app_colors.dart';
 
 /// Halaman notifikasi dengan tampilan kosong.
@@ -75,19 +75,38 @@ class EditProfileScreen extends StatefulWidget {
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
 
+  final ProfileStore _profileStore = ProfileStore.instance;
+
   late final TextEditingController _nameController;
   late final TextEditingController _phoneController;
-  final TextEditingController _emailController = TextEditingController(
-    text: 'seftian.p@gmail.com',
-  );
+  late final TextEditingController _emailController;
+
+  bool _isLoading = true;
+  bool _isSaving = false;
 
   @override
   void initState() {
     super.initState();
 
-    _nameController = TextEditingController(text: MockData.customerName);
+    _nameController = TextEditingController();
+    _phoneController = TextEditingController();
+    _emailController = TextEditingController();
 
-    _phoneController = TextEditingController(text: MockData.customerPhone);
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    await _profileStore.load();
+
+    if (!mounted) return;
+
+    _nameController.text = _profileStore.name;
+    _phoneController.text = _profileStore.phone;
+    _emailController.text = _profileStore.email;
+
+    setState(() {
+      _isLoading = false;
+    });
   }
 
   @override
@@ -98,19 +117,58 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.dispose();
   }
 
-  void _saveProfile() {
+  Future<void> _saveProfile() async {
     if (!_formKey.currentState!.validate()) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Data berhasil divalidasi. Penyimpanan permanen belum tersedia.',
-        ),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    setState(() {
+      _isSaving = true;
+    });
 
-    Navigator.of(context).pop();
+    try {
+      await _profileStore.save(
+        name: _nameController.text,
+        phone: _phoneController.text,
+        email: _emailController.text,
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Profil berhasil diperbarui.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+
+      Navigator.of(context).pop();
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Gagal menyimpan profil: $e'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSaving = false;
+        });
+      }
+    }
+  }
+
+  String _getInitials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+'));
+
+    if (parts.isEmpty || parts.first.isEmpty) return 'U';
+
+    if (parts.length == 1) {
+      return parts.first.substring(0, 1).toUpperCase();
+    }
+
+    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
 
   @override
@@ -123,92 +181,112 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         foregroundColor: AppColors.navyDark,
         elevation: 0,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              Container(
-                width: 82,
-                height: 82,
-                decoration: const BoxDecoration(
-                  color: AppColors.navy,
-                  shape: BoxShape.circle,
-                ),
-                child: const Center(
-                  child: Text(
-                    'SP',
-                    style: TextStyle(
-                      fontSize: 27,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
+      body: _isLoading
+          ? const Center(
+              child: CircularProgressIndicator(color: AppColors.navy),
+            )
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    Container(
+                      width: 82,
+                      height: 82,
+                      decoration: const BoxDecoration(
+                        color: AppColors.navy,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Text(
+                          _getInitials(_nameController.text),
+                          style: const TextStyle(
+                            fontSize: 27,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 22),
+                    const SizedBox(height: 22),
 
-              _ProfileField(
-                controller: _nameController,
-                label: 'Nama Lengkap',
-                icon: Icons.person_outline,
-                validatorMessage: 'Nama tidak boleh kosong.',
-              ),
-
-              const SizedBox(height: 14),
-
-              _ProfileField(
-                controller: _phoneController,
-                label: 'Nomor Telepon',
-                icon: Icons.phone_outlined,
-                keyboardType: TextInputType.phone,
-                validatorMessage: 'Nomor telepon tidak boleh kosong.',
-              ),
-
-              const SizedBox(height: 14),
-
-              _ProfileField(
-                controller: _emailController,
-                label: 'Email',
-                icon: Icons.email_outlined,
-                keyboardType: TextInputType.emailAddress,
-                validatorMessage: 'Email tidak boleh kosong.',
-              ),
-
-              const SizedBox(height: 22),
-
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _saveProfile,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.navy,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                    _ProfileField(
+                      controller: _nameController,
+                      label: 'Nama Lengkap',
+                      icon: Icons.person_outline,
+                      validatorMessage: 'Nama tidak boleh kosong.',
                     ),
-                  ),
-                  child: const Text(
-                    'Simpan Perubahan',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-                  ),
+
+                    const SizedBox(height: 14),
+
+                    _ProfileField(
+                      controller: _phoneController,
+                      label: 'Nomor Telepon',
+                      icon: Icons.phone_outlined,
+                      keyboardType: TextInputType.phone,
+                      validatorMessage: 'Nomor telepon tidak boleh kosong.',
+                    ),
+
+                    const SizedBox(height: 14),
+
+                    _ProfileField(
+                      controller: _emailController,
+                      label: 'Email',
+                      icon: Icons.email_outlined,
+                      keyboardType: TextInputType.emailAddress,
+                      validatorMessage: 'Masukkan email yang valid.',
+                      customValidator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Email tidak boleh kosong.';
+                        }
+
+                        if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                            .hasMatch(value.trim())) {
+                          return 'Format email tidak valid.';
+                        }
+
+                        return null;
+                      },
+                    ),
+
+                    const SizedBox(height: 22),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: _isSaving ? null : _saveProfile,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.navy,
+                          foregroundColor: Colors.white,
+                          disabledBackgroundColor: AppColors.grayLight,
+                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: _isSaving
+                            ? const SizedBox(
+                                width: 19,
+                                height: 19,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Text(
+                                'Simpan Perubahan',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-
-              const SizedBox(height: 10),
-
-              const Text(
-                'Halaman ini masih berupa prototipe. '
-                'Perubahan belum disimpan secara permanen.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 10, color: AppColors.gray),
-              ),
-            ],
-          ),
-        ),
-      ),
+            ),
     );
   }
 }
@@ -221,6 +299,7 @@ class _ProfileField extends StatelessWidget {
     required this.icon,
     required this.validatorMessage,
     this.keyboardType,
+    this.customValidator,
   });
 
   final TextEditingController controller;
@@ -228,18 +307,21 @@ class _ProfileField extends StatelessWidget {
   final IconData icon;
   final String validatorMessage;
   final TextInputType? keyboardType;
+  final String? Function(String?)? customValidator;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
-      validator: (value) {
-        if (value == null || value.trim().isEmpty) {
-          return validatorMessage;
-        }
-        return null;
-      },
+      validator:
+          customValidator ??
+          (value) {
+            if (value == null || value.trim().isEmpty) {
+              return validatorMessage;
+            }
+            return null;
+          },
       decoration: InputDecoration(
         labelText: label,
         prefixIcon: Icon(icon, color: AppColors.navy, size: 20),
@@ -292,7 +374,7 @@ class DeviceListScreen extends StatelessWidget {
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: devices.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        separatorBuilder: (_, _) => const SizedBox(height: 10),
         itemBuilder: (context, index) {
           final device = devices[index];
 

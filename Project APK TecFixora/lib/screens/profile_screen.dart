@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
 import '../data/mock_data.dart';
+import '../state/profile_store.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/address_picker.dart';
@@ -11,10 +14,21 @@ import 'profile_subpages.dart';
 import 'warranty_screen.dart';
 
 /// Tab Profil.
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
-  static const _email = 'seftian.p@gmail.com';
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  final ProfileStore _profileStore = ProfileStore.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_profileStore.load());
+  }
 
   void _openPage(BuildContext context, Widget page) {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
@@ -100,17 +114,24 @@ class ProfileScreen extends StatelessWidget {
       color: AppColors.background,
       child: Column(
         children: [
-          _TopBar(
-            onNotification: () =>
-                _openPage(context, const NotificationScreen()),
+          AnimatedBuilder(
+            animation: _profileStore,
+            builder: (context, child) {
+              return _TopBar(
+                initials: _getInitials(_profileStore.name),
+                onNotification: () {
+                  _openPage(context, const NotificationScreen());
+                },
+              );
+            },
           ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
               children: [
-                Row(
+                const Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
@@ -141,8 +162,19 @@ class ProfileScreen extends StatelessWidget {
 
                 const SizedBox(height: 12),
 
-                _AccountCard(
-                  onEdit: () => _openPage(context, const EditProfileScreen()),
+                AnimatedBuilder(
+                  animation: _profileStore,
+                  builder: (context, child) {
+                    return _AccountCard(
+                      name: _profileStore.name,
+                      phone: _profileStore.phone,
+                      email: _profileStore.email,
+                      initials: _getInitials(_profileStore.name),
+                      onEdit: () {
+                        _openPage(context, const EditProfileScreen());
+                      },
+                    );
+                  },
                 ),
 
                 const SizedBox(height: 10),
@@ -175,8 +207,9 @@ class ProfileScreen extends StatelessWidget {
                         icon: Icons.devices_other_rounded,
                         title: 'Daftar Perangkat Saya',
                         subtitle: 'AC Sharp 1 PK, Kulkas LG 2 Pintu',
-                        onTap: () =>
-                            _openPage(context, const DeviceListScreen()),
+                        onTap: () {
+                          _openPage(context, const DeviceListScreen());
+                        },
                       ),
 
                       const _TileDivider(),
@@ -185,20 +218,22 @@ class ProfileScreen extends StatelessWidget {
                         icon: Icons.support_agent_rounded,
                         title: 'Pusat Bantuan & CS',
                         subtitle: 'Informasi bantuan dan layanan pelanggan',
-                        onTap: () => _openPage(
-                          context,
-                          const ProfileInfoScreen(
-                            title: 'Pusat Bantuan',
-                            icon: Icons.support_agent_rounded,
-                            description:
-                                'Pusat Bantuan OmahServis menyediakan '
-                                'informasi mengenai pemesanan servis, '
-                                'pembayaran, pembatalan pesanan, dan '
-                                'garansi layanan.\n\n'
-                                'Untuk prototipe ini, informasi bantuan '
-                                'ditampilkan sebagai halaman contoh.',
-                          ),
-                        ),
+                        onTap: () {
+                          _openPage(
+                            context,
+                            const ProfileInfoScreen(
+                              title: 'Pusat Bantuan',
+                              icon: Icons.support_agent_rounded,
+                              description:
+                                  'Pusat Bantuan OmahServis menyediakan '
+                                  'informasi mengenai pemesanan servis, '
+                                  'pembayaran, pembatalan pesanan, dan '
+                                  'garansi layanan.\n\n'
+                                  'Untuk prototipe ini, informasi bantuan '
+                                  'ditampilkan sebagai halaman contoh.',
+                            ),
+                          );
+                        },
                       ),
 
                       const _TileDivider(),
@@ -207,21 +242,23 @@ class ProfileScreen extends StatelessWidget {
                         icon: Icons.policy_outlined,
                         title: 'Syarat Ketentuan & Privasi',
                         subtitle: 'Informasi aturan penggunaan aplikasi',
-                        onTap: () => _openPage(
-                          context,
-                          const ProfileInfoScreen(
-                            title: 'Syarat & Ketentuan',
-                            icon: Icons.policy_outlined,
-                            description:
-                                'Pengguna diharapkan memberikan informasi '
-                                'yang benar saat melakukan pemesanan servis.\n\n'
-                                'Pengguna perlu memeriksa kembali detail '
-                                'pesanan sebelum melakukan konfirmasi.\n\n'
-                                'Informasi pribadi pengguna digunakan '
-                                'untuk mendukung kebutuhan layanan '
-                                'OmahServis dalam prototipe aplikasi ini.',
-                          ),
-                        ),
+                        onTap: () {
+                          _openPage(
+                            context,
+                            const ProfileInfoScreen(
+                              title: 'Syarat & Ketentuan',
+                              icon: Icons.policy_outlined,
+                              description:
+                                  'Pengguna diharapkan memberikan informasi '
+                                  'yang benar saat melakukan pemesanan servis.\n\n'
+                                  'Pengguna perlu memeriksa kembali detail '
+                                  'pesanan sebelum melakukan konfirmasi.\n\n'
+                                  'Informasi pribadi pengguna digunakan '
+                                  'untuk mendukung kebutuhan layanan '
+                                  'OmahServis dalam prototipe aplikasi ini.',
+                            ),
+                          );
+                        },
                       ),
 
                       const _TileDivider(),
@@ -230,23 +267,25 @@ class ProfileScreen extends StatelessWidget {
                         icon: Icons.info_outline_rounded,
                         title: 'Tentang Aplikasi',
                         subtitle: 'OmahServis v1.0.0 (Prototipe UI)',
-                        onTap: () => _openPage(
-                          context,
-                          const ProfileInfoScreen(
-                            title: 'Tentang Aplikasi',
-                            icon: Icons.info_outline_rounded,
-                            description:
-                                'OmahServis merupakan aplikasi layanan '
-                                'pemesanan jasa servis perangkat rumah '
-                                'tangga.\n\n'
-                                'Aplikasi ini dirancang untuk membantu '
-                                'pengguna menemukan teknisi, melakukan '
-                                'pemesanan servis, memantau pesanan, '
-                                'dan melihat informasi garansi.\n\n'
-                                'Versi aplikasi: 1.0.0\n'
-                                'Status: Prototipe UI',
-                          ),
-                        ),
+                        onTap: () {
+                          _openPage(
+                            context,
+                            const ProfileInfoScreen(
+                              title: 'Tentang Aplikasi',
+                              icon: Icons.info_outline_rounded,
+                              description:
+                                  'OmahServis merupakan aplikasi layanan '
+                                  'pemesanan jasa servis perangkat rumah '
+                                  'tangga.\n\n'
+                                  'Aplikasi ini dirancang untuk membantu '
+                                  'pengguna menemukan teknisi, melakukan '
+                                  'pemesanan servis, memantau pesanan, '
+                                  'dan melihat informasi garansi.\n\n'
+                                  'Versi aplikasi: 1.0.0\n'
+                                  'Status: Prototipe UI',
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),
@@ -324,9 +363,25 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-class _TopBar extends StatelessWidget {
-  const _TopBar({required this.onNotification});
+/// Mengambil inisial dari nama pengguna.
+String _getInitials(String name) {
+  final words = name.trim().split(RegExp(r'\s+'));
 
+  if (name.trim().isEmpty) return 'U';
+
+  if (words.length == 1) {
+    return words.first.substring(0, 1).toUpperCase();
+  }
+
+  return '${words.first.substring(0, 1)}'
+          '${words.last.substring(0, 1)}'
+      .toUpperCase();
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.initials, required this.onNotification});
+
+  final String initials;
   final VoidCallback onNotification;
 
   @override
@@ -379,10 +434,10 @@ class _TopBar extends StatelessWidget {
               color: AppColors.navy,
               shape: BoxShape.circle,
             ),
-            child: const Center(
+            child: Center(
               child: Text(
-                'SP',
-                style: TextStyle(
+                initials,
+                style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
@@ -397,8 +452,18 @@ class _TopBar extends StatelessWidget {
 }
 
 class _AccountCard extends StatelessWidget {
-  const _AccountCard({required this.onEdit});
+  const _AccountCard({
+    required this.name,
+    required this.phone,
+    required this.email,
+    required this.initials,
+    required this.onEdit,
+  });
 
+  final String name;
+  final String phone;
+  final String email;
+  final String initials;
   final VoidCallback onEdit;
 
   @override
@@ -421,10 +486,10 @@ class _AccountCard extends StatelessWidget {
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Center(
+                child: Center(
                   child: Text(
-                    'SP',
-                    style: TextStyle(
+                    initials,
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
@@ -443,7 +508,7 @@ class _AccountCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            MockData.customerName,
+                            name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -469,18 +534,18 @@ class _AccountCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      MockData.customerPhone,
+                      phone,
                       style: const TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.gray,
                       ),
                     ),
-                    const Text(
-                      ProfileScreen._email,
+                    Text(
+                      email,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                         color: AppColors.gray,
