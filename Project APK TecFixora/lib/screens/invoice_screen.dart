@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_scope.dart';
@@ -195,7 +195,7 @@ class InvoiceScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                   const Center(
                     child: Text(
-                      'OmahServis • Bantuan 24/7: 0821-2345-6789',
+                      'OmahServis ΓÇó Bantuan 24/7: 0821-2345-6789',
                       style: TextStyle(
                         fontSize: 9.5,
                         fontWeight: FontWeight.w500,
