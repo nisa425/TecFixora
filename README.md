@@ -100,7 +100,7 @@ Pelanggan dapat mencari teknisi terdekat, memilih layanan dan lokasi, menyetujui
 
 ```text
 TecFixora/
-├── Project APK TecFixora/     # aplikasi Flutter sisi pelanggan (OmahServis)
+├── Project APK TecFixora/     # aplikasi Flutter sisi pelanggan (TecFixora)
 │   ├── lib/                   # kode aplikasi
 │   ├── test/                  # pengujian otomatis
 │   ├── tool/                  # skrip bantu

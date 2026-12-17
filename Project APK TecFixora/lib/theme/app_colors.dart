@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Palet warna OmahServis, diambil langsung dari design spec di Google Stitch
-/// (lihat PRD proyek "OmahServis Customer App UI").
+/// Palet warna TecFixora, diambil langsung dari design spec di Google Stitch
+/// (lihat PRD proyek "TecFixora Customer App UI").
 abstract final class AppColors {
   /// Navy utama - warna brand & tombol aksi utama.
   static const navy = Color(0xFF163A8A);

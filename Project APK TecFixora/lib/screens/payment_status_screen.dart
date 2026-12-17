@@ -298,7 +298,7 @@ class _EscrowNote extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'Escrow Proteksi OmahServis',
+                      'Escrow Proteksi TecFixora',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
@@ -315,7 +315,7 @@ class _EscrowNote extends StatelessWidget {
                 ),
                 SizedBox(height: 2),
                 Text(
-                  'Dana DP Anda aman tertahan di rekening escrow OmahServis '
+                  'Dana DP Anda aman tertahan di rekening escrow TecFixora '
                   'dan dilindungi jaminan Garansi Servis 30 Hari.',
                   style: TextStyle(
                     fontSize: 9.5,

@@ -10,13 +10,23 @@ import '../widgets/app_card.dart';
 import '../widgets/bottom_cta.dart';
 import '../widgets/flow_ui.dart';
 import '../widgets/map_sketch.dart';
+import '../widgets/technician_avatar.dart';
+import 'schedule_screen.dart';
 import 'technician_pick_screen.dart';
 
-/// Layar 01b — Pilih Layanan & Lokasi.
+/// Layar 01b - Pilih Layanan & Lokasi.
 class CategoryScreen extends StatefulWidget {
-  const CategoryScreen({super.key, this.initialCategory});
+  const CategoryScreen({
+    super.key,
+    this.initialCategory,
+    this.technicianPreselected = false,
+  });
 
   final ServiceCategory? initialCategory;
+
+  /// True bila pengguna masuk dari hasil pencarian teknisi: teknisi sudah
+  /// terpilih dan kategori awal mengikuti keahliannya.
+  final bool technicianPreselected;
 
   @override
   State<CategoryScreen> createState() => _CategoryScreenState();
@@ -27,14 +37,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
   final TextEditingController _search = TextEditingController();
   String _query = '';
   bool _initialized = false;
-
-  static const _issues = <String>[
-    'AC Tidak Dingin',
-    'Bocor Air / Menetes',
-    'Cuci Rutin / Berdebu',
-    'Bunyi Bising',
-    'Mati Total',
-  ];
 
   @override
   void didChangeDependencies() {
@@ -56,6 +58,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final selected = state.category ?? widget.initialCategory;
+    final selectedDetail = MockData.detailFor(selected);
+    final selectedTechnician = widget.technicianPreselected
+        ? state.technician
+        : null;
+    final standbyCount = selected == null
+        ? 0
+        : MockData.techniciansForCategory(selected.id).length;
     final categories = MockData.categories.where((c) {
       final q = _query.toLowerCase();
       return q.isEmpty ||
@@ -71,7 +80,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
           children: [
             const FlowHeader(
               title: 'Pilih Layanan & Lokasi',
-              subtitle: 'OmahServis Magelang',
+              subtitle: 'TecFixora Magelang',
             ),
             const StepBar(current: 1),
             Expanded(
@@ -79,6 +88,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
                 children: [
                   _AddressCard(address: state.address),
+                  if (selectedTechnician != null) ...[
+                    const SizedBox(height: 10),
+                    _SelectedTechnicianCard(
+                      technician: selectedTechnician,
+                      categoryLabel: selected?.label ?? 'Layanan',
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   Row(
                     children: [
@@ -111,11 +127,15 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   _CategoryGrid(
                     categories: categories,
                     selectedId: selected?.id,
-                    onSelect: state.selectCategory,
+                    onSelect: (category) => state.selectCategory(
+                      category,
+                      keepTechnician: widget.technicianPreselected,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   _ComplaintCard(
                     categoryLabel: selected?.label ?? 'Servis',
+                    issueOptions: selectedDetail.extras,
                     issues: state.issues,
                     onToggle: state.toggleIssue,
                     noteController: _note,
@@ -163,7 +183,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 ),
                 const Spacer(),
                 Text(
-                  '${MockData.technicians.length} Teknisi Standby',
+                  '$standbyCount Teknisi Standby',
                   style: const TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w700,
@@ -174,17 +194,25 @@ class _CategoryScreenState extends State<CategoryScreen> {
             ),
             const SizedBox(height: 8),
             BottomCta(
-              label: 'Lanjut Cari Teknisi Terdekat',
+              label: selectedTechnician != null
+                  ? 'Lanjut Atur Jadwal'
+                  : 'Lanjut Cari Teknisi Terdekat',
               icon: Icons.arrow_forward_rounded,
               onPressed: () {
                 if (state.category == null) {
                   state.selectCategory(
                     widget.initialCategory ?? MockData.categories.first,
+                    keepTechnician: widget.technicianPreselected,
                   );
                 }
+                final tech = widget.technicianPreselected
+                    ? state.technician
+                    : null;
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const TechnicianPickScreen(),
+                    builder: (_) => tech != null
+                        ? const ScheduleScreen()
+                        : const TechnicianPickScreen(),
                   ),
                 );
               },
@@ -504,6 +532,7 @@ class _CategoryTile extends StatelessWidget {
 class _ComplaintCard extends StatelessWidget {
   const _ComplaintCard({
     required this.categoryLabel,
+    required this.issueOptions,
     required this.issues,
     required this.onToggle,
     required this.noteController,
@@ -511,6 +540,7 @@ class _ComplaintCard extends StatelessWidget {
   });
 
   final String categoryLabel;
+  final List<String> issueOptions;
   final Set<String> issues;
   final ValueChanged<String> onToggle;
   final TextEditingController noteController;
@@ -559,7 +589,7 @@ class _ComplaintCard extends StatelessWidget {
             spacing: 6,
             runSpacing: 6,
             children: [
-              for (final issue in _CategoryScreenState._issues)
+              for (final issue in issueOptions)
                 _IssueChip(
                   label: issue,
                   selected: issues.contains(issue),
@@ -589,8 +619,8 @@ class _ComplaintCard extends StatelessWidget {
               decoration: const InputDecoration(
                 border: InputBorder.none,
                 hintText:
-                    'Tulis catatan kendala untuk teknisi (misal: unit indoor '
-                    'di lantai 2)...',
+                    'Tulis catatan kendala untuk teknisi (misal: bunyi kasar '
+                    'atau tidak mau menyala)...',
                 hintStyle: TextStyle(
                   fontSize: 11,
                   height: 1.4,
@@ -653,6 +683,125 @@ class _IssueChip extends StatelessWidget {
   }
 }
 
+class _SelectedTechnicianCard extends StatelessWidget {
+  const _SelectedTechnicianCard({
+    required this.technician,
+    required this.categoryLabel,
+  });
+
+  final Technician technician;
+  final String categoryLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      borderColor: AppColors.navy,
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.lock_rounded,
+                size: 13,
+                color: AppColors.navy,
+              ),
+              const SizedBox(width: 5),
+              const Expanded(
+                child: Text(
+                  'Teknisi Terpilih',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.navyDark,
+                  ),
+                ),
+              ),
+              StatusPill(
+                label: categoryLabel,
+                color: AppColors.navy,
+                background: AppColors.blueSoft,
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              TechnicianAvatar(
+                photoAsset: technician.photoAsset,
+                size: 44,
+                showOnline: true,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      technician.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.navyDark,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${technician.specialty} - ${technician.distanceLabel}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.gray,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.star_rounded,
+                          size: 13,
+                          color: AppColors.star,
+                        ),
+                        const SizedBox(width: 2),
+                        Text(
+                          '${technician.rating} '
+                          '(${technician.reviewLabel} ulasan)',
+                          style: const TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.navyDark,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Pilih layanan & lokasi kunjungan, lalu atur jadwal teknisi ini. '
+            'Bila layanan yang dipilih di luar keahliannya, kamu bisa memilih '
+            'teknisi lain.',
+            style: TextStyle(
+              fontSize: 9.5,
+              height: 1.45,
+              fontWeight: FontWeight.w500,
+              color: AppColors.gray,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _TrustNote extends StatelessWidget {
   const _TrustNote();
 
@@ -682,7 +831,7 @@ class _TrustNote extends StatelessWidget {
                 text: 'Semua teknisi mitra ',
                 children: [
                   TextSpan(
-                    text: 'OmahServis',
+                    text: 'TecFixora',
                     style: TextStyle(fontWeight: FontWeight.w800),
                   ),
                   TextSpan(

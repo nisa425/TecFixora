@@ -5,6 +5,7 @@ import '../data/mock_data.dart';
 import '../models/models.dart';
 import '../screens/category_screen.dart';
 import '../screens/technician_pick_screen.dart';
+import '../screens/technician_search_screen.dart';
 import '../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../utils/contact.dart';
@@ -35,12 +36,17 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  void _openTechnicianPicker(BuildContext context, [Technician? technician]) {
+  void _openSearch(BuildContext context, {String initialQuery = ''}) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TechnicianSearchScreen(initialQuery: initialQuery),
+      ),
+    );
+  }
+
+  void _openTechnicianPicker(BuildContext context, Technician technician) {
     final state = AppScope.of(context);
-    if (state.category == null) {
-      state.selectCategory(MockData.categories.first);
-    }
-    if (technician != null) state.selectTechnician(technician);
+    state.startBookingWithTechnician(technician);
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const TechnicianPickScreen()),
     );
@@ -157,7 +163,7 @@ class HomeScreen extends StatelessWidget {
                     : Icons.waving_hand_outlined,
                 title: active
                     ? 'Pesanan #${state.orderCode} berjalan'
-                    : 'Selamat datang di OmahServis',
+                    : 'Selamat datang di TecFixora',
                 body: active
                     ? 'Pantau posisi teknisi dan status servis lewat tab '
                           'Pelacakan.'
@@ -180,7 +186,7 @@ class HomeScreen extends StatelessWidget {
                 title: 'Garansi 30 Hari Aktif',
                 body:
                     'Setiap pekerjaan dilindungi garansi dan escrow '
-                    'OmahServis.',
+                    'TecFixora.',
                 time: '3 hari lalu',
               ),
             ],
@@ -236,7 +242,7 @@ class HomeScreen extends StatelessWidget {
               const _EscrowStep(
                 number: '1',
                 title: 'Bayar DP 30%',
-                body: 'DP dikunci di rekening bersama OmahServis.',
+                body: 'DP dikunci di rekening bersama TecFixora.',
               ),
               const _EscrowStep(
                 number: '2',
@@ -255,7 +261,7 @@ class HomeScreen extends StatelessWidget {
                   onPressed: () =>
                       launchPhoneCall(sheetContext, MockData.customerCarePhone),
                   icon: const Icon(Icons.headset_mic_outlined, size: 17),
-                  label: const Text('Tanya CS OmahServis'),
+                  label: const Text('Tanya CS TecFixora'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.navy,
                     side: const BorderSide(color: AppColors.border),
@@ -276,6 +282,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
+    final nearbyTechnicians = MockData.nearestTechnicians();
 
     return ColoredBox(
       color: AppColors.background,
@@ -287,7 +294,7 @@ class HomeScreen extends StatelessWidget {
             HomeHeader(
               address: state.address,
               onChangeAddress: () => showAddressPicker(context),
-              onSearchTap: () => _openCategory(context),
+              onSearchTap: () => _openSearch(context),
               onFilterTap: () => _showFilterSheet(context),
               onHelpTap: () => showHelpSheet(context),
               onNotificationTap: () => _showNotifications(context),
@@ -318,7 +325,7 @@ class HomeScreen extends StatelessWidget {
               subtitle: 'Siap berangkat langsung ke alamat Anda',
               actionLabel: 'Lihat Semua',
               padding: _hPad,
-              onAction: () => _openTechnicianPicker(context),
+              onAction: () => _openSearch(context),
             ),
             const SizedBox(height: 12),
             SizedBox(
@@ -326,11 +333,11 @@ class HomeScreen extends StatelessWidget {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: MockData.technicians.length,
+                itemCount: nearbyTechnicians.length,
                 clipBehavior: Clip.none,
                 separatorBuilder: (_, _) => const SizedBox(width: 12),
                 itemBuilder: (context, index) {
-                  final technician = MockData.technicians[index];
+                  final technician = nearbyTechnicians[index];
                   return TechnicianCard(
                     technician: technician,
                     highlighted: index == 0,

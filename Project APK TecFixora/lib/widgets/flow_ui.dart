@@ -532,7 +532,7 @@ class _HelpSheet extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             const Text(
-              'Tim OmahServis siap menemani pesanan Anda dari pemesanan '
+              'Tim TecFixora siap menemani pesanan Anda dari pemesanan '
               'sampai masa garansi.',
               style: TextStyle(
                 fontSize: 11.5,
@@ -550,7 +550,7 @@ class _HelpSheet extends StatelessWidget {
             const _HelpRow(
               icon: Icons.mail_outline_rounded,
               title: 'Email',
-              value: 'halo@omahservis.id',
+              value: 'halo@tecfixora.id',
             ),
             const _HelpRow(
               icon: Icons.schedule_rounded,

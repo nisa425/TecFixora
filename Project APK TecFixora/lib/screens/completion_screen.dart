@@ -89,7 +89,7 @@ class _CompletionScreenState extends State<CompletionScreen> {
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => PaymentSheet(
         amount: state.remainingAmount,
-        label: 'Pelunasan ${state.category?.label ?? 'servis'} OmahServis',
+        label: 'Pelunasan ${state.category?.label ?? 'servis'} TecFixora',
         method: methodId,
         onPaid: () {
           Navigator.of(sheetContext).pop();
@@ -481,7 +481,7 @@ class _SettlementCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Escrow Aman OmahServis',
+                      'Escrow Aman TecFixora',
                       style: TextStyle(
                         fontSize: 8.5,
                         fontWeight: FontWeight.w500,
@@ -701,7 +701,7 @@ class _WarrantyCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Garansi OmahServis 30 Hari Otomatis Aktif',
+                  'Garansi TecFixora 30 Hari Otomatis Aktif',
                   style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w800,
@@ -905,8 +905,7 @@ class _ReviewCard extends StatelessWidget {
               decoration: const InputDecoration(
                 border: InputBorder.none,
                 hintText:
-                    'Pak Budi kerjanya cepat, rapi, dan tanpa drama. Unit AC '
-                    'sudah dingin lagi. Terima kasih!',
+                    'Teknisinya ramah dan cepat, hasilnya rapi. Terima kasih!',
                 hintStyle: TextStyle(
                   fontSize: 10,
                   height: 1.5,

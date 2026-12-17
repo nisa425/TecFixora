@@ -34,8 +34,8 @@ class _ChatScreenState extends State<ChatScreen> {
         text:
             'Halo ${MockData.customerName.split(' ').first}! Selamat pagi. '
             'Saya ${tech.name.replaceFirst('Pak ', '')} dari ${tech.specialty}. '
-            'Ada kendala perangkat elektronik atau AC yang bisa saya bantu hari '
-            'ini? Silakan ceritakan keluhannya ya.',
+            'Ada kendala perangkat elektronik atau alat rumah tangga yang bisa '
+            'saya bantu hari ini? Silakan ceritakan keluhannya ya.',
         time: '09.15',
       ),
     ]);
@@ -70,7 +70,13 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final technician = widget.technician ?? MockData.technicians.first;
-    final category = state.category ?? MockData.categories.first;
+    // Utamakan kategori yang sedang dipilih bila memang dikuasai teknisi ini.
+    final selectedCategory = state.category;
+    final category =
+        selectedCategory != null &&
+            technician.categoryIds.contains(selectedCategory.id)
+        ? selectedCategory
+        : MockData.primaryCategoryFor(technician);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -99,6 +105,12 @@ class _ChatScreenState extends State<ChatScreen> {
                     category: category,
                     technician: technician,
                     onAccept: () {
+                      if (state.category?.id != category.id) {
+                        state.selectCategory(category);
+                      }
+                      if (state.technician?.id != technician.id) {
+                        state.selectTechnician(technician);
+                      }
                       state.acceptOffer();
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -111,7 +123,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         me: true,
                         text:
                             'Terima kasih penawarannya. Apakah bisa nego harga '
-                            'jasa cuci AC-nya, Pak?',
+                            'jasanya, Pak?',
                         time: '09.21',
                       ));
                     }),
@@ -128,7 +140,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         ),
                         SizedBox(width: 4),
                         Text(
-                          'Transaksi dilindungi escrow OmahServis',
+                          'Transaksi dilindungi escrow TecFixora',
                           style: TextStyle(
                             fontSize: 9,
                             fontWeight: FontWeight.w500,
@@ -386,6 +398,7 @@ class _OfferCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
+    final detail = MockData.detailFor(category);
 
     return Container(
       decoration: BoxDecoration(
@@ -459,8 +472,7 @@ class _OfferCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Paket Servis ${category.label} Standard + '
-                            'Pengecekan',
+                            '${detail.serviceLabel} + Pengecekan',
                             style: const TextStyle(
                               fontSize: 12,
                               height: 1.35,
@@ -496,8 +508,8 @@ class _OfferCard extends StatelessWidget {
                         value: rupiah(state.transportFee),
                       ),
                       PriceRow(
-                        label: 'Jasa ${category.label} & Filter',
-                        sub: 'Pembersihan unit indoor & outdoor',
+                        label: 'Jasa ${detail.unitLabel} & Pengecekan',
+                        sub: detail.unitHint,
                         value: rupiah(state.serviceFee),
                       ),
                       PriceRow(
@@ -608,7 +620,7 @@ class _OfferCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           'Garansi 30 Hari & Dana DP tersimpan aman di Escrow '
-                          'OmahServis hingga Anda puas.',
+                          'TecFixora hingga Anda puas.',
                           style: TextStyle(
                             fontSize: 8.8,
                             height: 1.4,

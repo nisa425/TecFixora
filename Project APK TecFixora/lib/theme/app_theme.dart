@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Tema global OmahServis.
+/// Tema global TecFixora.
 ///
 /// Font utama: Plus Jakarta Sans (sesuai PRD), sudut kartu 16px, tombol 14px
 /// dengan tinggi 52px. Font di-bundle di `assets/fonts` supaya tetap tampil

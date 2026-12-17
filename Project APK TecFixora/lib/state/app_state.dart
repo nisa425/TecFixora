@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/auth_service.dart';
+import '../data/mock_data.dart';
 import '../models/models.dart';
 
 /// Tahap pesanan pada prototipe.
@@ -19,10 +21,15 @@ enum OrderPhase {
 
 /// State global prototipe.
 ///
-/// Semua langkah pemesanan disimpan di satu tempat supaya layar-layar bisa
-/// saling terhubung tanpa backend.
+/// Semua langkah pemesanan dan sesi pengguna disimpan di satu tempat supaya
+/// layar-layar bisa saling terhubung tanpa backend.
 class AppState extends ChangeNotifier {
   int tabIndex = 0;
+
+  /// Akun yang sedang login (null = belum login).
+  AppUser? currentUser;
+
+  bool get isLoggedIn => currentUser != null;
 
   String address = 'Jl. Pahlawan No. 42, Magelang Tengah';
 
@@ -52,6 +59,91 @@ class AppState extends ChangeNotifier {
   /// Tag apresiasi & status anonim pada ulasan terakhir.
   List<String> reviewTags = const [];
   bool reviewAnonymous = false;
+
+  // ---------------------------------------------------------------------
+  // Autentikasi lokal
+  // ---------------------------------------------------------------------
+
+  /// Memulihkan sesi login yang tersimpan di perangkat.
+  Future<void> restoreSession() async {
+    currentUser = await AuthService.restoreSession();
+    notifyListeners();
+  }
+
+  /// Mendaftarkan akun baru lalu langsung masuk. Mengembalikan pesan error
+  /// atau `null` bila berhasil.
+  Future<String?> register({
+    required String name,
+    required String username,
+    required String email,
+    required String phone,
+    required String password,
+    required String confirmPassword,
+  }) async {
+    final result = await AuthService.register(
+      name: name,
+      username: username,
+      email: email,
+      phone: phone,
+      password: password,
+      confirmPassword: confirmPassword,
+    );
+    if (!result.isSuccess) return result.error;
+    currentUser = result.user;
+    notifyListeners();
+    return null;
+  }
+
+  /// Masuk dengan email atau username + password.
+  Future<String?> login({
+    required String identifier,
+    required String password,
+  }) async {
+    final result = await AuthService.login(
+      identifier: identifier,
+      password: password,
+    );
+    if (!result.isSuccess) return result.error;
+    currentUser = result.user;
+    notifyListeners();
+    return null;
+  }
+
+  /// Mengakhiri sesi login (akun tetap tersimpan di perangkat).
+  Future<void> logout() async {
+    await AuthService.logout();
+    currentUser = null;
+    _resetBookingData();
+    notifyListeners();
+  }
+
+  /// Memperbarui data profil akun yang sedang login.
+  Future<String?> updateProfile({
+    required String name,
+    required String username,
+    required String email,
+    required String phone,
+  }) async {
+    final user = currentUser;
+    if (user == null) {
+      return 'Sesi login sudah berakhir. Silakan masuk ulang.';
+    }
+    final result = await AuthService.updateProfile(
+      currentUser: user,
+      name: name,
+      username: username,
+      email: email,
+      phone: phone,
+    );
+    if (!result.isSuccess) return result.error;
+    currentUser = result.user;
+    notifyListeners();
+    return null;
+  }
+
+  // ---------------------------------------------------------------------
+  // Pesanan
+  // ---------------------------------------------------------------------
 
   bool get hasBooking =>
       category != null &&
@@ -87,7 +179,7 @@ class AppState extends ChangeNotifier {
     final now = DateTime.now();
     final month = now.month.toString().padLeft(2, '0');
     final day = now.day.toString().padLeft(2, '0');
-    return 'SRV-${now.year}$month$day-001';
+    return 'TFX-${now.year}$month$day-001';
   }
 
   String get paymentMethodLabel => switch (paymentMethod) {
@@ -122,16 +214,19 @@ class AppState extends ChangeNotifier {
   ];
 
   String get scheduleLabel {
-    if (scheduleMode == 'now') return 'Hari ini • secepatnya (±10–20 menit)';
+    if (scheduleMode == 'now') return 'Hari ini - secepatnya (±10-20 menit)';
     final date = scheduleDate;
     final slot = scheduleSlot;
     if (date == null || slot == null) return 'Belum dipilih';
     return '${_longDays[date.weekday - 1]}, ${date.day} '
-        '${_months[date.month - 1]} • $slot';
+        '${_months[date.month - 1]} - $slot';
   }
 
-  String get complaintLabel =>
-      note.trim().isEmpty ? 'AC kurang dingin & berbunyi' : note.trim();
+  String get complaintLabel {
+    if (note.trim().isNotEmpty) return note.trim();
+    final detail = MockData.detailFor(category);
+    return detail.extras.isNotEmpty ? detail.extras.first : 'Belum diisi';
+  }
 
   void setTab(int index) {
     if (tabIndex == index) return;
@@ -144,15 +239,47 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void selectCategory(ServiceCategory value) {
-    if (category?.id == value.id) return;
-    category = value;
-    technician = null; // teknisi direset karena kategorinya berubah
-    notifyListeners();
+  /// Memilih kategori layanan.
+  ///
+  /// [keepTechnician] dipakai saat teknisi sudah dipilih dari pencarian:
+  /// teknisi tetap dipertahankan selama kategori barunya masih dikuasai.
+  void selectCategory(ServiceCategory value, {bool keepTechnician = false}) {
+    final categoryChanged = category?.id != value.id;
+    final canKeepTechnician =
+        keepTechnician &&
+        technician != null &&
+        technician!.categoryIds.contains(value.id);
+
+    var changed = false;
+    if (categoryChanged) {
+      category = value;
+      issues.clear();
+      changed = true;
+    }
+    if (technician != null && !canKeepTechnician) {
+      technician = null;
+      changed = true;
+    }
+    if (changed) notifyListeners();
   }
 
   void selectTechnician(Technician value) {
     technician = value;
+    notifyListeners();
+  }
+
+  /// Menyiapkan pemesanan dengan teknisi yang dipilih dari hasil pencarian.
+  ///
+  /// Kategori otomatis mengikuti keahlian utama teknisi, tetapi teknisi tetap
+  /// terpilih saat pelanggan mengganti layanan ke kategori lain yang dikuasai.
+  void startBookingWithTechnician(Technician value) {
+    final selectedCategory = MockData.primaryCategoryFor(value);
+    final categoryChanged = category?.id != selectedCategory.id;
+    technician = value;
+    if (categoryChanged) {
+      category = selectedCategory;
+      issues.clear();
+    }
     notifyListeners();
   }
 
@@ -216,8 +343,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Dipakai tombol "Mulai ulang demo" di tab Profil.
-  void resetDemo() {
+  void _resetBookingData() {
     address = 'Jl. Pahlawan No. 42, Magelang Tengah';
     category = null;
     technician = null;
@@ -235,6 +361,12 @@ class AppState extends ChangeNotifier {
     reviewTags = const [];
     reviewAnonymous = false;
     tabIndex = 0;
+  }
+
+  /// Dipakai tombol "Mulai ulang demo" di tab Profil.
+  /// Tidak menghapus akun atau mengakhiri sesi login.
+  void resetDemo() {
+    _resetBookingData();
     notifyListeners();
   }
 }

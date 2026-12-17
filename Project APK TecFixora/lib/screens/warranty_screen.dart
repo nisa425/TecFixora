@@ -109,7 +109,7 @@ class _WarrantyScreenState extends State<WarrantyScreen> {
           children: [
             const FlowHeader(
               title: 'Klaim Garansi 30 Hari',
-              subtitle: 'Garansi resmi OmahServis',
+              subtitle: 'Garansi resmi TecFixora',
             ),
             Expanded(
               child: ListView(
@@ -311,7 +311,7 @@ class _WarrantyScreenState extends State<WarrantyScreen> {
                               SizedBox(width: 6),
                               Expanded(
                                 child: Text(
-                                  'Jika Pak Budi berhalangan, OmahServis '
+                                  'Jika Pak Budi berhalangan, TecFixora '
                                   'otomatis menugaskan mitra terverifikasi '
                                   'lain dengan kualifikasi setara tanpa '
                                   'biaya ekstra.',
@@ -330,7 +330,7 @@ class _WarrantyScreenState extends State<WarrantyScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  const _SectionTitle(title: 'Jaminan Garansi OmahServis'),
+                  const _SectionTitle(title: 'Jaminan Garansi TecFixora'),
                   const SizedBox(height: 6),
                   const AppCard(
                     padding: EdgeInsets.all(11),
@@ -494,7 +494,7 @@ class _ClaimCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Klaim Resmi OmahServis',
+                      'Klaim Resmi TecFixora',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,

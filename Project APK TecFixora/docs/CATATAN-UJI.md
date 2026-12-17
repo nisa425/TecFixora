@@ -1,4 +1,4 @@
-# Catatan Uji — OmahServis MVP
+# Catatan Uji — TecFixora MVP
 
 Dokumen ini melengkapi bagian **6. Catatan uji** pada `README.md`.
 Isi hasil uji apa adanya: keberhasilan, kebingungan pengguna, dan kutipan kalimat mereka.

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>OmahServis</string>
+	<string>TecFixora</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>omahservis_customer</string>
+	<string>TecFixora</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -27,11 +27,11 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>OmahServis memakai kamera untuk memotret kerusakan saat mengajukan klaim garansi.</string>
+	<string>TecFixora memakai kamera untuk memotret kerusakan saat mengajukan klaim garansi.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>OmahServis memakai mikrofon saat Anda merekam video keluhan untuk klaim garansi.</string>
+	<string>TecFixora memakai mikrofon saat Anda merekam video keluhan untuk klaim garansi.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>OmahServis memilih foto atau video kerusakan yang tersimpan di galeri untuk klaim garansi.</string>
+	<string>TecFixora memilih foto atau video kerusakan yang tersimpan di galeri untuk klaim garansi.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

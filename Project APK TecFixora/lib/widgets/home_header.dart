@@ -52,7 +52,7 @@ class HomeHeader extends StatelessWidget {
                       children: [
                         const Flexible(
                           child: Text(
-                            'OmahServis',
+                            'TecFixora',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

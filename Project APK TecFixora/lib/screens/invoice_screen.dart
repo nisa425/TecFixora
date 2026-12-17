@@ -177,7 +177,7 @@ class InvoiceScreen extends StatelessWidget {
                         Expanded(
                           child: Text(
                             isPaid
-                                ? 'Pembayaran tercatat aman di OmahServis. '
+                                ? 'Pembayaran tercatat aman di TecFixora. '
                                       'Simpan kwitansi ini sebagai bukti transaksi.'
                                 : 'DP dibayar setelah teknisi menyetujui jadwal. '
                                       'Dana diteruskan ke teknisi setelah servis selesai.',
@@ -195,7 +195,7 @@ class InvoiceScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                   const Center(
                     child: Text(
-                      'OmahServis • Bantuan 24/7: 0821-2345-6789',
+                      'TecFixora • Bantuan 24/7: 0821-2345-6789',
                       style: TextStyle(
                         fontSize: 9.5,
                         fontWeight: FontWeight.w500,
@@ -210,7 +210,7 @@ class InvoiceScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomActionBar(
-        note: 'Kwitansi ini dibuat otomatis oleh aplikasi OmahServis.',
+        note: 'Kwitansi ini dibuat otomatis oleh aplikasi TecFixora.',
         child: BottomCta(
           label: 'Salin Nomor Invoice',
           icon: Icons.copy_rounded,

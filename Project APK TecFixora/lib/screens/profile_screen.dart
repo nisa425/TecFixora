@@ -7,13 +7,35 @@ import '../theme/app_theme.dart';
 import '../widgets/address_picker.dart';
 import '../widgets/app_card.dart';
 import '../widgets/flow_ui.dart';
+import 'edit_profile_screen.dart';
+import 'privacy_screen.dart';
 import 'warranty_screen.dart';
 
 /// Tab Profil (layar 08).
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  static const _email = 'seftian.p@gmail.com';
+  Future<void> _openEditProfile(BuildContext context) async {
+    final state = AppScope.of(context);
+    final user = state.currentUser;
+    if (user == null) return;
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => EditProfileScreen(user: user),
+      ),
+    );
+    if (saved != true || !context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text('Profil berhasil diperbarui.'),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: AppColors.green,
+          duration: Duration(seconds: 2),
+        ),
+      );
+  }
 
   void _soon(BuildContext context, String feature) {
     ScaffoldMessenger.of(context)
@@ -31,12 +53,18 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
+    final user = state.currentUser;
+    final name = user?.name ?? MockData.customerName;
+    final username = user?.username ?? 'pelanggan';
+    final email = user?.email ?? '-';
+    final phone = user?.phone ?? MockData.customerPhone;
+    final initials = user?.initials ?? 'TF';
 
     return ColoredBox(
       color: AppColors.background,
       child: Column(
         children: [
-          _TopBar(),
+          _TopBar(initials: initials),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -76,7 +104,14 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 12),
-                _AccountCard(onEdit: () => _soon(context, 'Ubah profil')),
+                _AccountCard(
+                  name: name,
+                  username: username,
+                  email: email,
+                  phone: phone,
+                  initials: initials,
+                  onEdit: () => _openEditProfile(context),
+                ),
                 const SizedBox(height: 10),
                 _Stats(
                   onOrders: () => state.setTab(1),
@@ -165,13 +200,17 @@ class ProfileScreen extends StatelessWidget {
                         icon: Icons.policy_outlined,
                         title: 'Syarat Ketentuan & Privasi',
                         subtitle: 'Kebijakan garansi servis & keamanan data',
-                        onTap: () => _soon(context, 'Syarat & ketentuan'),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const PrivacyScreen(),
+                          ),
+                        ),
                       ),
                       const _TileDivider(),
                       _MenuTile(
                         icon: Icons.info_outline_rounded,
                         title: 'Tentang Aplikasi',
-                        subtitle: 'OmahServis v1.0.0 (Prototipe UI)',
+                        subtitle: 'TecFixora v1.0.0 (Prototipe UI)',
                         onTap: () => _soon(context, 'Tentang aplikasi'),
                       ),
                     ],
@@ -206,7 +245,7 @@ class ProfileScreen extends StatelessWidget {
                               ),
                               SizedBox(height: 1),
                               Text(
-                                'Kembali ke awal & mulai ulang demo',
+                                'Kembali ke halaman masuk, akun tetap tersimpan',
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w500,
@@ -260,8 +299,9 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
         content: const Text(
-          'Semua data pesanan di prototipe akan dikosongkan dan Anda '
-          'kembali ke Beranda.',
+          'Anda akan keluar dari sesi ini dan kembali ke halaman masuk. '
+          'Akun dan data profil tetap tersimpan di perangkat ini, jadi Anda '
+          'bisa masuk lagi kapan saja.',
           style: TextStyle(
             fontSize: 12,
             height: 1.5,
@@ -296,11 +336,15 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
     if (confirmed != true) return;
-    state.resetDemo();
+    await state.logout();
   }
 }
 
 class _TopBar extends StatelessWidget {
+  const _TopBar({required this.initials});
+
+  final String initials;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -327,7 +371,7 @@ class _TopBar extends StatelessWidget {
           ),
           const SizedBox(width: 9),
           const Text(
-            'OmahServis',
+            'TecFixora',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
@@ -351,10 +395,10 @@ class _TopBar extends StatelessWidget {
               color: AppColors.navy,
               shape: BoxShape.circle,
             ),
-            child: const Center(
+            child: Center(
               child: Text(
-                'SP',
-                style: TextStyle(
+                initials,
+                style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
@@ -393,8 +437,20 @@ class _RoundButton extends StatelessWidget {
 }
 
 class _AccountCard extends StatelessWidget {
-  const _AccountCard({required this.onEdit});
+  const _AccountCard({
+    required this.name,
+    required this.username,
+    required this.email,
+    required this.phone,
+    required this.initials,
+    required this.onEdit,
+  });
 
+  final String name;
+  final String username;
+  final String email;
+  final String phone;
+  final String initials;
   final VoidCallback onEdit;
 
   @override
@@ -417,10 +473,10 @@ class _AccountCard extends StatelessWidget {
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Center(
+                child: Center(
                   child: Text(
-                    'SP',
-                    style: TextStyle(
+                    initials,
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
@@ -439,7 +495,7 @@ class _AccountCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            MockData.customerName,
+                            name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -465,7 +521,7 @@ class _AccountCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      MockData.customerPhone,
+                      phone,
                       style: const TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
@@ -473,7 +529,17 @@ class _AccountCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      ProfileScreen._email,
+                      '@$username',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.navy,
+                      ),
+                    ),
+                    Text(
+                      email,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -668,7 +734,7 @@ class _WalletCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Dompet OmahServis',
+                      'Dompet TecFixora',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
@@ -734,7 +800,7 @@ class _WalletCard extends StatelessWidget {
           const SizedBox(height: 6),
           const Text(
             'Semua dana transaksi aman di rekening penampung resmi '
-            'OmahServis sampai servis selesai.',
+            'TecFixora sampai servis selesai.',
             style: TextStyle(
               fontSize: 8.5,
               height: 1.45,

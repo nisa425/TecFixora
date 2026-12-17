@@ -109,7 +109,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       bottomNavigationBar: BottomActionBar(
         note:
             'Dengan membayar DP, jadwal teknisi langsung dikonfirmasi & '
-            'dilindungi Garansi OmahServis 30 hari.',
+            'dilindungi Garansi TecFixora 30 hari.',
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -190,7 +190,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => PaymentSheet(
         amount: state.dpAmount,
-        label: 'Servis ${state.category?.label ?? 'AC'} OmahServis',
+        label: 'Servis ${state.category?.label ?? 'AC'} TecFixora',
         method: _method,
         onPaid: () {
           state.payDp(method: _method);
@@ -713,7 +713,7 @@ class _EscrowCard extends StatelessWidget {
                       ),
                       TextSpan(
                         text:
-                            ' resmi OmahServis dan TIDAK LANGSUNG ditransfer '
+                            ' resmi TecFixora dan TIDAK LANGSUNG ditransfer '
                             'ke teknisi. Uang hanya diteruskan setelah '
                             'pekerjaan tuntas.',
                       ),
@@ -1210,7 +1210,7 @@ class _PaymentSheetState extends State<PaymentSheet> {
                               ),
                             ),
                             const Text(
-                              'DP 30% • OmahServis',
+                              'DP 30% • TecFixora',
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w500,
@@ -1349,7 +1349,7 @@ class _VaBody extends StatelessWidget {
                 _CopyableNumber(value: '8808 1234 5678 9012'),
                 const SizedBox(height: 4),
                 Text(
-                  'a.n. OmahServis Customer',
+                  'a.n. TecFixora Customer',
                   style: TextStyle(
                     fontSize: 9.5,
                     fontWeight: FontWeight.w500,
@@ -1370,7 +1370,7 @@ class _VaBody extends StatelessWidget {
             ),
           ),
           const Text(
-            'DP 30% • OmahServis',
+            'DP 30% • TecFixora',
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w500,
@@ -1427,7 +1427,7 @@ class _EwalletBody extends StatelessWidget {
                 _CopyableNumber(value: '0812 3456 7890'),
                 const SizedBox(height: 4),
                 Text(
-                  'a.n. OmahServis',
+                  'a.n. TecFixora',
                   style: TextStyle(
                     fontSize: 9.5,
                     fontWeight: FontWeight.w500,
@@ -1448,7 +1448,7 @@ class _EwalletBody extends StatelessWidget {
             ),
           ),
           const Text(
-            'DP 30% • OmahServis',
+            'DP 30% • TecFixora',
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w500,

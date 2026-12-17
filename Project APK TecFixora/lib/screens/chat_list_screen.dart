@@ -25,12 +25,12 @@ class ChatListScreen extends StatelessWidget {
           time: '09:41',
         ),
       (
-        tech: MockData.technicians[1],
+        tech: MockData.technicians.firstWhere((tech) => tech.id == 'slamet'),
         subtitle: 'Servis mesin cuci sudah selesai, terima kasih!',
         time: 'Kemarin',
       ),
       (
-        tech: MockData.technicians[2],
+        tech: MockData.technicians.firstWhere((tech) => tech.id == 'joko'),
         subtitle: 'Garansi 30 hari tetap berlaku untuk servis kulkas.',
         time: 'Sen',
       ),

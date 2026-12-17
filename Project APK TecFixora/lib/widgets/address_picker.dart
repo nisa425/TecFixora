@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../screens/privacy_screen.dart';
 import '../theme/app_colors.dart';
 
 /// Bottom sheet pemilihan alamat servis (prototipe: daftar alamat tersimpan).
+///
+/// Sebelum alamat disimpan, pengguna diminta menyetujui kebijakan
+/// privasi lewat [ensureConsent].
 Future<void> showAddressPicker(BuildContext context) {
   final state = AppScope.of(context);
   const options = <String>[
@@ -90,7 +94,9 @@ Future<void> showAddressPicker(BuildContext context) {
                           size: 20,
                           color: AppColors.border,
                         ),
-                  onTap: () {
+                  onTap: () async {
+                    final bool boleh = await ensureConsent(sheetContext);
+                    if (!boleh || !sheetContext.mounted) return;
                     state.setAddress(option);
                     Navigator.of(sheetContext).pop();
                   },

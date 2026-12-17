@@ -1,6 +1,6 @@
-# OmahServis — Aplikasi Pesan Jasa Servis Elektronik
+# TecFixora — Aplikasi Pesan Jasa Servis Elektronik
 
-**OmahServis** adalah aplikasi pelanggan untuk memesan teknisi servis AC, mesin cuci, kulkas,
+**TecFixora** adalah aplikasi pelanggan untuk memesan teknisi servis AC, mesin cuci, kulkas,
 dan alat elektronik rumah tangga: pilih layanan, pilih teknisi terdekat, atur jadwal, terima
 penawaran resmi, bayar DP 30 % lewat QRIS, lalu lacak teknisi sampai servis selesai.
 
@@ -25,7 +25,7 @@ penawaran resmi, bayar DP 30 % lewat QRIS, lalu lacak teknisi sampai servis sele
 
 ## 1. Nama produk dan kegunaan
 
-**OmahServis** — aplikasi yang menghubungkan pemilik rumah dengan teknisi servis elektronik
+**TecFixora** — aplikasi yang menghubungkan pemilik rumah dengan teknisi servis elektronik
 terverifikasi di sekitarnya, dengan harga transparan, DP 30 %, dan dana ditahan (escrow) sampai
 pelanggan menyatakan servis selesai.
 
@@ -132,7 +132,7 @@ Aturan: jangan membantu, cukup perhatikan dan catat.
 | --- | --- |
 | Backend & database | MVP berbentuk prototipe klik; data masih `MockData` + satu `AppState` di memori, cukup untuk menguji alur dan kesediaan membayar DP |
 | Pembayaran QRIS sungguhan | Butuh akun payment gateway dan badan usaha; pada MVP QRIS digambar sendiri dan tombol bayar berlabel *(simulasi)* |
-| Login, OTP, dan verifikasi akun | Tidak menguji asumsi utama; menambah waktu tanpa menambah wawasan |
+| Login/daftar lokal di perangkat | Sudah tersedia tanpa database (akun, sesi, dan profil tersimpan lokal); OTP, verifikasi email, dan login lintas perangkat menunggu backend |
 | Peta asli (Google Maps) & GPS | Butuh API key (tidak boleh masuk repo) dan kuota; diganti peta sketsa vektor dengan rute dan pin |
 | Notifikasi push | Baru berguna setelah ada backend |
 | Aplikasi sisi teknisi & dashboard admin | Di luar cakupan Sprint Backlog pertemuan ini |
@@ -180,7 +180,7 @@ lib/
   main.dart                    # AppScope + MaterialApp
   app_scope.dart               # InheritedNotifier<AppState>
   state/app_state.dart         # state pesanan (kategori, teknisi, jadwal, fase, rating)
-  data/mock_data.dart          # 8 kategori, 4 teknisi, riwayat pesanan
+  data/mock_data.dart          # 8 kategori, 18 teknisi relevan, pencarian, riwayat pesanan
   models/models.dart
   screens/
     main_shell.dart            # bottom nav 4 tab
@@ -219,7 +219,7 @@ tool/
 
 - DP **30 %** dari biaya jasa ditambah biaya layanan, dibayar di awal; sisa dilunasi setelah
   servis selesai.
-- Dana ditahan **escrow** OmahServis sampai pelanggan menekan konfirmasi puas.
+- Dana ditahan **escrow** TecFixora sampai pelanggan menekan konfirmasi puas.
 - **Garansi servis 30 hari**, diklaim lewat tab Pesanan → Riwayat → Klaim Garansi.
 - Estimasi = harga dasar × jumlah unit + biaya kunjungan Rp 10.000 + biaya layanan Rp 1.500.
 

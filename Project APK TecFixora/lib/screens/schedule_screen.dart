@@ -65,7 +65,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           children: [
             const FlowHeader(
               title: 'Detail Pemesanan Servis',
-              subtitle: 'OmahServis Magelang',
+              subtitle: 'TecFixora Magelang',
             ),
             const StepBar(current: 3),
             Expanded(
@@ -329,8 +329,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                               ),
                               border: InputBorder.none,
                               hintText:
-                                  'Tulis keluhan tambahan (misal: unit indoor '
-                                  'di lantai 2)...',
+                                  'Tulis keluhan tambahan (misal: bunyi kasar '
+                                  'atau tidak mau menyala)...',
                               hintStyle: TextStyle(
                                 fontSize: 11,
                                 height: 1.4,
@@ -1095,7 +1095,7 @@ class _EstimateCard extends StatelessWidget {
                 Expanded(
                   child: Text.rich(
                     TextSpan(
-                      text: 'Garansi Escrow OmahServis\n',
+                      text: 'Garansi Escrow TecFixora\n',
                       children: [
                         TextSpan(
                           text:

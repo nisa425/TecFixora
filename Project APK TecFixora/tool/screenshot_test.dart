@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:omahservis_customer/main.dart';
+import 'package:omahservis_customer/models/models.dart';
+import 'package:omahservis_customer/state/app_state.dart';
 
 /// Menghasilkan tangkapan layar dokumentasi pada 390x844.
 /// Jalankan dengan: flutter test --update-goldens test/screenshot_test.dart
@@ -11,7 +13,19 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const RepaintBoundary(child: OmahServisApp()));
+    final state = AppState()
+      ..currentUser = const AppUser(
+        id: 'tangkapan-layar',
+        name: 'Seftian Pratama',
+        username: 'seftian',
+        email: 'seftian@contoh.id',
+        phone: '081234567890',
+        passwordHash: 'hash',
+        salt: 'salt',
+        createdAt: '2026-12-17T00:00:00.000',
+      );
+    addTearDown(state.dispose);
+    await tester.pumpWidget(RepaintBoundary(child: TecFixoraApp(state: state)));
     await tester.runAsync(() async {
       await precacheImage(
         const AssetImage('assets/images/teknisi_budi.jpg'),

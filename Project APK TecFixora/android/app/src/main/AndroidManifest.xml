@@ -2,7 +2,7 @@
     <!-- Dipakai untuk memuat aset web/API saat aplikasi berjalan di perangkat. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="OmahServis"
+        android:label="TecFixora"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

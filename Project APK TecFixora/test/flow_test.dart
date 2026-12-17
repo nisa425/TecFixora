@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omahservis_customer/app_scope.dart';
 import 'package:omahservis_customer/data/mock_data.dart';
 import 'package:omahservis_customer/main.dart';
+import 'package:omahservis_customer/models/models.dart';
 import 'package:omahservis_customer/screens/payment_screen.dart';
 import 'package:omahservis_customer/screens/schedule_screen.dart';
 import 'package:omahservis_customer/state/app_state.dart';
@@ -17,14 +18,37 @@ Widget _wrap(AppState state, Widget child) {
   );
 }
 
+/// State dengan sesi login aktif untuk menguji alur setelah masuk.
+AppState _signedInState() {
+  return AppState()
+    ..currentUser = const AppUser(
+      id: 'uji-alur',
+      name: 'Seftian Pratama',
+      username: 'seftian',
+      email: 'seftian@contoh.id',
+      phone: '081234567890',
+      passwordHash: 'hash',
+      salt: 'salt',
+      createdAt: '2026-12-17T00:00:00.000',
+    );
+}
+
+/// Memasang aplikasi dengan pengguna yang sudah login.
+Future<AppState> _pumpSignedInApp(WidgetTester tester) async {
+  final state = _signedInState();
+  addTearDown(state.dispose);
+  await tester.pumpWidget(TecFixoraApp(state: state));
+  await tester.pump();
+  return state;
+}
+
 void main() {
   testWidgets('Beranda menampilkan header, banner, dan teknisi terdekat', (
     tester,
   ) async {
-    await tester.pumpWidget(const OmahServisApp());
-    await tester.pump();
+    await _pumpSignedInApp(tester);
 
-    expect(find.text('OmahServis'), findsOneWidget);
+    expect(find.text('TecFixora'), findsOneWidget);
     expect(find.text('Butuh Teknisi Hari Ini?'), findsOneWidget);
     expect(find.text('Pilihan Kategori Servis'), findsOneWidget);
     expect(find.text('Pak Budi Santoso'), findsOneWidget);
@@ -36,7 +60,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const OmahServisApp());
+    await _pumpSignedInApp(tester);
     await tester.pumpAndSettle();
 
     // 01 Beranda -> 01b Pilih layanan & lokasi.

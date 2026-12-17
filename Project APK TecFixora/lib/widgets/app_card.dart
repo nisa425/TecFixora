@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Kartu putih standar OmahServis (radius 16, border tipis, shadow halus).
+/// Kartu putih standar TecFixora (radius 16, border tipis, shadow halus).
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,

@@ -85,7 +85,7 @@ class LocalStore {
     await prefs.remove(_key(key));
   }
 
-  /// Menghapus semua data OmahServis (dipakai tombol "Mulai ulang demo").
+  /// Menghapus semua data TecFixora (dipakai tombol "Mulai ulang demo").
   Future<void> clearAll() async {
     final prefs = await _prefs;
     final keys = prefs.getKeys().where((key) => key.startsWith(prefix));

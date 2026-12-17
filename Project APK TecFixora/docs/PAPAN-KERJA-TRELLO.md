@@ -1,4 +1,4 @@
-# Papan Kerja — OmahServis Sprint Backlog
+# Papan Kerja — TecFixora Sprint Backlog
 
 Panduan bagian 3 meminta **papan kerja berisi kartu Sprint Backlog** dengan nama anggota di tiap
 kartu. Berkas ini adalah isi papan yang bisa langsung disalin ke Trello (gratis) atau Jira/Notion.
