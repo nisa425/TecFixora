@@ -2,49 +2,66 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'brand_logo.dart';
 
-/// Latar layar Login/Daftar: gradien navy di atas + kartu putih di tengah.
+/// Latar layar Login/Daftar: pita navy yang mengikuti tinggi header, lalu
+/// kartu putih di bawahnya.
+///
+/// Pita navy sengaja tidak memakai tinggi tetap supaya tagline header tidak
+/// pernah terpotong, termasuk saat ukuran teks perangkat diperbesar.
 class AuthScaffold extends StatelessWidget {
-  const AuthScaffold({super.key, required this.child});
+  const AuthScaffold({super.key, required this.header, required this.child});
 
+  final Widget header;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Stack(
-        children: [
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 230,
-            child: Container(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF1C48A8), AppColors.navy, Color(0xFF0F2C6B)],
+                  colors: [
+                    Color(0xFF1C48A8),
+                    AppColors.navy,
+                    Color(0xFF0F2C6B),
+                  ],
                 ),
                 borderRadius: BorderRadius.vertical(
                   bottom: Radius.circular(34),
                 ),
               ),
+              child: SafeArea(
+                bottom: false,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 440),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 30),
+                      child: header,
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
-          SafeArea(
-            child: Center(
+            Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 440),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
                   child: child,
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -60,60 +77,51 @@ class AuthBrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.16),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
-          ),
-          child: const Icon(
-            Icons.home_repair_service_rounded,
-            size: 32,
-            color: Colors.white,
-          ),
-        ),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text(
-              'TecFixora',
-              style: TextStyle(
-                fontSize: 27,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
-                letterSpacing: -0.6,
-              ),
-            ),
-            const SizedBox(width: 7),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFE2A8),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Text(
-                'OFFICIAL',
+        const TecFixoraLogo(size: 60, plate: true),
+        const SizedBox(height: 14),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'TecFixora',
                 style: TextStyle(
-                  fontSize: 8.5,
+                  fontSize: 27,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF8A4B00),
-                  letterSpacing: 0.4,
+                  color: Colors.white,
+                  letterSpacing: -0.6,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(width: 7),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFE2A8),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: const Text(
+                  'OFFICIAL',
+                  style: TextStyle(
+                    fontSize: 8.5,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF8A4B00),
+                    letterSpacing: 0.4,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 5),
         Text(
           tagline,
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 12.5,
+            height: 1.4,
             fontWeight: FontWeight.w500,
-            color: Colors.white.withValues(alpha: 0.82),
+            color: Colors.white.withValues(alpha: 0.85),
           ),
         ),
       ],

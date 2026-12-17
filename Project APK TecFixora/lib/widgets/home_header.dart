@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import 'brand_logo.dart';
 
 /// Header Beranda: brand + lokasi + kolom pencarian.
 class HomeHeader extends StatelessWidget {
@@ -41,7 +42,7 @@ class HomeHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              const _BrandMark(),
+              const TecFixoraLogo(size: 44),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -200,56 +201,6 @@ class HomeHeader extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _BrandMark extends StatelessWidget {
-  const _BrandMark();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF1C48A8), AppColors.navy],
-        ),
-        borderRadius: BorderRadius.circular(13),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.28),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          const Icon(Icons.home_rounded, size: 24, color: AppColors.white),
-          Positioned(
-            right: 5,
-            bottom: 5,
-            child: Container(
-              width: 11,
-              height: 11,
-              decoration: const BoxDecoration(
-                color: AppColors.white,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.check_rounded,
-                size: 8,
-                color: AppColors.navy,
-              ),
-            ),
           ),
         ],
       ),

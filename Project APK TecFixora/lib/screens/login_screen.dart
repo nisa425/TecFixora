@@ -52,21 +52,17 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _openRegister() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const RegisterScreen()),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const RegisterScreen()));
   }
 
   @override
   Widget build(BuildContext context) {
     return AuthScaffold(
+      header: const AuthBrandHeader(tagline: 'Solusi Servis Terpercaya'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AuthBrandHeader(
-            tagline: 'Solusi Servis Terpercaya - AC, Elektronik & Peralatan Rumah',
-          ),
-          const SizedBox(height: 22),
           AuthCard(
             child: Form(
               key: _formKey,
@@ -147,8 +143,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: _submit,
                   ),
                   const SizedBox(height: 14),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text(
                         'Belum punya akun?',

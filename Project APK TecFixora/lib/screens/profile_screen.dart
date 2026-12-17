@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/address_picker.dart';
 import '../widgets/app_card.dart';
+import '../widgets/brand_logo.dart';
 import '../widgets/flow_ui.dart';
 import 'edit_profile_screen.dart';
 import 'privacy_screen.dart';
@@ -20,9 +21,7 @@ class ProfileScreen extends StatelessWidget {
     final user = state.currentUser;
     if (user == null) return;
     final saved = await Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(
-        builder: (_) => EditProfileScreen(user: user),
-      ),
+      MaterialPageRoute<bool>(builder: (_) => EditProfileScreen(user: user)),
     );
     if (saved != true || !context.mounted) return;
     ScaffoldMessenger.of(context)
@@ -352,23 +351,7 @@ class _TopBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
       child: Row(
         children: [
-          Container(
-            width: 30,
-            height: 30,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF1C48A8), AppColors.navy],
-              ),
-              borderRadius: BorderRadius.circular(9),
-            ),
-            child: const Icon(
-              Icons.home_repair_service_rounded,
-              size: 17,
-              color: Colors.white,
-            ),
-          ),
+          const TecFixoraLogo(size: 30),
           const SizedBox(width: 9),
           const Text(
             'TecFixora',

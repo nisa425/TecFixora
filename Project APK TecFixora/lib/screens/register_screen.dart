@@ -70,13 +70,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return AuthScaffold(
+      header: const AuthBrandHeader(
+        tagline: 'Buat akun untuk memesan teknisi tepercaya',
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AuthBrandHeader(
-            tagline: 'Buat akun untuk memesan teknisi tepercaya',
-          ),
-          const SizedBox(height: 22),
           AuthCard(
             child: Form(
               key: _formKey,
@@ -135,7 +134,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
                     autofillHints: const [AutofillHints.email],
-                    validator: (value) => AuthService.validateEmail(value ?? ''),
+                    validator: (value) =>
+                        AuthService.validateEmail(value ?? ''),
                   ),
                   const SizedBox(height: 12),
                   AuthTextField(
@@ -146,7 +146,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     keyboardType: TextInputType.phone,
                     textInputAction: TextInputAction.next,
                     autofillHints: const [AutofillHints.telephoneNumber],
-                    validator: (value) => AuthService.validatePhone(value ?? ''),
+                    validator: (value) =>
+                        AuthService.validatePhone(value ?? ''),
                   ),
                   const SizedBox(height: 12),
                   AuthTextField(
@@ -215,8 +216,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     onPressed: _submit,
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text(
                         'Sudah punya akun?',
