@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_scope.dart';
 import '../data/mock_data.dart';
 import '../models/models.dart';
+import '../state/app_state.dart';
+import '../state/chat_store.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/format.dart';
@@ -22,23 +25,46 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _input = TextEditingController();
   final ScrollController _scroll = ScrollController();
-  final List<({bool me, String text, String time})> _messages = [];
+
+  final ChatStore _chatStore = ChatStore.instance;
+
+  bool _loading = true;
+
+  Technician get _technician => widget.technician ?? MockData.technicians.first;
+
+  /// Setiap teknisi memiliki ruang percakapan sendiri.
+  String get _conversationId =>
+      (_technician.phone ?? '').replaceAll(RegExp(r'[^0-9]'), '');
 
   @override
   void initState() {
     super.initState();
-    final tech = widget.technician ?? MockData.technicians.first;
-    _messages.addAll([
-      (
-        me: false,
-        text:
-            'Halo ${MockData.customerName.split(' ').first}! Selamat pagi. '
-            'Saya ${tech.name.replaceFirst('Pak ', '')} dari ${tech.specialty}. '
-            'Ada kendala perangkat elektronik atau AC yang bisa saya bantu hari '
-            'ini? Silakan ceritakan keluhannya ya.',
-        time: '09.15',
-      ),
-    ]);
+    _loadMessages();
+  }
+
+  /// Mengambil pesan dari penyimpanan lokal.
+  Future<void> _loadMessages() async {
+    await _chatStore.loadConversation(
+      _conversationId,
+      initialMessages: [
+        ChatMessage(
+          me: false,
+          text:
+              'Halo ${MockData.customerName.split(' ').first}! '
+              'Selamat pagi. Saya ${_technician.name.replaceFirst('Pak ', '')} '
+              'dari ${_technician.specialty}. '
+              'Ada kendala perangkat elektronik atau AC yang bisa saya bantu '
+              'hari ini? Silakan ceritakan keluhannya ya.',
+          time: '09.15',
+        ),
+      ],
+    );
+
+    if (!mounted) return;
+
+    setState(() {
+      _loading = false;
+    });
   }
 
   @override
@@ -48,13 +74,44 @@ class _ChatScreenState extends State<ChatScreen> {
     super.dispose();
   }
 
-  void _send() {
+  /// Mengirim pesan dan menyimpannya.
+  Future<void> _send() async {
     final text = _input.text.trim();
-    if (text.isEmpty) return;
-    setState(() {
-      _messages.add((me: true, text: text, time: '09.17'));
-      _input.clear();
-    });
+
+    if (text.isEmpty || _loading) return;
+
+    _input.clear();
+
+    await _chatStore.addMessage(
+      _conversationId,
+      ChatMessage(me: true, text: text, time: TimeOfDay.now().format(context)),
+    );
+
+    if (!mounted) return;
+
+    _scrollToBottom();
+  }
+
+  /// Mengirim pesan negosiasi.
+  Future<void> _negotiate() async {
+    await _chatStore.addMessage(
+      _conversationId,
+      ChatMessage(
+        me: true,
+        text:
+            'Terima kasih penawarannya. Apakah bisa nego harga '
+            'jasa servisnya, Pak?',
+        time: TimeOfDay.now().format(context),
+      ),
+    );
+
+    if (!mounted) return;
+
+    _scrollToBottom();
+  }
+
+  /// Menggeser percakapan ke pesan paling bawah.
+  void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scroll.hasClients) {
         _scroll.animateTo(
@@ -66,10 +123,120 @@ class _ChatScreenState extends State<ChatScreen> {
     });
   }
 
+  /// Membuka aplikasi telepon untuk menghubungi teknisi.
+  Future<void> _callTechnician() async {
+    final phone = (_technician.phone ?? '').replaceAll(RegExp(r'[\s()-]'), '');
+
+    final uri = Uri(scheme: 'tel', path: phone);
+
+    try {
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!launched && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Tidak dapat membuka aplikasi telepon.'),
+          ),
+        );
+      }
+    } catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Fitur telepon tidak tersedia pada perangkat ini.'),
+        ),
+      );
+    }
+  }
+
+  /// Menampilkan pilihan menu percakapan.
+  void _showChatMenu() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    Icons.person_outline_rounded,
+                    color: AppColors.navy,
+                  ),
+                  title: const Text('Informasi Teknisi'),
+                  subtitle: Text(_technician.name),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+
+                    showDialog<void>(
+                      context: context,
+                      builder: (dialogContext) {
+                        return AlertDialog(
+                          title: const Text('Informasi Teknisi'),
+                          content: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(_technician.name),
+                              const SizedBox(height: 6),
+                              Text(_technician.specialty),
+                              const SizedBox(height: 6),
+                              Text('Telepon: ${_technician.phone}'),
+                            ],
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(dialogContext);
+                              },
+                              child: const Text('Tutup'),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(
+                    Icons.report_outlined,
+                    color: AppColors.orange,
+                  ),
+                  title: const Text('Laporkan Percakapan'),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Fitur laporan akan diteruskan ke pusat bantuan.',
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final technician = widget.technician ?? MockData.technicians.first;
+    final technician = _technician;
     final category = state.category ?? MockData.categories.first;
 
     return Scaffold(
@@ -78,68 +245,83 @@ class _ChatScreenState extends State<ChatScreen> {
         bottom: false,
         child: Column(
           children: [
-            _ChatHeader(technician: technician),
+            _ChatHeader(
+              technician: technician,
+              onCall: _callTechnician,
+              onMore: _showChatMenu,
+            ),
             Expanded(
-              child: ListView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
-                children: [
-                  const Center(child: _DateDivider()),
-                  const SizedBox(height: 8),
-                  for (final message in _messages) ...[
-                    _Bubble(
-                      mine: message.me,
-                      text: message.text,
-                      time: message.time,
-                      technician: technician,
+              child: _loading
+                  ? const Center(child: CircularProgressIndicator())
+                  : AnimatedBuilder(
+                      animation: _chatStore,
+                      builder: (context, child) {
+                        final messages = _chatStore.messagesFor(
+                          _conversationId,
+                        );
+
+                        return ListView(
+                          controller: _scroll,
+                          padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
+                          children: [
+                            const Center(child: _DateDivider()),
+                            const SizedBox(height: 8),
+
+                            for (final message in messages) ...[
+                              _Bubble(
+                                mine: message.me,
+                                text: message.text,
+                                time: message.time,
+                                technician: technician,
+                              ),
+                              const SizedBox(height: 8),
+                            ],
+
+                            // Penawaran hanya muncul sebelum transaksi dimulai.
+                            if (state.phase == OrderPhase.idle) ...[
+                              _OfferCard(
+                                category: category,
+                                technician: technician,
+                                onAccept: () {
+                                  state.acceptOffer();
+
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => const PaymentScreen(),
+                                    ),
+                                  );
+                                },
+                                onNegotiate: _negotiate,
+                              ),
+                            ],
+
+                            const SizedBox(height: 10),
+
+                            const Center(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.lock_rounded,
+                                    size: 10,
+                                    color: AppColors.grayLight,
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'Transaksi dilindungi escrow OmahServis',
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.grayLight,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
-                    const SizedBox(height: 8),
-                  ],
-                  _OfferCard(
-                    category: category,
-                    technician: technician,
-                    onAccept: () {
-                      state.acceptOffer();
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const PaymentScreen(),
-                        ),
-                      );
-                    },
-                    onNegotiate: () => setState(() {
-                      _messages.add((
-                        me: true,
-                        text:
-                            'Terima kasih penawarannya. Apakah bisa nego harga '
-                            'jasa cuci AC-nya, Pak?',
-                        time: '09.21',
-                      ));
-                    }),
-                  ),
-                  const SizedBox(height: 10),
-                  const Center(
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.lock_rounded,
-                          size: 10,
-                          color: AppColors.grayLight,
-                        ),
-                        SizedBox(width: 4),
-                        Text(
-                          'Transaksi dilindungi escrow OmahServis',
-                          style: TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.grayLight,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
             ),
             _InputBar(controller: _input, onSend: _send),
           ],
@@ -149,10 +331,17 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 }
 
+/// Header percakapan teknisi.
 class _ChatHeader extends StatelessWidget {
-  const _ChatHeader({required this.technician});
+  const _ChatHeader({
+    required this.technician,
+    required this.onCall,
+    required this.onMore,
+  });
 
   final Technician technician;
+  final VoidCallback onCall;
+  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -218,7 +407,8 @@ class _ChatHeader extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: onCall,
+            tooltip: 'Telepon teknisi',
             icon: const Icon(
               Icons.call_outlined,
               size: 19,
@@ -226,7 +416,8 @@ class _ChatHeader extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: onMore,
+            tooltip: 'Menu lainnya',
             icon: const Icon(
               Icons.more_vert_rounded,
               size: 19,
@@ -288,6 +479,7 @@ class _DateDivider extends StatelessWidget {
   }
 }
 
+/// Tampilan satu pesan percakapan.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.mine,
@@ -370,6 +562,7 @@ class _Bubble extends StatelessWidget {
   }
 }
 
+/// Kartu penawaran resmi teknisi.
 class _OfferCard extends StatelessWidget {
   const _OfferCard({
     required this.category,
@@ -688,6 +881,7 @@ class _OfferCard extends StatelessWidget {
   }
 }
 
+/// Baris rincian harga penawaran.
 class PriceRow extends StatelessWidget {
   const PriceRow({
     super.key,
@@ -748,6 +942,7 @@ class PriceRow extends StatelessWidget {
   }
 }
 
+/// Kolom untuk mengetik dan mengirim pesan.
 class _InputBar extends StatelessWidget {
   const _InputBar({required this.controller, required this.onSend});
 

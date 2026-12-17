@@ -132,12 +132,17 @@ class ChatListScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 8),
                     child: AppCard(
                       padding: const EdgeInsets.all(12),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) =>
-                              ChatScreen(technician: conversation.tech),
-                        ),
-                      ),
+                      onTap: () {
+                        // Atur teknisi yang dipilih sebelum membuka chat.
+                        state.selectTechnician(conversation.tech);
+
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                ChatScreen(technician: conversation.tech),
+                          ),
+                        );
+                      },
                       child: Row(
                         children: [
                           TechnicianAvatar(
