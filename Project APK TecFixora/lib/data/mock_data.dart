@@ -2,6 +2,40 @@ import 'package:flutter/material.dart';
 
 import '../models/models.dart';
 
+/// Model satu pesan dalam percakapan.
+class ChatMessage {
+  const ChatMessage({required this.text, required this.time, required this.me});
+
+  final String text;
+  final String time;
+  final bool me;
+
+  /// Mengubah pesan menjadi Map agar bisa disimpan sebagai JSON.
+  Map<String, dynamic> toJson() {
+    return {'text': text, 'time': time, 'me': me};
+  }
+
+  /// Membaca pesan dari data JSON.
+  factory ChatMessage.fromJson(Map<String, dynamic> json) {
+    return ChatMessage(
+      text: json['text'] as String? ?? '',
+      time: json['time'] as String? ?? '',
+      me: json['me'] as bool? ?? false,
+    );
+  }
+}
+
+/// Membuat pesan awal ketika percakapan pertama kali dibuka.
+List<ChatMessage> createInitialChatMessages(String technicianName) {
+  return [
+    ChatMessage(
+      me: false,
+      text: 'Halo, saya $technicianName. Ada yang bisa saya bantu?',
+      time: '09.15',
+    ),
+  ];
+}
+
 /// Data contoh (mock) untuk prototipe.
 /// Nanti tinggal diganti dengan response API.
 abstract final class MockData {
@@ -107,6 +141,7 @@ abstract final class MockData {
       rating: 4.7,
       reviewCount: 640,
       completedJobs: 388,
+      photoAsset: 'assets/images/teknisi_budi.jpg',
       phone: '+62 812 1000 0003',
     ),
     Technician(
@@ -116,11 +151,12 @@ abstract final class MockData {
       rating: 4.9,
       reviewCount: 320,
       completedJobs: 210,
+      photoAsset: 'assets/images/teknisi_budi.jpg',
       phone: '+62 812 1000 0004',
     ),
   ];
 
-  /// Detail tiap kategori. Kunci = [ServiceCategory.id].
+  /// Detail tiap kategori. Kunci = ServiceCategory.id.
   static const categoryDetails = <String, CategoryDetail>{
     'ac': CategoryDetail(
       serviceLabel: 'Servis & Cuci AC Standar',
@@ -187,7 +223,7 @@ abstract final class MockData {
     ),
   };
 
-  /// Detail kategori terpilih; jatuh ke "Servis Lainnya" bila tidak dikenal.
+  /// Detail kategori terpilih.
   static CategoryDetail detailFor(ServiceCategory? category) =>
       categoryDetails[category?.id] ?? categoryDetails['lain']!;
 
