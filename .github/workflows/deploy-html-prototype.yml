@@ -1,0 +1,50 @@
+﻿name: Deploy HTML prototype to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Prototipe-HTML/**'
+      - 'Project APK TecFixora/assets/fonts/PlusJakartaSans-*.ttf'
+      - 'Project APK TecFixora/assets/images/teknisi_budi.jpg'
+      - '.github/workflows/deploy-html-prototype.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/Prototipe-HTML
+          mkdir -p '_site/Project APK TecFixora/assets/fonts'
+          mkdir -p '_site/Project APK TecFixora/assets/images'
+          cp -R Prototipe-HTML/. _site/Prototipe-HTML/
+          cp 'Project APK TecFixora/assets/fonts/PlusJakartaSans-400.ttf' '_site/Project APK TecFixora/assets/fonts/'
+          cp 'Project APK TecFixora/assets/fonts/PlusJakartaSans-600.ttf' '_site/Project APK TecFixora/assets/fonts/'
+          cp 'Project APK TecFixora/assets/fonts/PlusJakartaSans-700.ttf' '_site/Project APK TecFixora/assets/fonts/'
+          cp 'Project APK TecFixora/assets/images/teknisi_budi.jpg' '_site/Project APK TecFixora/assets/images/'
+          printf '<!doctype html><html lang="id"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./Prototipe-HTML/"><title>TecFixora</title><p><a href="./Prototipe-HTML/">Buka prototipe TecFixora</a></p></html>' > _site/index.html
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
