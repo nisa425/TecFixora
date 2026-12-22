@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163a8a">
+  <title>TecFixora — Demo Prototipe</title>
+  <style>
+    @font-face { font-family: Jakarta; src: url("../Project%20APK%20TecFixora/assets/fonts/PlusJakartaSans-400.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: Jakarta; src: url("../Project%20APK%20TecFixora/assets/fonts/PlusJakartaSans-600.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: Jakarta; src: url("../Project%20APK%20TecFixora/assets/fonts/PlusJakartaSans-700.ttf") format("truetype"); font-weight: 700 900; }
+    :root { --navy:#163a8a; --dark:#0f2347; --orange:#d9541a; --blue:#eaf1ff; --green:#2e9e5b; --green-soft:#e6f6ec; --ink:#192b44; --muted:#6b7a90; --line:#e3e8f1; --bg:#f6f8fd; --white:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:linear-gradient(145deg,#eaf1ff,#f9fbff 42%,#fff2eb); color:var(--ink); font-family:Jakarta,"Segoe UI",sans-serif; }
+    button { font:inherit; cursor:pointer; }
+    .layout { width:min(1160px,100%); min-height:100vh; margin:auto; display:grid; grid-template-columns:260px minmax(0,1fr); gap:22px; padding:22px; }
+    .side { position:sticky; top:22px; align-self:start; min-height:calc(100vh - 44px); padding:22px 16px; border:1px solid #ffffffb8; border-radius:24px; background:#ffffffcf; backdrop-filter:blur(16px); box-shadow:0 18px 48px #163a8a12; }
+    .brand { display:flex; align-items:center; gap:11px; padding:4px 6px 24px; }
+    .brand-mark { width:42px; height:42px; display:grid; place-items:center; border-radius:14px; color:white; background:linear-gradient(145deg,#244ea2,#163a8a); box-shadow:0 7px 15px #163a8a28; font-weight:800; font-size:20px; }
+    .brand-name { color:var(--dark); font-size:17px; font-weight:800; letter-spacing:-.5px; }
+    .brand-sub { margin-top:1px; color:var(--muted); font-size:9px; }
+    .nav-caption { padding:5px 10px 8px; color:#94a0b2; font-size:9px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    .nav-item { width:100%; display:flex; align-items:center; gap:11px; padding:11px 12px; border:0; border-radius:12px; background:transparent; color:#53667e; text-align:left; font-size:11px; font-weight:600; }
+    .nav-item:hover,.nav-item.active { color:var(--navy); background:var(--blue); }
+    .nav-icon { width:20px; text-align:center; font-size:16px; }
+    .side-note { margin:30px 5px 0; padding:14px; border-radius:15px; color:#fff; background:linear-gradient(145deg,#163a8a,#244da0); }
+    .side-note b { display:block; margin-bottom:5px; font-size:11px; }
+    .side-note p { margin:0; color:#dce7ff; font-size:9px; line-height:1.5; }
+    .side-note .demo-label { display:inline-block; margin-top:10px; padding:4px 7px; border-radius:99px; color:#ffe1d2; background:#ffffff1b; font-size:8px; font-weight:700; }
+    .main { min-width:0; padding:22px 28px 24px; border:1px solid #ffffffd9; border-radius:24px; background:var(--bg); box-shadow:0 18px 48px #163a8a12; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:22px; }
+    .crumb { color:var(--muted); font-size:10px; }
+    .crumb strong { color:var(--dark); }
+    .user { display:flex; align-items:center; gap:8px; color:var(--dark); font-size:10px; font-weight:700; }
+    .avatar { width:30px; height:30px; display:grid; place-items:center; border-radius:11px; color:var(--navy); background:#dce8ff; }
+    .screen { animation:fade .2s ease-out; }
+    @keyframes fade { from {opacity:.55;transform:translateY(5px)} to {opacity:1;transform:none} }
+    .hello { display:flex; align-items:center; justify-content:space-between; gap:15px; margin:0 0 16px; }
+    h1 { margin:0; color:var(--dark); font-size:23px; line-height:1.25; letter-spacing:-.7px; }
+    .sub { margin:5px 0 0; color:var(--muted); font-size:10px; line-height:1.55; }
+    .location { display:flex; align-items:center; gap:8px; padding:9px 11px; border:1px solid var(--line); border-radius:12px; background:white; color:var(--dark); font-size:9px; }
+    .location b { display:block; font-size:9px; }
+    .location small { color:var(--muted); font-size:8px; }
+    .hero { position:relative; min-height:151px; display:flex; align-items:center; overflow:hidden; padding:22px 24px; border-radius:19px; color:white; background:linear-gradient(112deg,#163a8a,#2451a4 72%,#416ab5); box-shadow:0 12px 24px #163a8a22; }
+    .hero::after { content:""; position:absolute; width:205px; height:205px; right:-45px; top:-74px; border:1px solid #ffffff24; border-radius:50%; box-shadow:0 0 0 24px #ffffff0a,0 0 0 50px #ffffff08; }
+    .hero-copy { position:relative; z-index:1; max-width:350px; }
+    .hero-kicker { margin-bottom:8px; color:#c9d9ff; font-size:9px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    .hero h2 { margin:0; font-size:20px; letter-spacing:-.5px; }
+    .hero p { margin:7px 0 12px; color:#e1eaff; font-size:9px; line-height:1.5; }
+    .hero .btn { min-height:34px; width:auto; padding:0 13px; color:#fff; background:var(--orange); box-shadow:0 5px 12px #d9541a38; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:22px 0 11px; }
+    .section-head h2 { margin:0; color:var(--dark); font-size:13px; }
+    .text-btn { border:0; background:none; color:var(--navy); font-size:9px; font-weight:700; }
+    .category-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+    .category { min-height:88px; padding:12px 10px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--dark); text-align:left; transition:.16s; }
+    .category:hover { transform:translateY(-2px); border-color:#b9c9ed; box-shadow:0 7px 16px #163a8a10; }
+    .cat-icon { width:30px; height:30px; display:grid; place-items:center; margin-bottom:8px; border-radius:10px; color:var(--navy); background:var(--blue); font-size:15px; }
+    .category b { display:block; font-size:9px; }
+    .category small { display:block; margin-top:3px; color:var(--muted); font-size:8px; }
+    .split { display:grid; grid-template-columns:1.2fr .8fr; gap:11px; }
+    .panel { padding:14px; border:1px solid var(--line); border-radius:15px; background:white; }
+    .technician { display:flex; align-items:center; gap:10px; }
+    .tech-photo { width:42px; height:42px; flex:0 0 42px; overflow:hidden; display:grid; place-items:center; border-radius:14px; background:#eaf1ff; color:var(--navy); font-weight:800; }
+    .tech-photo img { width:100%; height:100%; object-fit:cover; }
+    .tech-info { min-width:0; flex:1; }
+    .tech-info b { display:block; color:var(--dark); font-size:10px; }
+    .tech-info small { display:block; margin-top:3px; color:var(--muted); font-size:8px; }
+    .rating { color:#a66a00; font-size:9px; font-weight:700; white-space:nowrap; }
+    .mini-note { margin-top:10px; color:var(--muted); font-size:8px; line-height:1.5; }
+    .trust { display:flex; flex-direction:column; justify-content:center; background:linear-gradient(140deg,#e6f6ec,#f5fbf6); border-color:#cce9d5; }
+    .trust strong { color:#1c7140; font-size:10px; }
+    .trust span { margin-top:6px; color:#597965; font-size:8px; line-height:1.5; }
+    .btn { display:flex; width:100%; min-height:42px; align-items:center; justify-content:center; gap:7px; padding:0 15px; border:0; border-radius:12px; color:white; background:var(--navy); font-size:10px; font-weight:700; transition:.15s; }
+    .btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .btn.orange { background:var(--orange); }
+    .btn.soft { color:var(--navy); background:var(--blue); }
+    .btn.green { background:var(--green); }
+    .btn:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .flow-title { display:flex; align-items:center; gap:11px; margin-bottom:15px; }
+    .back { width:34px; height:34px; flex:0 0 34px; border:1px solid var(--line); border-radius:11px; color:var(--navy); background:white; font-size:16px; }
+    .flow-title h1 { font-size:18px; }
+    .flow-title .sub { margin-top:3px; }
+    .steps { display:flex; align-items:center; gap:6px; margin:0 0 17px; }
+    .step { height:4px; flex:1; border-radius:99px; background:#dfe5ef; }
+    .step.done { background:var(--navy); }
+    .step.current { background:var(--orange); }
+    .service-card { display:flex; align-items:center; gap:11px; padding:13px; border:1px solid var(--line); border-radius:14px; background:white; }
+    .service-card .cat-icon { margin:0; }
+    .service-card .tech-info small { line-height:1.4; }
+    .choice-list { display:grid; gap:9px; }
+    .choice { width:100%; display:flex; align-items:center; gap:11px; padding:12px; border:1px solid var(--line); border-radius:14px; background:white; text-align:left; }
+    .choice:hover,.choice.selected { border-color:#9eb5e6; background:#f4f7ff; }
+    .choice .tech-photo { width:48px; height:48px; flex-basis:48px; }
+    .choice .tech-info b { font-size:10px; }
+    .choice .tech-info small { font-size:8px; }
+    .choice .tail { margin-left:auto; color:var(--navy); font-size:9px; font-weight:700; text-align:right; }
+    .form-label { display:block; margin:14px 0 7px; color:var(--dark); font-size:9px; font-weight:700; }
+    .field { width:100%; min-height:39px; padding:0 11px; border:1px solid var(--line); border-radius:11px; outline:none; color:var(--dark); background:white; font:inherit; font-size:9px; }
+    .field:focus { border-color:#8ba7e3; box-shadow:0 0 0 3px #eaf1ff; }
+    .slots { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+    .slot { padding:9px 5px; border:1px solid var(--line); border-radius:10px; color:#53667e; background:white; font-size:8px; }
+    .slot.selected { color:var(--navy); border-color:#91a9df; background:var(--blue); font-weight:700; }
+    .price-card { margin:12px 0; padding:13px; border:1px solid var(--line); border-radius:14px; background:white; }
+    .price-row { display:flex; justify-content:space-between; gap:10px; margin:7px 0; color:#566981; font-size:9px; }
+    .price-row strong { color:var(--dark); }
+    .price-row.total { margin-top:11px; padding-top:10px; border-top:1px dashed #d8dfeb; font-size:10px; }
+    .price-row.dp { color:var(--navy); font-weight:700; }
+    .info-box { margin:11px 0; padding:11px; border:1px solid #cbdaf6; border-radius:12px; color:#3e587d; background:#edf3ff; font-size:8px; line-height:1.55; }
+    .info-box.orange-info { border-color:#f5d4c4; color:#87502f; background:#fff3ec; }
+    .methods { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+    .method { padding:10px 5px; border:1px solid var(--line); border-radius:11px; background:white; color:#596d85; font-size:8px; }
+    .method.selected { color:var(--navy); border-color:#9db3e2; background:var(--blue); font-weight:700; }
+    .method span { display:block; margin-bottom:4px; font-size:15px; }
+    .map { position:relative; height:170px; overflow:hidden; border:1px solid #dbe4ef; border-radius:15px; background-color:#edf3f8; background-image:linear-gradient(28deg,transparent 46%,#fff 47%,#fff 50%,transparent 51%),linear-gradient(115deg,transparent 40%,#d4e2f5 41%,#d4e2f5 43%,transparent 44%),linear-gradient(160deg,transparent 69%,#fff 70%,#fff 73%,transparent 74%); }
+    .map::before,.map::after { content:""; position:absolute; width:170px; height:2px; background:#c5d6e8; transform:rotate(-31deg); left:20%; top:38%; }
+    .map::after { width:190px; left:43%; top:69%; transform:rotate(27deg); }
+    .map-pin { position:absolute; z-index:1; display:grid; place-items:center; width:31px; height:31px; border:3px solid white; border-radius:50% 50% 50% 4px; color:white; background:var(--orange); box-shadow:0 4px 10px #0f234733; transform:rotate(-45deg); }
+    .map-pin span { transform:rotate(45deg); font-size:12px; }
+    .pin-home { left:20%; top:24%; background:var(--navy); }
+    .pin-tech { right:21%; bottom:21%; }
+    .map-label { position:absolute; z-index:2; padding:4px 7px; border:1px solid #e2e7ef; border-radius:7px; background:white; color:#51667c; font-size:7px; }
+    .timeline { display:grid; gap:0; margin:15px 0; }
+    .timeline-row { position:relative; display:flex; gap:10px; min-height:42px; }
+    .timeline-row:not(:last-child)::before { content:""; position:absolute; left:8px; top:17px; bottom:0; width:2px; background:#dce4ef; }
+    .dot { z-index:1; width:18px; height:18px; flex:0 0 18px; display:grid; place-items:center; border-radius:50%; color:#8493a6; background:#e7ebf1; font-size:8px; }
+    .timeline-row.done .dot { color:#fff; background:var(--green); }
+    .timeline-row.active .dot { color:white; background:var(--orange); box-shadow:0 0 0 4px #ffede5; }
+    .timeline-row b { display:block; color:var(--dark); font-size:9px; }
+    .timeline-row small { display:block; margin-top:3px; color:var(--muted); font-size:8px; }
+    .stars { display:flex; gap:5px; margin:9px 0; }
+    .star { padding:0; border:0; color:#cbd3df; background:none; font-size:27px; line-height:1; }
+    .star.on { color:#f5b301; }
+    .empty { padding:28px 14px; border:1px dashed #cbd5e2; border-radius:15px; color:var(--muted); background:#fff; text-align:center; font-size:9px; line-height:1.6; }
+    .bottom-nav { display:none; }
+    .disclaimer { margin-top:18px; padding-top:11px; border-top:1px solid var(--line); color:#8a97a9; font-size:8px; text-align:center; }
+    @media (max-width:760px) {
+      .layout { display:block; padding:0; }
+      .side { display:none; }
+      .main { min-height:100vh; padding:15px 15px 82px; border:0; border-radius:0; box-shadow:none; }
+      .topbar { margin-bottom:17px; }
+      h1 { font-size:20px; }
+      .hero { min-height:146px; padding:19px; }
+      .category-grid { grid-template-columns:repeat(2,1fr); }
+      .split { grid-template-columns:1fr; }
+      .bottom-nav { position:fixed; z-index:10; right:0; bottom:0; left:0; display:flex; justify-content:space-around; padding:8px 5px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#ffffffed; backdrop-filter:blur(12px); }
+      .bottom-nav button { display:grid; justify-items:center; gap:3px; min-width:54px; padding:3px; border:0; color:#8190a4; background:none; font-size:8px; }
+      .bottom-nav button span { font-size:17px; }
+      .bottom-nav button.active { color:var(--navy); font-weight:700; }
+      .flow-title h1 { font-size:17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="side">
+      <div class="brand"><div class="brand-mark">T</div><div><div class="brand-name">TecFixora</div><div class="brand-sub">Servis tepercaya, lebih mudah</div></div></div>
+      <div class="nav-caption">Menu pelanggan</div>
+      <button class="nav-item active" data-tab="home"><span class="nav-icon">⌂</span> Beranda</button>
+      <button class="nav-item" data-tab="orders"><span class="nav-icon">▤</span> Pesanan</button>
+      <button class="nav-item" data-tab="chat"><span class="nav-icon">◌</span> Chat</button>
+      <button class="nav-item" data-tab="profile"><span class="nav-icon">◎</span> Profil</button>
+      <div class="side-note"><b>Butuh bantuan?</b><p>Tim TecFixora siap membantu proses pemesanan servis Anda.</p><span class="demo-label">PROTOTIPE INTERAKTIF</span></div>
+    </aside>
+    <main class="main">
+      <div class="topbar"><div class="crumb">TecFixora <span> / </span> <strong id="crumb">Beranda</strong></div><div class="user"><div class="avatar">SP</div><span>Seftian</span></div></div>
+      <div id="screen" class="screen"></div>
+      <div class="disclaimer">Demo prototipe untuk keperluan pengujian. Pembayaran, peta, dan status teknisi masih simulasi.</div>
+    </main>
+  </div>
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="active" data-tab="home"><span>⌂</span>Beranda</button>
+    <button data-tab="orders"><span>▤</span>Pesanan</button>
+    <button data-tab="chat"><span>◌</span>Chat</button>
+    <button data-tab="profile"><span>◎</span>Profil</button>
+  </nav>
+  <script>
+    const services = [
+      {id:'ac',name:'Servis AC',sub:'Split & Inverter',icon:'❄',price:85000,desc:'Cuci, tambah freon, dan perbaikan AC.'},
+      {id:'cuci',name:'Mesin Cuci',sub:'1 & 2 Tabung',icon:'◉',price:75000,desc:'Tidak berputar, bocor, atau berisik.'},
+      {id:'kulkas',name:'Kulkas',sub:'Semua Tipe',icon:'▯',price:90000,desc:'Tidak dingin, bocor, dan kompresor.'},
+      {id:'tv',name:'TV & Audio',sub:'LED & Smart',icon:'▣',price:80000,desc:'Mati total, layar, dan suara.'},
+      {id:'dapur',name:'Alat Dapur',sub:'Mikro & Oven',icon:'♨',price:65000,desc:'Microwave, oven, dan kompor listrik.'},
+      {id:'pompa',name:'Pompa & Listrik',sub:'Instalasi',icon:'ϟ',price:95000,desc:'Pompa air, MCB, dan instalasi.'},
+      {id:'pemanas',name:'Pemanas Air',sub:'Water Heater',icon:'♨',price:100000,desc:'Air tidak panas dan kebocoran.'},
+      {id:'lain',name:'Layanan Lain',sub:'Konsultasi',icon:'＋',price:60000,desc:'Ceritakan kebutuhan servis Anda.'}
+    ];
+    const techs = [
+      {name:'Pak Budi Santoso',sub:'Spesialis AC & Elektronik',distance:'0,9 km',rating:'4,8',jobs:'864 servis selesai',photo:true},
+      {name:'Andi Prasetyo',sub:'Andi Servis Dingin',distance:'1,4 km',rating:'4,9',jobs:'512 servis selesai'},
+      {name:'Joko Susilo',sub:'Servis Kulkas & Mesin Cuci',distance:'2,3 km',rating:'4,7',jobs:'388 servis selesai'},
+      {name:'Rina Wulandari',sub:'Elektronik Rumah Tangga',distance:'3,1 km',rating:'4,9',jobs:'210 servis selesai'}
+    ];
+    const state = {page:'home',tab:'home',service:services[0],tech:techs[0],slot:null,method:'QRIS',step:0,stars:0,review:'',orderDone:false};
+    const rupiah = n => 'Rp' + new Intl.NumberFormat('id-ID').format(n);
+    const screen = document.getElementById('screen');
+    const crumb = document.getElementById('crumb');
+    const techPhoto = t => t.photo ? `<div class="tech-photo"><img src="../Project%20APK%20TecFixora/assets/images/teknisi_budi.jpg" alt="Foto teknisi ${t.name}"></div>` : `<div class="tech-photo">${t.name.split(' ').map(x=>x[0]).slice(0,2).join('')}</div>`;
+    function nav(tab) { state.tab=tab; state.page=tab; render(); }
+    function flow(title,sub,step,body) { return `<div class="flow-title"><button class="back" onclick="goBack()" aria-label="Kembali">‹</button><div><h1>${title}</h1><p class="sub">${sub}</p></div></div><div class="steps">${[1,2,3,4,5].map((x)=>`<span class="step ${x<step?'done':x===step?'current':''}"></span>`).join('')}</div>${body}`; }
+    function serviceCard() { return `<div class="service-card"><div class="cat-icon">${state.service.icon}</div><div class="tech-info"><b>${state.service.name}</b><small>${state.service.desc}</small></div><strong style="font-size:9px;color:var(--navy)">${rupiah(state.service.price)}</strong></div>`; }
+    function home() {
+      return `<div class="hello"><div><h1>Halo, Seftian 👋</h1><p class="sub">Perangkat bermasalah? Kami bantu temukan teknisi tepercaya.</p></div><div class="location"><span>📍</span><div><b>Lokasi servis</b><small>Magelang Tengah⌄</small></div></div></div>
+        <section class="hero"><div class="hero-copy"><div class="hero-kicker">Solusi servis di rumah</div><h2>Teknisi andal,<br>langsung ke rumah.</h2><p>Pilih layanan dan temukan teknisi terdekat di sekitar Anda.</p><button class="btn" onclick="startBooking()">Pesan servis sekarang <span>→</span></button></div></section>
+        <div class="section-head"><h2>Pilih kategori servis</h2><button class="text-btn" onclick="startBooking()">Lihat semua →</button></div>
+        <div class="category-grid">${services.slice(0,4).map(s=>`<button class="category" onclick="selectService('${s.id}')"><span class="cat-icon">${s.icon}</span><b>${s.name}</b><small>Mulai ${rupiah(s.price)}</small></button>`).join('')}</div>
+        <div class="section-head"><h2>Teknisi pilihan dekat Anda</h2><button class="text-btn" onclick="startBooking()">Lihat semua →</button></div>
+        <div class="split"><div class="panel"><div class="technician">${techPhoto(techs[0])}<div class="tech-info"><b>Pak Budi Santoso</b><small>Spesialis AC & Elektronik · 0,9 km</small></div><span class="rating">★ 4,8</span></div><div class="mini-note">864 servis selesai · Mitra pilihan pelanggan</div></div><div class="panel trust"><strong>✓ Harga lebih jelas</strong><span>Lihat estimasi biaya dan penawaran sebelum menyetujui pesanan.</span></div></div>`;
+    }
+    function selectService(id) { state.service=services.find(s=>s.id===id)||services[0]; state.page='technicians'; render(); }
+    function startBooking() { state.page='choose'; render(); }
+    function chooseService() {
+      return flow('Pilih layanan & lokasi','Ceritakan perangkat yang perlu diperbaiki.',1,`<div class="section-head" style="margin-top:0"><h2>Kategori perangkat</h2></div><div class="category-grid">${services.map(s=>`<button class="category ${state.service.id===s.id?'selected':''}" onclick="pickService('${s.id}')"><span class="cat-icon">${s.icon}</span><b>${s.name}</b><small>Mulai ${rupiah(s.price)}</small></button>`).join('')}</div><label class="form-label" for="address">Alamat servis</label><input class="field" id="address" value="${state.address||'Jl. Pahlawan No. 42, Magelang Tengah'}"><label class="form-label" for="note">Keluhan perangkat</label><input class="field" id="note" value="${state.note||''}" placeholder="Contoh: AC kurang dingin"><div style="margin-top:15px"><button class="btn" onclick="saveService()">Lanjut cari teknisi <span>→</span></button></div>`);
+    }
+    function pickService(id) { state.service=services.find(s=>s.id===id)||services[0]; render(); }
+    function saveService() { const n=document.getElementById('note')?.value; state.note=n||'AC kurang dingin'; const a=document.getElementById('address')?.value; state.address=a||'Jl. Pahlawan No. 42, Magelang Tengah'; state.page='technicians'; render(); }
+    function technicianScreen() {
+      return flow('Pilih teknisi','Bandingkan jarak, rating, dan pengalaman.',2,`${serviceCard()}<div class="section-head"><h2>Teknisi sekitar</h2><span class="sub">${techs.length} mitra ditemukan</span></div><div class="choice-list">${techs.map((t,i)=>`<button class="choice ${state.tech===t?'selected':''}" onclick="chooseTech(${i})">${techPhoto(t)}<div class="tech-info"><b>${t.name}</b><small>${t.sub}</small><small>${t.jobs} · ${t.distance}</small></div><div class="tail">★ ${t.rating}<br><span style="color:var(--muted);font-weight:400">Pilih →</span></div></button>`).join('')}</div><div style="margin-top:13px"><button class="btn" onclick="state.page='schedule';render()">Pilih & lanjut jadwal <span>→</span></button></div>`);
+    }
+    function chooseTech(i) { state.tech=techs[i]; state.page='schedule'; render(); }
+    function scheduleScreen() {
+      const dates=['Hari ini','Besok','Kamis, 26 Des'];
+      return flow('Jadwalkan servis','Pilih waktu yang cocok untuk kunjungan teknisi.',3,`${serviceCard()}<label class="form-label">Tanggal kunjungan</label><div class="slots">${dates.map((d,i)=>`<button class="slot ${state.date===d?'selected':''}" onclick="state.date='${d}';render()">${d}</button>`).join('')}</div><label class="form-label">Pilih rentang waktu</label><div class="slots">${['09.00–12.00','12.00–15.00','15.00–18.00'].map(x=>`<button class="slot ${state.slot===x?'selected':''}" onclick="state.slot='${x}';render()">${x}</button>`).join('')}</div><label class="form-label">Alamat servis</label><div class="service-card"><span>📍</span><div class="tech-info"><b>${state.address||'Jl. Pahlawan No. 42, Magelang Tengah'}</b><small>Alamat rumah · Ubah</small></div></div><div class="section-head"><h2>Ringkasan biaya</h2></div>${priceSummary()}<button class="btn" ${state.slot?'':'disabled'} onclick="state.page='payment';render()">Konfirmasi & lanjut bayar DP <span>→</span></button>`);
+    }
+    function priceSummary() { const fee=state.service.price,visit=10000,platform=1500,total=fee+visit+platform,dp=Math.round(fee*.3)+platform; return `<div class="price-card"><div class="price-row"><span>Estimasi jasa ${state.service.name}</span><strong>${rupiah(fee)}</strong></div><div class="price-row"><span>Biaya kunjungan</span><strong>${rupiah(visit)}</strong></div><div class="price-row"><span>Biaya layanan aplikasi</span><strong>${rupiah(platform)}</strong></div><div class="price-row total"><span>Estimasi total</span><strong>${rupiah(total)}</strong></div><div class="price-row dp"><span>DP simulasi (30% jasa + layanan)</span><strong>${rupiah(dp)}</strong></div></div>`; }
+    function paymentScreen() {
+      const dp=Math.round(state.service.price*.3)+1500;
+      return flow('Pembayaran DP','Pembayaran aman untuk memulai pesanan.',4,`${serviceCard()}<div class="info-box"><b>DP sebesar ${rupiah(dp)}</b><br>Pelunasan dilakukan setelah pekerjaan selesai. Pada prototipe ini, semua transaksi hanya simulasi.</div><label class="form-label">Pilih metode pembayaran</label><div class="methods">${['QRIS','Virtual Account','E-Wallet'].map((m,i)=>`<button class="method ${state.method===m?'selected':''}" onclick="state.method='${m}';render()"><span>${['▦','▤','◉'][i]}</span>${m}</button>`).join('')}</div>${priceSummary()}<button class="btn orange" onclick="payDemo()">Bayar DP sekarang <span>→</span></button><div class="mini-note" style="text-align:center">Klik tombol untuk mensimulasikan pembayaran berhasil.</div>`);
+    }
+    function payDemo() { state.page='tracking'; state.step=0; state.orderDone=false; render(); }
+    function trackingScreen() {
+      const labels=['Pesanan dikonfirmasi','Teknisi menuju lokasi','Teknisi tiba di rumah','Pekerjaan servis berlangsung','Servis selesai'];
+      return flow('Pelacakan teknisi','Pantau tahapan pesanan Anda.',5,`${serviceCard()}<div class="map" style="margin-top:12px"><span class="map-pin pin-home"><span>⌂</span></span><span class="map-pin pin-tech"><span>⚒</span></span><span class="map-label" style="left:9%;top:12%">Lokasi Anda</span><span class="map-label" style="right:8%;bottom:8%">Teknisi</span></div><div class="section-head"><h2>Status pesanan</h2><span class="rating">${state.step<4?'● Berjalan':'✓ Selesai'}</span></div><div class="timeline">${labels.map((t,i)=>`<div class="timeline-row ${i<state.step?'done':i===state.step?'active':''}"><span class="dot">${i<state.step?'✓':i+1}</span><div><b>${t}</b><small>${i===state.step?'Tahap saat ini':i<state.step?'Selesai':'Menunggu tahap sebelumnya'}</small></div></div>`).join('')}</div>${state.step<4?`<button class="btn" onclick="advance()">${state.step===0?'Teknisi mulai berangkat':'Majukan tahap (mode demo)'} <span>→</span></button>`:`<button class="btn green" onclick="state.page='review';render()">Konfirmasi & beri ulasan <span>→</span></button>`}<div class="info-box orange-info">Tracking pada layar ini adalah ilustrasi; posisi GPS belum terhubung.</div>`);
+    }
+    function advance() { state.step=Math.min(4,state.step+1); render(); }
+    function reviewScreen() {
+      return flow('Ulasan servis','Ceritakan pengalaman Anda bersama teknisi.',5,`${serviceCard()}<div class="panel" style="margin-top:12px"><div class="technician">${techPhoto(state.tech)}<div class="tech-info"><b>${state.tech.name}</b><small>Terima kasih sudah menggunakan TecFixora.</small></div></div><label class="form-label">Bagaimana layanan teknisi?</label><div class="stars">${[1,2,3,4,5].map(x=>`<button class="star ${x<=state.stars?'on':''}" onclick="state.stars=${x};render()" aria-label="Beri ${x} bintang">★</button>`).join('')}</div><label class="form-label" for="review">Catatan (opsional)</label><textarea id="review" class="field" rows="3" placeholder="Teknisi datang tepat waktu…">${state.review}</textarea><div style="margin-top:14px"><button class="btn orange" ${state.stars?'':'disabled'} onclick="submitReview()">Kirim ulasan & selesaikan</button></div></div>`);
+    }
+    function submitReview() { state.review=document.getElementById('review')?.value||''; state.orderDone=true; state.page='orders'; state.tab='orders'; render(); }
+    function ordersScreen() {
+      return `<div class="hello"><div><h1>Pesanan saya</h1><p class="sub">Pantau dan lihat riwayat layanan Anda.</p></div><button class="btn soft" style="width:auto;min-height:34px" onclick="startBooking()">＋ Pesan</button></div>${state.orderDone?`<div class="panel"><div class="technician">${techPhoto(state.tech)}<div class="tech-info"><b>${state.service.name}</b><small>${state.tech.name} · Hari ini</small></div><span class="rating" style="color:var(--green)">✓ Selesai</span></div><div class="price-row" style="margin-top:13px"><span>Total estimasi</span><strong>${rupiah(state.service.price+11500)}</strong></div><div class="mini-note">${state.stars} bintang · ${state.review||'Ulasan sudah dikirim'}</div></div>`:`<div class="empty"><div style="font-size:24px;margin-bottom:7px">▤</div>Belum ada pesanan aktif.<br>Mulai dengan memilih layanan servis yang Anda butuhkan.<div style="margin:13px auto 0;max-width:180px"><button class="btn" onclick="nav('home')">Jelajahi layanan</button></div></div>`}`;
+    }
+    function chatScreen() { return `<div class="hello"><div><h1>Chat</h1><p class="sub">Percakapan dan penawaran dari teknisi.</p></div></div><div class="empty"><div style="font-size:24px;margin-bottom:7px">◌</div>Belum ada percakapan.<br>Chat akan tersedia setelah Anda memilih teknisi.<div style="margin:13px auto 0;max-width:180px"><button class="btn" onclick="startBooking()">Cari teknisi</button></div></div>`; }
+    function profileScreen() { return `<div class="hello"><div><h1>Profil saya</h1><p class="sub">Informasi akun pelanggan.</p></div></div><div class="panel"><div class="technician"><div class="tech-photo">SP</div><div class="tech-info"><b>Seftian Pratama</b><small>Pelanggan TecFixora · Magelang</small></div></div></div><div class="section-head"><h2>Menu akun</h2></div><div class="choice-list">${[['⌖','Alamat servis','Jl. Pahlawan No. 42, Magelang Tengah'],['▤','Metode pembayaran','Atur metode pembayaran'],['?','Pusat bantuan','Bantuan pemesanan dan garansi']].map(x=>`<div class="choice"><div class="cat-icon" style="margin:0">${x[0]}</div><div class="tech-info"><b>${x[1]}</b><small>${x[2]}</small></div><span style="color:var(--muted)">›</span></div>`).join('')}</div>`; }
+    function goBack() { const back={choose:'home',technicians:'choose',schedule:'technicians',payment:'schedule',tracking:'payment',review:'tracking'}; state.page=back[state.page]||'home'; render(); }
+    function render() {
+      const pages={home,choose:chooseService,technicians:technicianScreen,schedule:scheduleScreen,payment:paymentScreen,tracking:trackingScreen,review:reviewScreen,orders:ordersScreen,chat:chatScreen,profile:profileScreen};
+      const names={home:'Beranda',choose:'Pilih layanan',technicians:'Pilih teknisi',schedule:'Jadwal servis',payment:'Pembayaran DP',tracking:'Pelacakan',review:'Ulasan',orders:'Pesanan',chat:'Chat',profile:'Profil'};
+      crumb.textContent=names[state.page]||'Beranda'; screen.innerHTML=pages[state.page]();
+      document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.page||b.dataset.tab===state.tab));
+      document.querySelector('.bottom-nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));
+      document.querySelector('.side').querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.tab)));
+    render();
+  </script>
+</body>
+</html>
