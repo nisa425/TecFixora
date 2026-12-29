@@ -14,6 +14,7 @@ Dosen Pengampu: Agus Setiawan, M.Eng.
 |---|---|
 | Repositori GitHub | https://github.com/nisa425/TecFixora |
 | Papan kerja Trello | https://trello.com/b/ofTGTQzA/tecfixora-%F0%9F%94%A7 |
+| Link Figma | https://www.figma.com/design/KnHzy2b1OnDvbacftu2x1C/servisin?node-id=0-1&t=GgY26vqYEDiW4gEk-1 |
 
 ## 1. Tentang Produk
 
