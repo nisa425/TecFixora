@@ -1,245 +1,292 @@
 # TecFixora — Aplikasi Pesan Jasa Servis Elektronik
 
-**TecFixora** adalah aplikasi pelanggan untuk memesan teknisi servis AC, mesin cuci, kulkas,
-dan alat elektronik rumah tangga: pilih layanan, pilih teknisi terdekat, atur jadwal, terima
-penawaran resmi, bayar DP 30 % lewat QRIS, lalu lacak teknisi sampai servis selesai.
+**TecFixora** merupakan platform marketplace servis elektronik panggilan berbasis lokasi yang menghubungkan pemilik perangkat elektronik dengan teknisi terdekat. Aplikasi membantu pelanggan mencari teknisi, memilih layanan, mengatur jadwal, menerima penawaran harga, melakukan simulasi pembayaran DP, dan memantau proses pesanan.
 
-> Proyek mata kuliah **Technopreneurship — Pertemuan 12: Implementasi MVP**
-> (Praktik Mandiri, dikerjakan bersama tim tanpa tatap muka).
+Proyek ini dikembangkan untuk memenuhi tugas mata kuliah **Technopreneurship — Pertemuan 12: Implementasi MVP** di Universitas Muhammadiyah Magelang.
 
----
+## Tautan Proyek
 
-## Tautan penting
+| Keterangan | Tautan |
+|---|---|
+| Repositori GitHub | https://github.com/nisa425/TecFixora |
+| Papan kerja Trello | https://trello.com/b/ofTGTQzA/tecfixora-%F0%9F%94%A7 |
+| Dokumentasi tangkapan layar | `Project APK TecFixora/docs/screenshots/` |
 
-| Kebutuhan | Tautan |
-| --- | --- |
-| Repositori GitHub tim | `https://github.com/GANTI-USERNAME/omahservis-customer` |
-| Papan kerja (Trello) | `https://trello.com/b/GANTI-BOARD/omahservis-sprint-backlog` |
-| MVP versi terbit (GitHub Pages) | `https://GANTI-USERNAME.github.io/omahservis-customer/` |
-| Rekaman layar alur utama | `docs/screenshots/` (12 tangkapan layar, lihat bagian 9) |
+## 1. Nama Produk dan Kegunaan
 
-> **Cara mengisi:** ganti semua teks `GANTI-...` dengan tautan asli tim. Tautan repositori juga
-> wajib ditulis ulang di kolom pengumpulan LMS.
+**TecFixora** adalah platform yang mempertemukan pemilik perangkat elektronik dengan teknisi servis terdekat. Jenis perangkat yang dilayani meliputi AC, mesin cuci, kulkas, TV dan audio, alat dapur, pompa air, serta perangkat listrik.
 
----
+Platform ini tidak melakukan pekerjaan servis secara langsung, tetapi menyediakan fasilitas untuk membantu pelanggan dalam mencari teknisi, melakukan pemesanan, menyepakati penawaran harga, melakukan pembayaran, dan memantau pesanan.
 
-## 1. Nama produk dan kegunaan
+### Masalah yang Diselesaikan
 
-**TecFixora** — aplikasi yang menghubungkan pemilik rumah dengan teknisi servis elektronik
-terverifikasi di sekitarnya, dengan harga transparan, DP 30 %, dan dana ditahan (escrow) sampai
-pelanggan menyatakan servis selesai.
+Dari sisi pelanggan, TecFixora membantu mengatasi kesulitan menemukan teknisi terdekat dan terpercaya, ketidakjelasan biaya servis, serta keterbatasan informasi mengenai perkembangan pekerjaan.
 
-## 2. Anggota tim dan kartu masing-masing
+Dari sisi teknisi, platform membantu memperluas jangkauan pelanggan, memperoleh pesanan, dan mengelola komunikasi serta riwayat pekerjaan dengan lebih teratur.
 
-| No | Anggota | Kartu Sprint Backlog | Cabang (branch) | Pull Request |
-| --- | --- | --- | --- | --- |
-| 1 | `GANTI Nama 1` | Beranda + kerangka navigasi 4 tab (layar 01) | `fitur-beranda` | `#1` |
-| 2 | `GANTI Nama 2` | Alur pilih layanan: kategori → teknisi → jadwal (01b–03) | `fitur-alur-pesan` | `#2` |
-| 3 | `GANTI Nama 3` | Chat & penawaran resmi (04) | `fitur-chat-penawaran` | `#3` |
-| 4 | `GANTI Nama 4` | Pembayaran DP 30 % + QRIS simulasi + status bayar (05–05b) | `fitur-pembayaran-dp` | `#4` |
-| 5 | `GANTI Nama 5` | Live tracking + pelunasan & ulasan (06–07) | `fitur-tracking-ulasan` | `#5` |
-| 6 | `GANTI Nama 6` | Tab Pesanan, daftar chat, profil, klaim garansi (07b–10) | `fitur-pesanan-profil` | `#6` |
+### Mekanisme Pembayaran
 
-- Satu anggota mengerjakan satu kartu supaya tidak ada file yang bentrok.
-- Jika tim hanya 5 orang, kartu 6 digabung ke kartu 1 (pemilik yang sama) atau dibagi ulang.
-- Nama kartu di tabel ini **harus sama** dengan nama kartu di papan kerja Trello.
+Teknisi memberikan penawaran resmi melalui fitur chat. Penawaran mencakup ongkos kunjungan, biaya jasa servis, dan biaya layanan aplikasi.
 
-## 3. Bentuk MVP dan alasannya
+Setelah menyetujui penawaran, pelanggan melakukan pembayaran DP sebesar 30% dari biaya jasa ditambah biaya layanan aplikasi. Sisa pembayaran dilunasi setelah pekerjaan servis selesai.
 
-**Bentuk MVP: prototipe klik yang diuji (clickable prototype).**
+Contoh perhitungan:
 
-Asumsi paling berisiko: *"Pemilik rumah mau memesan teknisi servis lewat aplikasi dan bersedia
-membayar DP 30 % di muka kepada teknisi yang belum mereka kenal."*
+- Ongkos kunjungan: Rp10.000
+- Biaya jasa: Rp65.000
+- Biaya layanan aplikasi: Rp1.500
+- Total biaya: Rp76.500
+- DP: (30% × Rp65.000) + Rp1.500 = Rp21.000
+- Sisa pelunasan: Rp55.500
 
-Prototipe klik dipilih karena paling murah dan paling cepat: asumsi di atas bisa diuji hanya
-dengan alur yang bisa diklik, tanpa backend, tanpa rekening escrow, dan tanpa integrasi QRIS
-sungguhan. Semua data pesanan, teknisi, harga, dan pembayaran masih **simulasi**, sehingga tim
-bisa fokus menguji pemahaman pengguna terhadap alur, kejelasan harga, dan kesediaan membayar DP
-sebelum membangun sistem nyata.
+**Catatan:** Mekanisme pembayaran dan escrow pada MVP masih berupa simulasi menggunakan data contoh, bukan transaksi sungguhan.
 
-## 4. Cara menjalankan atau membuka MVP
+## 2. Anggota Tim dan Pembagian Tanggung Jawab
 
-**Versi terbit (paling mudah, tanpa instalasi):**
-`https://GANTI-USERNAME.github.io/omahservis-customer/`
+Pengembangan TecFixora dilakukan secara bertahap oleh tiga anggota kelompok dengan pembagian tanggung jawab berdasarkan kontribusi dan riwayat pengerjaan di repositori GitHub.
 
-**Menjalankan di komputer (Flutter 3.47+ / Dart 3.13+):**
+| Anggota | Peran | Fokus Tanggung Jawab | Status |
+|---|---|---|---|
+| Seftian Dita Fahresa | Pengembang awal dan desainer antarmuka pelanggan | Desain UI, kode Flutter awal, dokumentasi, tangkapan layar, dan workflow deploy | Selesai |
+| Aji Setyo Pranoto | Ketua dan technical lead | Fondasi teknis, alur transaksi, integrasi state, pengujian, review, dan merge | Selesai |
+| Nabilah Nisa Hanifah | Product/UI modul akun dan pasca-pesanan | Penyiapan repositori dan README, modul profil, pesanan, chat, garansi, dokumentasi, dan pengujian tambahan | Berjalan |
+
+### 2.1 Seftian Dita Fahresa
+
+Seftian mengerjakan desain antarmuka pelanggan sebagai acuan pengembangan aplikasi. Selanjutnya, ia membangun kode Flutter awal yang mencakup tampilan pelanggan, tema, widget bersama, data contoh, dan state awal aplikasi.
+
+Ia juga menyiapkan dokumentasi awal, tangkapan layar alur utama, serta workflow deploy.
+
+Kontribusi repositori:
+- Branch `Desain-Tampilan-User` (PR #1).
+- Branch `Aplikasi-TecFixora` (PR #3).
+
+### 2.2 Aji Setyo Pranoto
+
+Aji bertanggung jawab memperkuat fondasi teknis aplikasi dan menyelesaikan alur transaksi pelanggan. Pengerjaannya meliputi pemilihan jadwal, pembayaran DP dengan beberapa metode, pelacakan pesanan, pelunasan, pemberian ulasan, dan pemilihan teknisi.
+
+Ia juga melakukan integrasi state aplikasi, perbaikan navigasi, penambahan pengujian otomatis, serta review dan penggabungan Pull Request.
+
+Kontribusi repositori:
+- Branch `fitur-fondasi` (PR #4).
+- Branch `fitur-alur-transaksi` (PR #5).
+
+Kedua Pull Request telah digabungkan ke branch `main`.
+
+### 2.3 Nabilah Nisa Hanifah
+
+Nisa bertanggung jawab dalam penyiapan repositori, README awal, serta pengembangan modul akun dan pasca-pesanan.
+
+Pengerjaan mencakup halaman profil pelanggan dan sub-halaman profil. Selain itu, lingkup tanggung jawabnya meliputi modul pesanan, daftar chat, klaim garansi, dokumentasi lanjutan, dan pengujian tambahan.
+
+Kontribusi repositori:
+- Commit `90c7da3` dan `d7d1e60`.
+- Branch `update-profil` (PR #6).
+
+Pull Request #6 masih dalam proses pengerjaan dan review.
+
+## 3. Bentuk MVP dan Alasannya
+
+### Asumsi Paling Berisiko
+
+Pemilik perangkat elektronik bersedia menggunakan TecFixora untuk mencari teknisi, melakukan pemesanan, menyetujui penawaran harga, dan membayar DP dibandingkan menghubungi teknisi secara langsung di luar aplikasi.
+
+### Bentuk MVP yang Dipilih
+
+MVP dikembangkan dalam bentuk prototipe interaktif menggunakan Flutter yang memungkinkan pengguna mencoba alur utama aplikasi pelanggan.
+
+Pengguna dapat mencoba proses pencarian teknisi, pemilihan layanan dan lokasi, penerimaan penawaran harga, hingga simulasi pembayaran DP.
+
+### Alasan Pemilihan
+
+Prototipe interaktif dipilih karena dapat digunakan untuk menguji pemahaman pengguna terhadap alur aplikasi dan kemudahan dalam menyelesaikan pemesanan.
+
+Dengan menggunakan data contoh, tim dapat mengevaluasi pengalaman pengguna tanpa harus membangun sistem teknisi, pembayaran, dan pengelolaan data secara nyata.
+
+### Sprint Goal
+
+Pelanggan dapat mencari teknisi terdekat, memilih layanan dan lokasi, menyetujui penawaran harga dengan pembayaran DP, serta memahami proses pemantauan pesanan melalui prototipe TecFixora.
+
+## 4. Cara Menjalankan atau Membuka MVP
+
+### Melalui GitHub
+
+Unduh repositori proyek menggunakan perintah berikut:
 
 ```bash
-git clone https://github.com/GANTI-USERNAME/omahservis-customer.git
-cd omahservis-customer
+git clone https://github.com/nisa425/TecFixora.git
+cd TecFixora
+cd "Project APK TecFixora"
+```
+
+### Menjalankan Aplikasi
+
+Aplikasi sisi pelanggan dikembangkan menggunakan Flutter.
+
+Persyaratan pengembangan:
+- Flutter 3.47.4.
+- Dart 3.13.3.
+
+Jalankan perintah berikut melalui terminal:
+
+```bash
 flutter pub get
-flutter run -d chrome        # atau: flutter run -d windows
+flutter run -d chrome
 ```
 
-Di VS Code: buka folder proyek → `Ctrl + \`` (terminal) → jalankan `flutter run -d chrome`.
-
-Perintah bantu:
+Aplikasi juga dapat dijalankan melalui Windows dengan perintah:
 
 ```bash
-flutter analyze   # harus "No issues found!"
-flutter test      # 3 tes, termasuk alur klik penuh Beranda → Ulasan
+flutter run -d windows
 ```
 
-**Cara mencoba alur utama (2 menit):**
-Beranda → tap **Servis AC** → **Lanjut Cari Teknisi Terdekat** → pilih teknisi → **Pilih & Pesan**
-→ periksa **Detail Pemesanan Servis** → **Konfirmasi & Lanjut Bayar DP** → **Bayar DP Sekarang**
-→ **Saya Sudah Bayar (simulasi)** → **Lacak Teknisi Sekarang** (status bergerak otomatis) →
-**Konfirmasi & Pelunasan** → isi bintang → **Bayar & Kirim Ulasan**.
+Untuk mencoba tampilan dalam ukuran ponsel melalui browser, buka DevTools menggunakan F12, aktifkan mode perangkat, kemudian pilih ukuran layar 390 × 844.
 
-Chat dengan teknisi bersifat opsional: dari kartu teknisi tekan **Chat** untuk melihat penawaran
-resmi, lalu **Terima & Bayar DP** langsung menuju layar pembayaran.
+### Alur Utama yang Dapat Dicoba
 
-## 5. Definition of Done tim
+Beranda → Servis AC → Lanjut Cari Teknisi Terdekat → Pilih & Pesan → Konfirmasi & Lanjut Bayar DP → Bayar DP Sekarang → Saya Sudah Bayar (simulasi) → Lacak Teknisi Sekarang → Majukan tahap (mode demo) sampai tahap akhir → Konfirmasi & Pelunasan → Isi rating → Bayar & Kirim Ulasan.
 
-Sebuah kartu boleh pindah ke kolom **Done** hanya jika seluruh poin ini terpenuhi:
+### Perintah Pemeriksaan
 
-1. Pekerjaan ada di cabang sendiri dan sudah digabung ke `main` melalui Pull Request.
-2. Pull Request sudah dibaca dan diberi **komentar review** oleh minimal satu teman satu tim.
-3. `flutter analyze` bersih — berakhir dengan `No issues found!`.
-4. `flutter test` lulus semua.
-5. Alur utama bisa diklik dari Beranda sampai halaman ulasan tanpa error.
-6. Tampilan rapi di layar ponsel 390 × 844 (tidak ada overflow / teks terpotong).
-7. README bagian terkait diperbarui dan tangkapan layar alur utama ditambahkan.
-8. Tidak ada kunci API, kata sandi, atau data pribadi di dalam commit.
+Untuk memeriksa kode dan menjalankan pengujian otomatis, gunakan:
 
-## 6. Catatan uji
+```bash
+flutter analyze
+flutter test
+flutter build web --release --base-href /TecFixora/
+```
 
-### 6.1 Uji sendiri (sebelum dilihat pengguna)
+Hasil pemeriksaan analisis kode diharapkan menunjukkan `No issues found!`.
 
-| Pemeriksaan | Cara uji | Hasil |
-| --- | --- | --- |
-| Alur utama | Klik Beranda → ulasan; juga dijalankan otomatis di `test/flow_test.dart` | **Lulus** — 3 tes hijau, alur penuh tanpa error |
-| Input salah | Tombol lanjut ditekan sebelum memilih kategori/jadwal; pilih ulang alamat | **Lulus** — tombol nonaktif sampai data wajib terisi, aplikasi tidak rusak |
-| Perangkat lain | Chrome web 390 × 844 (ponsel) | **Lulus** — tidak ada overflow |
-| Perangkat lain | Edge / Windows desktop | `GANTI: isi setelah dicoba` |
+Pengujian otomatis mencakup lima tes, termasuk pengujian alur utama aplikasi.
 
-### 6.2 Uji dengan pengguna (minimal 3 orang di luar tim)
+## 5. Definition of Done Tim
 
-Tugas yang diberikan: **"Pesan satu servis AC, lalu lihat status pesananmu."**
-Aturan: jangan membantu, cukup perhatikan dan catat.
+Sebuah pekerjaan dapat dipindahkan ke kolom Done apabila memenuhi ketentuan berikut:
 
-| Pengguna | Tugas | Berhasil? | Hambatan yang terlihat | Perbaikan yang direncanakan |
-| --- | --- | --- | --- | --- |
-| P1 | Pesan satu servis AC lalu lihat status pesanan | `GANTI` | `GANTI` | `GANTI` |
-| P2 | Pesan satu servis AC lalu lihat status pesanan | `GANTI` | `GANTI` | `GANTI` |
-| P3 | Pesan satu servis AC lalu lihat status pesanan | `GANTI` | `GANTI` | `GANTI` |
+1. Halaman atau fitur sesuai dengan checklist tugas telah selesai.
+2. Kode telah dikirim ke GitHub melalui branch masing-masing.
+3. Pull Request telah dibuat dan mendapatkan review anggota lain.
+4. Perubahan telah digabungkan ke branch `main`.
+5. Tampilan telah dicoba melalui browser.
+6. Tampilan telah diperiksa melalui perangkat ponsel.
+7. Hasil pengerjaan sesuai dengan desain dan kebutuhan proyek.
+8. Tidak terdapat kunci API atau kata sandi di dalam repositori.
+9. Hasil pengerjaan telah diperiksa oleh Product Owner.
 
-> Lembar kerja lengkap: [`docs/CATATAN-UJI.md`](docs/CATATAN-UJI.md).
+## 6. Catatan Pengujian
 
-## 7. Hal yang sengaja belum dibuat dan alasannya
+### 6.1 Pemeriksaan Mandiri
 
-| Belum dibuat | Alasan |
-| --- | --- |
-| Backend & database | MVP berbentuk prototipe klik; data masih `MockData` + satu `AppState` di memori, cukup untuk menguji alur dan kesediaan membayar DP |
-| Pembayaran QRIS sungguhan | Butuh akun payment gateway dan badan usaha; pada MVP QRIS digambar sendiri dan tombol bayar berlabel *(simulasi)* |
-| Login/daftar lokal di perangkat | Sudah tersedia tanpa database (akun, sesi, dan profil tersimpan lokal); OTP, verifikasi email, dan login lintas perangkat menunggu backend |
-| Peta asli (Google Maps) & GPS | Butuh API key (tidak boleh masuk repo) dan kuota; diganti peta sketsa vektor dengan rute dan pin |
-| Notifikasi push | Baru berguna setelah ada backend |
-| Aplikasi sisi teknisi & dashboard admin | Di luar cakupan Sprint Backlog pertemuan ini |
-| Riwayat transaksi & unduh invoice PDF | Kwitansi digital masih ditampilkan di layar; ekspor PDF menunggu backend |
-| Multi-bahasa & mode gelap | Prioritas setelah alur utama divalidasi pengguna |
+Sebelum pengujian kepada pengguna, tim melakukan pemeriksaan terhadap alur utama MVP.
 
-## 8. Papan kerja
+| Pemeriksaan | Hasil |
+|---|---|
+| Alur utama dari pencarian teknisi sampai simulasi pembayaran DP | Lulus pada `flutter test` (5 tes otomatis) |
+| Input kosong atau tidak sesuai | Jadwal kosong telah ditolak otomatis, sedangkan kasus lainnya belum diperiksa secara manual |
+| Tampilan melalui perangkat atau browser lain | Belum diperiksa |
 
-**Trello:** `https://trello.com/b/GANTI-BOARD/omahservis-sprint-backlog`
+### 6.2 Pengujian kepada Pengguna
 
-Kolom papan: `Product Backlog` → `Sprint Backlog` → `Sedang dikerjakan` → `Review (Pull Request)`
-→ `Done`.
+Pengujian kepada pengguna direncanakan melibatkan minimal tiga orang di luar anggota kelompok.
 
-Setiap kartu berisi: nama anggota (assignee), daftar periksa Definition of Done, dan tautan Pull
-Request. Daftar kartu yang bisa langsung disalin ke Trello ada di
-[`docs/PAPAN-KERJA-TRELLO.md`](docs/PAPAN-KERJA-TRELLO.md).
+Pengguna diminta mencoba prototipe tanpa bantuan anggota tim. Selama proses tersebut, tim mengamati cara pengguna berinteraksi dengan aplikasi dan mencatat kendala yang ditemukan.
 
-## 9. Tangkapan layar alur utama
+Tugas yang diberikan:
 
-Semua tangkapan diambil pada ukuran layar ponsel **390 × 844** dan dibuat ulang otomatis dengan
-`flutter test --update-goldens tool/screenshot_test.dart`.
+> "Cari teknisi untuk servis AC, pilih teknisi, setujui penawaran harga, lalu lakukan simulasi pembayaran DP."
 
-| 1. Beranda | 2. Pilih layanan & lokasi | 3. Pilih teknisi |
-| --- | --- | --- |
-| <img src="docs/screenshots/01-beranda.png" width="230" alt="Layar Beranda"> | <img src="docs/screenshots/02-pilih-layanan.png" width="230" alt="Layar pilih layanan dan lokasi"> | <img src="docs/screenshots/03-pilih-teknisi.png" width="230" alt="Layar pilih teknisi"> |
+| Pengguna | Tugas | Hasil | Hambatan | Perbaikan |
+|---|---|---|---|---|
+| P1 | Mencari teknisi, menyetujui penawaran, simulasi DP | Belum diuji | - | - |
+| P2 | Mencari teknisi, menyetujui penawaran, simulasi DP | Belum diuji | - | - |
+| P3 | Mencari teknisi, menyetujui penawaran, simulasi DP | Belum diuji | - | - |
 
-| 4. Chat & penawaran | 5. Pembayaran DP (QRIS) | 6. Lacak teknisi |
-| --- | --- | --- |
-| <img src="docs/screenshots/04-chat-penawaran.png" width="230" alt="Layar chat dan penawaran"> | <img src="docs/screenshots/05-pembayaran-dp.png" width="230" alt="Layar pembayaran DP"> | <img src="docs/screenshots/06-lacak-teknisi.png" width="230" alt="Layar lacak teknisi"> |
+Pengujian kepada pengguna belum dilakukan sehingga validasi pengalaman pengguna belum dapat dinyatakan selesai.
 
-| 7. Pelunasan & ulasan | 8. Tab Pesanan | 9. Profil |
-| --- | --- | --- |
-| <img src="docs/screenshots/07-pelunasan-ulasan.png" width="230" alt="Layar pelunasan dan ulasan"> | <img src="docs/screenshots/08-pesanan.png" width="230" alt="Tab pesanan dan riwayat"> | <img src="docs/screenshots/09-profil.png" width="230" alt="Tab profil"> |
+## 7. Fitur yang Sengaja Belum Dibuat
 
-| 10. Form klaim garansi | 11. Klaim terkirim | 12. Lacak kunjungan garansi |
-| --- | --- | --- |
-| <img src="docs/screenshots/10-klaim-garansi.png" width="230" alt="Form klaim garansi"> | <img src="docs/screenshots/11-klaim-berhasil.png" width="230" alt="Klaim garansi terkirim"> | <img src="docs/screenshots/12-lacak-garansi.png" width="230" alt="Lacak kunjungan teknisi garansi"> |
+MVP difokuskan untuk menguji alur utama pelanggan. Oleh karena itu, beberapa fitur belum dikembangkan secara penuh.
+
+| Fitur | Alasan |
+|---|---|
+| Pembayaran DP sungguhan | Masih menggunakan simulasi dan data contoh. |
+| Escrow atau rekening bersama sungguhan | Membutuhkan integrasi penyedia pembayaran dan mekanisme keamanan tambahan. |
+| Pelacakan teknisi secara real-time menggunakan GPS | Membutuhkan integrasi layanan lokasi dan pengembangan sistem tambahan. |
+| Verifikasi identitas teknisi secara penuh | Belum menjadi fokus pengujian prototipe. |
+| Sistem sengketa dan komplain lengkap | Dapat dikembangkan pada tahap berikutnya. |
+| Layanan servis darurat | Merupakan fitur pengembangan lanjutan. |
+| Langganan servis berkala | Belum menjadi prioritas MVP. |
+| Diagnosis awal menggunakan AI | Dapat dikembangkan setelah MVP dievaluasi. |
+| Pengujian kepada minimal tiga pengguna | Belum dilakukan dan perlu diselesaikan sebelum validasi dinyatakan selesai. |
+
+## 8. Papan Kerja Tim
+
+Papan kerja tim menggunakan Trello untuk mengatur pembagian tugas dan memantau perkembangan pengerjaan proyek.
+
+**Tautan Trello:**
+
+https://trello.com/b/ofTGTQzA/tecfixora-%F0%9F%94%A7
+
+Papan kerja digunakan untuk mengelompokkan tugas berdasarkan status pengerjaan, mulai dari tugas yang belum dikerjakan, sedang dikerjakan, hingga selesai.
+
+### Kartu Sprint dan Penanggung Jawab
+
+| Kartu Sprint | Penanggung Jawab | Status |
+|---|---|---|
+| Beranda dan kerangka navigasi 4 tab | Seftian dan Aji | Done |
+| Alur pilih layanan: kategori, teknisi, jadwal | Seftian dan Aji | Done |
+| Chat dan penawaran resmi | Nisa | Done |
+| Pembayaran DP 30% dan status pembayaran | Seftian dan Aji | Done |
+| Pelacakan teknisi, pelunasan, dan ulasan | Seftian dan Aji | Done |
+| Pesanan, daftar chat, profil, dan klaim garansi | Nisa dan Seftian | Done |
+
+## 9. Dokumentasi Tangkapan Layar
+
+Dokumentasi tangkapan layar digunakan untuk menunjukkan hasil implementasi antarmuka dan alur utama aplikasi TecFixora.
+
+Seluruh gambar tersedia di folder:
+
+`Project APK TecFixora/docs/screenshots/`
+
+Terdapat 12 tangkapan layar yang mencakup:
+
+| No. | Dokumentasi |
+|---|---|
+| 1 | Beranda |
+| 2 | Pilih layanan dan lokasi |
+| 3 | Pilih teknisi |
+| 4 | Chat dan penawaran |
+| 5 | Pembayaran DP |
+| 6 | Lacak teknisi |
+| 7 | Pelunasan dan ulasan |
+| 8 | Daftar pesanan |
+| 9 | Profil |
+| 10 | Form klaim garansi |
+| 11 | Klaim berhasil |
+| 12 | Lacak kunjungan garansi |
+
+Tangkapan layar dapat dibuat ulang menggunakan perintah:
+
+```bash
+flutter test --update-goldens tool/screenshot_test.dart
+```
+
+## 10. Tools yang Digunakan
+
+| Tools | Kegunaan |
+|---|---|
+| Google Stitch | Membantu pembuatan desain dan tampilan prototipe. |
+| Flutter | Mengimplementasikan aplikasi pelanggan pada platform web, Android, dan Windows. |
+| GitHub | Menyimpan kode, mengelola branch, Pull Request, dan riwayat kontribusi. |
+| Trello | Mengelola pembagian tugas dan memantau progres pengerjaan. |
+
+Data teknisi, nama pelanggan, harga, dan alamat pada prototipe merupakan data contoh. Kunci API dan kata sandi tidak disimpan di dalam repositori.
 
 ---
 
-## Struktur repositori
+**TecFixora — Memudahkan Pemilik Perangkat Menemukan Teknisi Terdekat.**
 
-```
-lib/
-  main.dart                    # AppScope + MaterialApp
-  app_scope.dart               # InheritedNotifier<AppState>
-  state/app_state.dart         # state pesanan (kategori, teknisi, jadwal, fase, rating)
-  data/mock_data.dart          # 8 kategori, 18 teknisi relevan, pencarian, riwayat pesanan
-  models/models.dart
-  screens/
-    main_shell.dart            # bottom nav 4 tab
-    home_screen.dart           # 01 Beranda
-    category_screen.dart       # 01b Pilih layanan & lokasi
-    technician_pick_screen.dart# 02b Pilih teknisi
-    schedule_screen.dart       # 03 Detail pemesanan & estimasi
-    chat_screen.dart           # 04 Chat & penawaran
-    payment_screen.dart        # 05 Pembayaran DP + sheet QRIS
-    payment_status_screen.dart # 05b Status pembayaran
-    tracking_screen.dart       # 06 Lacak teknisi
-    completion_screen.dart     # 07 Pelunasan & ulasan
-    orders_screen.dart         # 07b Pesanan & riwayat
-    chat_list_screen.dart      # tab Chat
-    profile_screen.dart        # 08 Profil
-    warranty_screen.dart       # 09–11 Klaim garansi & lacak kunjungan
-  theme/                       # warna & tema
-  utils/format.dart            # rupiah, tanggal Indonesia
-  widgets/                     # komponen bersama (kartu, tombol, peta, QR, dll.)
-assets/
-  fonts/                       # Plus Jakarta Sans 400–800
-  images/teknisi_budi.jpg
-docs/
-  CATATAN-UJI.md               # lembar uji mandiri & uji pengguna
-  PAPAN-KERJA-TRELLO.md        # daftar kartu untuk Trello
-  screenshots/                 # 12 tangkapan layar alur utama
-test/
-  widget_test.dart             # tes layar Beranda
-  flow_test.dart               # tes alur penuh Beranda → Ulasan
-  flutter_test_config.dart     # memuat font & ikon asli agar tangkapan akurat
-tool/
-  screenshot_test.dart         # pembuat ulang docs/screenshots (golden)
-```
-
-## Aturan bisnis yang tercermin di UI
-
-- DP **30 %** dari biaya jasa ditambah biaya layanan, dibayar di awal; sisa dilunasi setelah
-  servis selesai.
-- Dana ditahan **escrow** TecFixora sampai pelanggan menekan konfirmasi puas.
-- **Garansi servis 30 hari**, diklaim lewat tab Pesanan → Riwayat → Klaim Garansi.
-- Estimasi = harga dasar × jumlah unit + biaya kunjungan Rp 10.000 + biaya layanan Rp 1.500.
-
-## Design token
-
-| Token | Nilai |
-| --- | --- |
-| Navy brand / navy gelap | `#163A8A` / `#0F2347` |
-| Oranye aksi | `#D9541A` |
-| Biru muda pill | `#EAF1FF` |
-| Hijau sukses / muda | `#2E9E5B` / `#E6F6EC` |
-| Kuning rating | `#F5B301` |
-| Background / kartu | `#F6F8FD` / `#FFFFFF` |
-| Abu teks / border | `#6B7A90` / `#E3E8F1` |
-| Font | Plus Jakarta Sans 400–800 (bundled) |
-| Radius kartu / tombol | 16 px / 14 px, tinggi tombol 52 px |
-
-## Catatan implementasi
-
-- Ilustrasi banner pada desain Stitch berupa artwork raster yang tidak bisa diunduh, diganti
-  komposisi ikon vektor dengan bahasa visual yang sama.
-- Peta, QRIS, dan pembayaran adalah **simulasi** — tidak ada transaksi nyata.
-- Tidak ada kunci API maupun kata sandi di repositori ini.
+Universitas Muhammadiyah Magelang  
+Program Studi Teknik Informatika  
+Mata Kuliah Technopreneurship
